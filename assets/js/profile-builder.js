@@ -1,11 +1,12 @@
 (function () {
     "use strict";
 
+    const {saveFile, statusLine} = window.MUPage;
+    const setStatus = statusLine("profile-status");
     const base = document.querySelector('script[src*="profile-builder.js"]').src.replace(/assets\/js\/profile-builder\.js.*$/, "");
     const byId = (id) => document.getElementById(id);
 
     const groupsHost = byId("profile-groups");
-    const status = byId("profile-status");
     const count = byId("profile-count");
     const search = byId("profile-search");
     const onlyIncluded = byId("profile-only");
@@ -30,12 +31,6 @@
     let networkKeys = new Set();
     let wasFiltering = false;
     let openBeforeFilter = new Map();
-
-    function setStatus(text, tone) {
-        status.textContent = text;
-        status.classList.toggle("good", tone === "good");
-        status.classList.toggle("bad", tone === "bad");
-    }
 
     function humanise(key) {
         return key.split("/").pop().split("_").filter(Boolean)
@@ -357,14 +352,7 @@
     function download(fileName, forNewDevices) {
         if (!readyToSave(forNewDevices)) return;
 
-        const blob = new Blob([profileText(forNewDevices)], {type: "text/plain"});
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = fileName;
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        saveFile(fileName, profileText(forNewDevices), "text/plain");
         setStatus("Saved " + fileName, "good");
     }
 

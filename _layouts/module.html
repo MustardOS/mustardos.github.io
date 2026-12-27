@@ -2,35 +2,23 @@
 layout: default
 ---
 
-<h1><strong>{{ page.title }}</strong></h1>
+<h1>{{ page.title }}</h1>
 
 {% assign modset = site.data.modules[page.module] %}
 
 {% if page.section %}
 {% assign sec = modset.sections | where: "name", page.section | first %}
-{% assign goback = page.module %}
 {% if sec.desc %}
 <p>
     {{ sec.desc }}
 </p>
 {% endif %}
 {% else %}
-{% assign goback = modset.goback %}
 {% if modset.description %}
 <p>
     {{ modset.description }}
 </p>
 {% endif %}
-{% endif %}
-
-{% if goback %}
-{% assign goback_url = "/tour/modules/" | append: goback %}
-{% assign goback_page = site.pages | where: "url", goback_url | first %}
-<hr>
-
-<h2><strong>
-    <a href="{{ goback_url }}">Back to {{ goback_page.title | default: page.parent }}</a>
-</strong></h2>
 {% endif %}
 
 {% include tour_cards.html modset=modset %}
@@ -57,18 +45,19 @@ layout: default
 <div class="tour-group">
 <hr>
 
-{% include module_table.html items=sec.items glyph=page.glyph icons=true %}
+{% include module_table.html items=sec.items glyph=page.glyph icons=true level=2 %}
 </div>
 {% endif %}
 {% elsif modset.sections and modset.sections.size > 0 %}
 <div class="tour-sections-intro">
 <hr>
 
-<h2><strong>Sections</strong></h2>
+<h2>Sections</h2>
 
 <p>
-    This screen is split into sections. Press <strong>Left</strong> or <strong>Right</strong> to move between
-    them, or use the shoulder buttons to do the same.
+    {% if modset.section_note %}{{ modset.section_note }}{% else %}This screen is split into sections. Press
+    <strong>Left</strong> or <strong>Right</strong> to move between them, or use the shoulder buttons to do the
+    same.{% endif %}
 </p>
 
 <nav class="tour-chips" aria-label="Sections">
@@ -100,7 +89,7 @@ layout: default
 {% endif %}
 
 {% unless page.section %}
-{% assign groups = "visible,Visible Options|settings,Settings|hidden,Hidden Options" | split: "|" %}
+{% assign groups = "visible,Visible options|settings,Settings|hidden,Hidden options" | split: "|" %}
 
 {% for grp in groups %}
 {% assign parts = grp | split: "," %}
@@ -112,7 +101,7 @@ layout: default
 <div class="tour-group">
 <hr>
 
-<h2><strong>{{ title }}</strong></h2>
+<h2>{{ title }}</h2>
 
 {% if modset.settings_desc and key == "settings" %}
 <p>
@@ -139,7 +128,7 @@ layout: default
 {% if modset.tip and modset.tip.size > 0 and page.section == nil %}
 <hr>
 
-<h2><strong>Quick Tips</strong></h2>
+<h2>Quick tips</h2>
 
 <ul>
     {% for mod in modset.tip %}

@@ -1,8 +1,8 @@
 {%- assign sys = site.data.core_manifest.core[include.system] -%}
 {%- if sys.runtime == "external" -%}{%- assign default_group = "external" -%}{%- else -%}{%- assign default_group = "libretro" -%}{%- endif -%}
-{%- if sys.extra == 1 %}
-<p>This system is listed in Core Assignment once <a href="{{ site.baseurl }}/systems/cores#additional-cores">Additional Cores</a> is enabled.</p>
-{%- endif %}
+{%- assign total = sys.libretro.size | plus: sys.external.size %}
+<h2 id="available-emulators">Available emulators</h2>
+<p>{% if total > 1 %}The default is in bold, and you can assign a different one from <strong>Content Options</strong>. {% endif %}Shortcuts are on the <a href="{{ site.baseurl }}/hotkeys">Handy Hotkeys</a> page.</p>
 <div class="table-wrapper">
 <table>
     <thead>
@@ -14,7 +14,7 @@
         {%- assign lib = core.core | remove: ".so" -%}
         <tr>
             <td>{% if pair[0] == sys.default and default_group == "libretro" %}<strong>{{ core.name }}</strong>{% else %}{{ core.name }}{% endif %}</td>
-            <td>Libretro Core{% if core.extra == 1 and sys.extra != 1 %}, Additional{% endif %}</td>
+            <td>Libretro Core</td>
             <td>{{ site.data.core_versions[lib] | default: "-" }}</td>
         </tr>
         {%- endfor -%}
@@ -22,10 +22,32 @@
         {%- assign core = pair[1] -%}
         <tr>
             <td>{% if pair[0] == sys.default and default_group == "external" %}<strong>{{ core.name }}</strong>{% else %}{{ core.name }}{% endif %}</td>
-            <td>Standalone{% if core.extra == 1 and sys.extra != 1 %}, Additional{% endif %}</td>
+            <td>Standalone</td>
             <td>-</td>
         </tr>
         {%- endfor -%}
     </tbody>
 </table>
 </div>
+{%- if sys.bios.size > 0 -%}
+{%- assign needed = "" | split: "" -%}
+{%- for pair in sys.libretro -%}{%- if pair[1].bios_required == 1 -%}{%- assign needed = needed | push: pair[1].name -%}{%- endif -%}{%- endfor -%}
+{%- for pair in sys.external -%}{%- if pair[1].bios_required == 1 -%}{%- assign needed = needed | push: pair[1].name -%}{%- endif -%}{%- endfor %}
+<h2 id="bios-files">BIOS files</h2>
+<p>Place BIOS files in <code>MUOS/bios</code> with exactly these names, including capital letters.
+{% if needed.size > 0 %}These cores stop at launch and list the files they need when none are found: {{ needed | join: ", " }}.{% else %}No core for this system asks for them before starting, though some content may not run without them.{% endif %}
+The <a href="{{ site.baseurl }}/tools/bios-checker">BIOS Checker</a> confirms that yours are correct.</p>
+<div class="table-wrapper">
+<table>
+    <thead>
+        <tr><th scope="col">File</th><th scope="col">MD5</th></tr>
+    </thead>
+    <tbody>
+        {%- for entry in sys.bios -%}
+        {%- assign file = entry.file | downcase -%}
+        <tr><td><code>{{ entry.file }}</code></td><td>{% for md5 in site.data.bios_known[file].md5 %}{% unless forloop.first %}<br>{% endunless %}<code>{{ md5 }}</code>{% else %}Not compared{% endfor %}</td></tr>
+        {%- endfor -%}
+    </tbody>
+</table>
+</div>
+{%- endif -%}

@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
+  const {element} = window.MUPage;
   const data = JSON.parse($("#glyph-data").textContent);
   const files = data.files.filter(Boolean);
   const usage = data.usage.filter(Boolean);
@@ -25,13 +26,6 @@
     option.value = folder;
     option.textContent = NAMES[folder] ? `${folder} (${NAMES[folder]})` : folder;
     select.append(option);
-  }
-
-  function element(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
   }
 
   function row(path) {

@@ -4,20 +4,9 @@ title: SNK Neo Geo Pocket - Color
 parent: Handheld
 grand_parent: Systems
 permalink: /systems/handheld/neogeopocket
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "SNK Neo Geo Pocket - Color"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **SNK Neo Geo Pocket - Color**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

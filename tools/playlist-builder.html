@@ -4,7 +4,6 @@ title: Playlist Builder
 permalink: /tools/playlist-builder
 parent: Editors and Tools
 nav_order: 5
-has_toc: false
 ---
 
 <h1><strong>Playlist Builder</strong></h1>
@@ -53,8 +52,8 @@ has_toc: false
         <p class="help" id="playlist-folder-help">Leave the disc folder empty when the playlist sits beside the disc images.
             When the discs are kept in a folder next to the playlist, enter that folder's name and every disc path is
             written as <code>folder/disc</code>. A folder name starting with <code>.</code> or <code>_</code> is hidden from
-            Explore Content, so only the playlist shows.</p>
-        <p class="help" id="playlist-hide-help">When the discs sit beside the playlist instead, Explore Content hides each
+            Explore, so only the playlist shows.</p>
+        <p class="help" id="playlist-hide-help">When the discs sit beside the playlist instead, Explore hides each
             disc the playlist names, so only the playlist shows. Write each disc exactly as its file is named, and name discs with
             disc labels. The <code>file|label</code> form stops that disc being hidden. Turn on
             <strong>Show Hidden Content</strong> in Customisation to see every file again.</p>
@@ -64,14 +63,14 @@ has_toc: false
                 <h2>Entries <span id="playlist-count" class="count">(0)</span></h2>
                 <div class="section-actions">
                     <label class="file-button" id="playlist-discs-pick">
-                        Add disc files
+                        Add Disc Files
                         <input id="playlist-discs" class="sr-only" type="file" multiple>
                     </label>
                     <label class="file-button" id="playlist-folder-pick">
-                        Add disc folder
+                        Add Disc Folder
                         <input id="playlist-folder-open" class="sr-only" type="file" webkitdirectory>
                     </label>
-                    <button id="playlist-add" type="button">Add entry</button>
+                    <button id="playlist-add" type="button">Add Entry</button>
                 </div>
             </div>
             <div id="playlist-entries" class="entries"></div>
@@ -85,5 +84,4 @@ has_toc: false
     </section>
 </div>
 
-<script src="{{ site.baseurl }}/assets/js/tool-storage.js"></script>
-<script src="{{ site.baseurl }}/assets/js/playlist-builder.js"></script>
+{% include scripts.html names="tool-common device-link tool-storage playlist-builder" %}

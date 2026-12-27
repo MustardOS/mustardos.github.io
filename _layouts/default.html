@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}" data-scheme="{{ site.data.menu.scheme }}" data-fun="off" style="--page-width: {{ site.data.menu.width.default }}">
+{% include head.html %}
+{%- assign body = content | page_body -%}
+{%- assign contents = "" | split: "" -%}
+{%- unless page.contents == false -%}{%- assign contents = body | page_contents -%}{%- endunless %}
+<body>
+<a class="skip-link" href="#site-page">Skip to the page</a>
+{% include top_bar.html %}
+<div class="frame{% if contents.size > 0 %} with-contents{% endif %}">
+    {% include menu.html %}
+    <main class="main" id="site-page">
+        {% include crumbs.html %}
+        <article class="page">
+{{ body }}
+        </article>
+        {% include page_foot.html %}
+    </main>
+    {% include contents.html %}
+</div>
+</body>
+</html>

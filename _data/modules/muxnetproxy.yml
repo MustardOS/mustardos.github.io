@@ -1,10 +1,7 @@
 description: >
-  The Proxy Settings module configures a network proxy for outbound connections that support one, such as system
-  updates and web based services. Choose a scheme, provide the server address, and list any hosts that should
-  bypass the proxy entirely.<br><br>Press <strong>A</strong> on Test after saving to confirm the proxy is reachable
-  before relying on it.
-
-goback: muxconnect
+  Sends system updates and other web connections through a proxy, if your network needs one. Choose a scheme, enter
+  the server address and list any hosts that should skip the proxy.<br><br>Save your settings, then press
+  <strong>A</strong> on Test to check that the proxy can be reached.
 
 visible:
   - name: Proxy Enabled

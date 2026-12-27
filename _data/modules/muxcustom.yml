@@ -2,8 +2,6 @@ description: >
   Everything that decides how your device looks, sounds, and presents your content, split into sections.<br><br>These
   settings change what you see and hear while you browse, and leave your files and how content runs as they are.
 
-goback: muxconfig
-
 sections:
   - name: Header
     desc: >
@@ -117,7 +115,7 @@ sections:
       - name: Title Include Root Drive
         icon: titleincluderootdrive
         desc: >
-          Adds the current storage device beside the folder name at the top of Explore Content.
+          Adds the current storage device beside the folder name at the top of Explore.
 
   - name: Font
     desc: >
@@ -129,7 +127,7 @@ sections:
           Where the font comes from. <strong>Language</strong> uses the font that suits your chosen language,
           <strong>Theme</strong> uses whatever the active theme provides, <strong>Internal</strong> uses the
           built-in one, and <strong>Custom</strong> lets you pick your own.
-      - name: Font Directory
+      - name: Font Folder
         icon: font
         desc: >
           Which folder of fonts to browse. Available for language and custom fonts that are organised into folders.
@@ -189,6 +187,11 @@ sections:
         icon: displayemptyfolder
         desc: >
           Show or hide folders with nothing in them, which is a quick way to tidy up a cluttered list.
+      - name: Open Lone Folder
+        icon: singlefolder
+        desc: >
+          Opens your content folder straight away from the Main Menu when it is the only one, instead of
+          listing that one folder first. Going back returns to the Main Menu.
       - name: Show Hidden Content
         icon: hidden
         desc: >
@@ -218,6 +221,12 @@ sections:
         desc: >
           Show or hide items that already appear in your history. Removing something from history puts it back in
           the list.
+      - name: History Limit
+        icon: count
+        desc: >
+          How many items the History screen lists, from 10 up to 500, starting with the most recently
+          played. Disabled lists them all. Older items stay in your history and return when you raise the
+          limit.
       - name: Mixed Folder Content
         icon: mixedcontent
         desc: >
@@ -278,6 +287,11 @@ sections:
           Shows your most recent save picture in place of the box art for anything played through Pickles. Choose
           whether this applies to <strong>Collection</strong>, <strong>History</strong>, or both. Items you have not
           saved yet keep their usual artwork.
+
+  - name: Grid Mode
+    desc: >
+      How content looks when the theme lays it out as a grid of pictures.
+    items:
       - name: Grid Mode Content
         icon: gridmodecontent
         desc: >
@@ -285,7 +299,7 @@ sections:
       - name: Grid Mode Box Art
         icon: boxarthide
         desc: >
-          Show or hide system artwork in Explore Content while grid mode is in use.
+          Show or hide system artwork in Explore while grid mode is in use.
 
   - name: Launching
     desc: >
@@ -299,22 +313,31 @@ sections:
       - name: Launch Splash
         icon: splash
         desc: >
-          Shows the artwork for your content while Pickles prepares the game. Splash images in the catalogue can be
-          still images, animated GIF or APNG images, or MP4 video.
-      - name: Pickles Startup Messages
+          Shows the splash artwork for your content before it starts, whichever emulator or application launches it.
+          Splash images in the catalogue can be still images, animated GIF, WebP or APNG images, or MP4 video. Choose
+          how long it stays, from 1 to 10 seconds, Until Finished for animations and video, or Until Button Press.
+          Any button skips an animation or video.
+      - name: Startup Messages
         icon: picklesstartupmessages
         desc: >
           Whether Pickles announces itself as content starts up, including how it is getting on connecting to
           RetroAchievements. Turn it off if you would rather go straight into the game without the commentary.
-      - name: Power Off Effect
+      - name: Achievement Animation
+        icon: picklesachievement
+        desc: >
+          Slides each unlocked achievement in with a gold trophy and border while you play in Pickles.
+          When disabled, an unlock shows as a plain message.
+      - name: Power Effects
         icon: blackfade
         desc: >
           When you leave Pickles or Wasabi, the picture collapses to a line and then a dot, like switching off an old
-          television. It is on by default, and Reduce Motion turns it off.
+          television. After a launch splash, content opens the same way in reverse, like switching one on. It is on
+          by default, and Reduce Motion turns it off.
       - name: Black Fade Animation
         icon: blackfade
         desc: >
-          Fades gently to black as content launches. Turning it off gets you into the game a touch sooner.
+          Fades gently to black as content launches and as you leave it. Turning it off gets you into the game a
+          touch sooner.
 
   - name: Packages
     desc: >
@@ -330,11 +353,6 @@ sections:
         link: muxpicker
         desc: >
           Install RetroArch configuration packages, handy if you keep several setups on the go.
-      - name: Boot Logo Selection
-        icon: logo
-        link: muxlogo
-        desc: >
-          Pick the image shown while your device starts up, chosen from your own pictures.
 
   - name: Theme
     desc: >
@@ -345,27 +363,44 @@ sections:
         link: muxtheme
         desc: >
           Choose from the themes installed on your device. You can also download new ones right here on the device.
-      - name: Theme Resolution
-        icon: resolution
+      - name: Theme Adjustments
+        icon: themeopt
+        link: muxadjust
         desc: >
-          Try out themes built for a different screen size. Mostly of interest to theme makers.
-      - name: Theme Scaling
-        icon: scaling
+          Change Custom Colours and the Main Menu, and choose a List, Grid or Carousel layout, list spacing and item
+          counter for Explore, Collections and History, on top of whichever theme is in use.
+      - name: Boot Logo Selection
+        icon: logo
+        link: muxlogo
         desc: >
-          How a theme built for another resolution is fitted to your screen when the setting above is in use.
+          Pick the image shown while your device starts up, chosen from your own pictures.
       - name: Alternative Theme
         icon: alternate
         desc: >
-          Switch between the variants a theme offers, such as different colour palettes or layouts.
+          Switch between the variants a theme offers, such as different colour palettes or layouts. Alternatives are
+          made by the theme maker and can change images, fonts and layout too. For your own colours on any theme, use
+          Custom Colours, which sit on top of the alternative you choose.
+      - name: Theme Resolution
+        icon: resolution
+        desc: >
+          Draws the theme as though the screen were a different size, or leave it on <strong>Screen</strong> to match
+          your device. Only resolutions the active theme was built for are listed. Mostly of interest to theme makers
+          trying a theme built for other hardware. Changing it restarts the frontend, which comes back to this screen.
+      - name: Theme Scaling
+        icon: scaling
+        desc: >
+          How a theme built for another resolution is fitted to your screen: <strong>None</strong>,
+          <strong>Scale</strong> or <strong>Stretch</strong>. Only comes into play once Theme Resolution has been
+          changed. Changing it restarts the frontend, which comes back to this screen.
+      - name: Random Theme on Boot
+        icon: randomtheme
+        desc: >
+          Picks a different theme each time the device starts, chosen from the ones you have installed.
 
   - name: Layout
     desc: >
       Fine adjustments to the shape of the screen, useful if a theme does not quite suit your device.
     items:
-      - name: Random Theme on Boot
-        icon: randomtheme
-        desc: >
-          Picks a different theme each time the device starts, chosen from the ones you have installed.
       - name: Header Height
         icon: headerheight
         desc: >
@@ -443,6 +478,11 @@ sections:
         icon: chime
         desc: >
           The chime played once the frontend has finished loading, letting you know it is ready.
+      - name: Track Change Notice
+        icon: tracknotice
+        desc: >
+          Shows a short notice with the new title and artist each time Wasabi moves to another track while it plays
+          music in the background. The notice appears in the frontend and in Pickles.
 
 tip:
   - info: Press **Left** or **Right** to hop between sections, or use the shoulder buttons to do the same.

@@ -182,7 +182,7 @@ changes:
   - Fixed issue with content explorer items scrolling vertically
   - Fixed issue with favourites not running after setting core for directory or recursively
   - Fixed issue with messages not displaying in <code>muxplore</code>
-  - Fixed issue with preview images for themes not displaying due to LVGL image cache
+  - Fixed issue with preview images for themes not displaying due to the image cache
   - Fixed issue with theme picker menu item not being selected when backing out of theme picker
   - Fixed issue with UI count in <code>muxvisual</code>
   - Fixed issue with X glyph being displayed when toggling enabled

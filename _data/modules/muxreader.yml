@@ -1,0 +1,50 @@
+description: >
+  Chutney is the document reader built into MustardOS, for books, comics, manuals and plain text. It opens PDF, EPUB,
+  CBZ, CBT and TXT files, lays out books and text to fit the screen, and remembers where you are up to in each
+  document.<br><br>Assign Chutney to your documents through Core Assignment, or place them in a folder named
+  <code>Books</code>, <code>Comics</code>, <code>Manuals</code> or <code>Documents</code>, which is given the Book
+  Reader system automatically. Press <strong>MENU</strong> or <strong>START</strong> while reading to open the Chutney
+  Menu, which opens on the row you used last. Explore and History show the page you stopped on as the picture for the
+  document, following the Save Screenshot setting in Customisation.
+
+visible:
+  - name: Resume
+    icon: resume
+    desc: Close the menu and carry on reading.
+  - name: Contents
+    icon: contents
+    desc: >
+      List the chapters and sections of the document with the page each one starts on, then press <strong>A</strong>
+      to jump straight there. This only appears when the document has a table of contents, and <strong>X</strong>
+      opens it directly while reading.
+  - name: Bookmarks
+    icon: bookmark
+    desc: >
+      Mark the page you are on, or jump back to one you marked earlier with <strong>A</strong>. Each bookmark
+      shows a picture of its page and takes its name from the chapter where the document has contents. Press
+      <strong>X</strong> to remove one. Up to 64 are kept for each document.
+  - name: Go to Page
+    icon: page
+    desc: >
+      Choose a page with <strong>Left</strong> and <strong>Right</strong>, or move ten pages at a time with
+      <strong>L1</strong> and <strong>R1</strong>, then press <strong>A</strong> to go there.
+  - name: Settings
+    icon: settings
+    link: muxreader-settings
+    desc: >
+      Set up the page layout, theme, header, colours and hotkeys. Leaving after a change asks whether to keep
+      it for this content, its folder, all content or this session only.
+  - name: Quit
+    icon: quit
+    desc: Leave Chutney and return to MustardOS. Your page and settings are saved.
+
+tip:
+  - info: Up and down scroll the page and move on to the next or previous page at either end of it.
+  - info: Left and right move across a zoomed page, or turn the page when the whole width is already shown.
+  - info: A and R1 turn to the next page, while B and L1 go back a page.
+  - info: L2 and R2 change the text size in books, or zoom out and in on PDF and comic pages.
+  - info: Y changes the colour theme and SELECT turns the page to the next rotation without opening the menu.
+  - info: Hold MENU with another button for a hotkey, such as MENU and A for a bookmark. The Hotkeys section of Settings lists them all.
+  - info: Hold MENU while a menu is open to hide it and see the page underneath.
+  - info: Chinese, Japanese and Korean text uses the Noto Sans fonts already installed for the interface languages.
+  - info: Reading positions and settings are kept in <code>MUOS/chutney</code> and can be included in a backup as Chutney Data.

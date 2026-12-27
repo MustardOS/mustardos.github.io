@@ -1,10 +1,9 @@
 ---
 layout: module
-title: Glyph Tag
+title: Content Tag
 module: muxtag
 glyph: muxtag
 permalink: /tour/modules/muxtag
-parent: Content Option
+parent: Content Options
 nav_order: 8
-has_toc: false
 ---

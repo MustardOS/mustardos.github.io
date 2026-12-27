@@ -214,7 +214,7 @@ changes:
   - Removed network enable toggle global variable
   - Removed resolution switch for PPSSPP
   - Removed SDL blitter from external ScummVM launcher
-  - Removed SDL clear render routine in LVGL display window update
+  - Removed SDL clear render routine in the display window update
   - Renamed device specific RTC variables
   - Renamed internal assign location definition for uniformity
   - Reserved <code>muOS-keys</code> as **Port 1** of controller in RetroArch
@@ -252,7 +252,7 @@ changes:
   - Updated extract script to with new extensions
   - Updated <code>extract.sh</code> for other archive types
   - Updated fall back for game names for collections and history
-  - Updated file counter to use LVGL for fade
+  - Updated file counter to use the display library for its fade
   - Updated gradient settings for HDMI resolution
   - Updated HDMI output to only show supported theme resolutions
   - Updated input paths for audio and brightness controls

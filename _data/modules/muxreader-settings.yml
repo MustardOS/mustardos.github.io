@@ -1,0 +1,178 @@
+description: >
+  How Chutney lays out and shows your documents. Each change shows on the page behind the menu straight away. Leaving
+  after a change asks where it applies: <strong>This Content</strong>, <strong>This Folder</strong>,
+  <strong>All Content</strong> or <strong>This Session Only</strong>.
+
+sections:
+  - name: Layout
+    desc: >
+      Books and plain text show the text settings, while PDF files and comics show the page settings.
+    items:
+      - name: Font
+        icon: font
+        desc: >
+          The typeface used for books and plain text. Press <strong>A</strong> to choose from Book Default, which
+          keeps the fonts chosen by the book, the fonts built into MustardOS, and your own fonts. Place your own
+          <code>.ttf</code>, <code>.otf</code> or <code>.ttc</code> files in <code>MUOS/font</code> on any card or
+          USB storage, either loose or in a folder each. Files ending in <code>-Bold</code>, <code>-Italic</code> or
+          <code>-BoldItalic</code> beside a font are used for bold and italic text. Chinese, Japanese and Korean text
+          the font does not cover still uses the installed Noto Sans fonts.
+      - name: Text Size
+        icon: fontsize
+        desc: >
+          The size of the text, from 12 to 48 pixels. The book is laid out again and you stay on the same passage.
+      - name: Margins
+        icon: margin
+        desc: >
+          The space around the text, from none up to 48 pixels.
+      - name: Line Spacing
+        icon: spacing
+        desc: >
+          The gap between lines of text, from Normal up to 180 percent.
+      - name: Page Fit
+        icon: fit
+        desc: >
+          Fit each page to the width of the screen and scroll down through it, or fit the whole page on screen at
+          once. This only appears for PDF files and comics.
+      - name: Zoom
+        icon: zoom
+        desc: >
+          Enlarge the page from 100 to 300 percent, keeping the same part of the page in the middle of the screen.
+          This only appears for PDF files and comics.
+      - name: Trim Margins
+        icon: trim
+        desc: >
+          Crop the blank border around each page, so the text of a PDF with wide margins fills the screen.
+          Pages with little or nothing on them are shown whole. This only appears for PDF files and
+          comics.
+      - name: Page Order
+        icon: order
+        desc: >
+          Read the pages from last to first, for manga and other comics stored in the reverse order. The last page
+          in the file becomes page one, and the page number, Go to Page and Contents all follow the new order. Page
+          Order is kept for each document, so other comics and PDF files are not affected. This only appears for PDF
+          files and comics.
+  - name: Reading
+    desc: >
+      How the page looks and behaves while you read.
+    items:
+      - name: Theme
+        icon: theme
+        desc: >
+          The colours used for the page, from Light, Sepia, Dark and Night. Comics always keep their own colours,
+          so this does not appear for CBZ and CBT documents.
+      - name: Rotation
+        icon: rotate
+        desc: >
+          Turn the page to suit how you hold the device, from Landscape, Portrait Right, Upside Down and Portrait
+          Left. The directional buttons follow the turned page.
+      - name: Transition
+        icon: transition
+        desc: >
+          How a new page appears, from Instant, Crossfade, Slide and Page Turn. Turning back plays the same effect
+          in reverse.
+      - name: Header Visibility
+        icon: header
+        desc: >
+          Show the clock, the battery or both over the page, in the style of your theme. The page keeps
+          the whole screen.
+      - name: Page Number
+        icon: page
+        desc: >
+          Show the page number in a small panel at the bottom left of the screen.
+      - name: Current Readtime
+        icon: playtime
+        desc: >
+          Show how long the document has been open in a small panel at the bottom right of the screen.
+      - name: Auto Turn
+        icon: autoturn
+        desc: >
+          Move on by itself after 10 to 120 seconds without a button press. A page taller than the screen
+          is scrolled a screen at a time first, and it stops at the last page.
+      - name: Stay Awake
+        icon: awake
+        desc: >
+          Keep the device from dimming or going to sleep while a page is open, as reading a page can take longer
+          than the idle timer allows.
+  - name: Display
+    desc: >
+      Colour and sharpness, using the same filters and adjustments as Wasabi. They apply to every theme and to comics.
+    items:
+      - name: Colour Filter
+        icon: filter
+        desc: >
+          Press <strong>A</strong> to browse the bundled filters, your Collection and downloads. Each one
+          previews on the page as you stop on it. Press <strong>A</strong> to keep it or
+          <strong>B</strong> to go back to the filter in use.
+      - name: Brightness
+        icon: brightness
+        desc: >
+          Make the page lighter or darker, from -100% to +100%.
+      - name: Contrast
+        icon: contrast
+        desc: >
+          Change the difference between the dark and light parts of the page, from 0% to 200%.
+      - name: Saturation
+        icon: saturation
+        desc: >
+          Change the strength of the colours, from 0% to 200%.
+      - name: Hue Shift
+        icon: hue
+        desc: >
+          Move every colour around the colour wheel.
+      - name: Gamma
+        icon: gamma
+        desc: >
+          Adjust the middle tones, from 50% to 200%.
+      - name: Sharpness
+        icon: sharpness
+        desc: >
+          Choose Normal, High or Maximum. The higher settings sharpen edges, which helps soft scans and
+          thin text.
+  - name: Hotkeys
+    desc: >
+      Shortcuts used by holding <strong>MENU</strong> with another button. Press <strong>Left</strong> or
+      <strong>Right</strong> to choose the button or leave the shortcut unbound. Hotkeys apply to every document.
+    items:
+      - name: Quick Quit
+        icon: hotkeys
+        desc: >
+          Save your page and leave Chutney. Uses <strong>MENU + START</strong> by default.
+      - name: Toggle Bookmark
+        icon: hotkeys
+        desc: >
+          Add or remove a bookmark on this page. Uses <strong>MENU + A</strong> by default.
+      - name: Next Colour Filter
+        icon: hotkeys
+        desc: >
+          Step through the colour filters. Uses <strong>MENU + X</strong> by default.
+      - name: Next Header Visibility
+        icon: hotkeys
+        desc: >
+          Step through the header choices. Uses <strong>MENU + Y</strong> by default.
+      - name: Next Sharpness
+        icon: hotkeys
+        desc: >
+          Step through the sharpness levels. Uses <strong>MENU + SELECT</strong> by default.
+      - name: Toggle Auto Turn
+        icon: hotkeys
+        desc: >
+          Turn Auto Turn on or off, going back to the last time used. Uses <strong>MENU + B</strong> by
+          default.
+      - name: Brightness Down and Up
+        icon: hotkeys
+        desc: >
+          Uses <strong>MENU + DOWN</strong> and <strong>MENU + UP</strong> by default.
+      - name: Contrast Down and Up
+        icon: hotkeys
+        desc: >
+          Uses <strong>MENU + L2</strong> and <strong>MENU + R2</strong> by default.
+      - name: Back and Forward Ten Pages
+        icon: hotkeys
+        desc: >
+          Uses <strong>MENU + LEFT</strong> and <strong>MENU + RIGHT</strong> by default.
+      - name: Previous and Next Chapter
+        icon: hotkeys
+        desc: >
+          Uses <strong>MENU + L1</strong> and <strong>MENU + R1</strong> by default. Previous Chapter goes
+          to the start of the current chapter first.

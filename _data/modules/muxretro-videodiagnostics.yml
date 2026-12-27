@@ -2,8 +2,6 @@ description: >
   Read-only details about the current video and audio path. Video Diagnostics helps identify scaling, cadence,
   shader, correction, and presentation problems without changing any setting.
 
-goback: muxretro-settings
-
 visible:
   - name: Refresh Rate
     icon: fpslimit
@@ -38,6 +36,3 @@ visible:
   - name: Run Ahead Cost
     icon: runahead
     desc: The measured work associated with Run Ahead when active.
-  - name: External Overlay
-    icon: overlay
-    desc: Whether an external stage overlay is active.

@@ -4,11 +4,11 @@ title: Tour Map
 permalink: /tour/map
 parent: Grand Tour
 nav_order: 0
-has_toc: false
 map_icons:
   MustardOS Frontend: muxlaunch/explore
   Pickles Menu: muxretro/settings
   Wasabi Menu: muxmedia/video
+  Chutney Menu: muxreader/chutney
   Installer: muxinstall/install
   Mustard Terminal: muxterm/terminal
 ---
@@ -39,7 +39,7 @@ filter to find a screen by name and jump straight to it.
         <span>{{ map_root.title }}</span>
     </summary>
     <p class="tour-map-root"><a href="{{ map_root.url }}">Open {{ map_root.title }}</a></p>
-    {%- include tour_map.html node=map_root menu=map_root.title -%}
+    {%- include tour_map.html kids=map_root.kids -%}
 </details>
 {%- endfor -%}
 </div>

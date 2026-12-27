@@ -1,0 +1,31 @@
+{%- assign meta_name = page.full_title | default: page.title | default: site.title -%}
+{%- assign meta_title = meta_name | append: " | " | append: site.title -%}
+{%- if meta_name == site.title -%}{%- assign meta_title = site.title -%}{%- endif -%}
+{%- assign meta_text = page.description -%}
+{%- if meta_text == nil and page.layout == "release" -%}
+  {%- assign meta_text = "What changed in MustardOS " | append: page.title | append: ", with its downloads and checksums." -%}
+{%- endif -%}
+{%- if meta_text == nil and page.manifest -%}
+  {%- assign meta_text = "The cores you can use for " | append: page.title | append: " content in MustardOS, and which one is the default." -%}
+{%- endif -%}
+{%- if meta_text == nil and page.layout == "systems_category" -%}
+  {%- assign meta_text = "The " | append: page.title | append: " systems MustardOS supports, with the cores for each one." -%}
+{%- endif -%}
+{%- if meta_text == nil -%}{%- assign meta_text = content | page_summary -%}{%- endif -%}
+{%- assign meta_text = meta_text | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign meta_url = page.url | replace: "/index.html", "/" | absolute_url -%}
+{%- assign meta_image = page.image | default: site.image | absolute_url -%}
+<title>{{ meta_title | escape_once }}</title>
+    <meta name="description" content="{{ meta_text | escape_once }}">
+    <link rel="canonical" href="{{ meta_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:locale" content="{{ site.lang | replace: '-', '_' }}">
+    <meta property="og:title" content="{{ meta_name | escape_once }}">
+    <meta property="og:description" content="{{ meta_text | escape_once }}">
+    <meta property="og:url" content="{{ meta_url }}">
+    <meta property="og:image" content="{{ meta_image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The MustardOS logo">
+    <meta name="twitter:card" content="summary_large_image">

@@ -1,0 +1,13 @@
+{
+  "copies": {
+    "bios_md.bin": ["45e298905a08f9cfb38fd504cd6dbc84"],
+    "kick40060.cd32": ["f2f241bf094168cfb9e7805dc2856433"],
+    "palmos40-en-m500.rom": ["f50e4d5e4d98dc831f2c34a9107651eb"],
+    "palmos52-en-t3.rom": ["de46ec84d9aabf655eabdf9b00a3845d"],
+    "quasi88/n88_0.rom": ["d675a2ca186c6efcd6277b835de4c7e5"],
+    "quasi88/n88_1.rom": ["e844534dfe5744b381444dbe61ef1b66"],
+    "quasi88/n88_2.rom": ["6548fa45061274dee1ea8ae1e9e93910"],
+    "quasi88/n88_3.rom": ["fc4b76a402ba501e6ba6de4b3e8b4273"]
+  },
+  "personal": ["dc/dc_flash.bin", "dsi_firmware.bin", "dsi_nand.bin", "firmware.bin"]
+}

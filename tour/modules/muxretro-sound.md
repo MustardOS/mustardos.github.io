@@ -7,5 +7,4 @@ permalink: /tour/modules/muxretro-sound
 parent: Settings
 ancestor: Pickles Menu
 nav_order: 6
-has_toc: false
 ---

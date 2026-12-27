@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
+  const {saveFile, statusLine} = window.MUPage;
+  const setStatus = statusLine("eq-status");
   const BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
   const LABELS = ["Pre", "31", "62", "125", "250", "500", "1K", "2K", "4K", "8K", "16K"];
   const LIMIT = 12;
@@ -24,11 +26,6 @@
   let gains = new Array(11).fill(0);
   let audio = null;
   let bypass = false;
-
-  function setStatus(text, kind = "") {
-    $("#eq-status").textContent = text;
-    $("#eq-status").className = `status ${kind}`.trim();
-  }
 
   function clamp(value) {
     return Math.max(-LIMIT, Math.min(LIMIT, Math.round(value / STEP) * STEP));
@@ -86,11 +83,14 @@
   function drawCurve() {
     const canvas = $("#eq-curve");
     const context = canvas.getContext("2d");
-    const style = getComputedStyle(document.body);
+    const style = getComputedStyle(canvas);
     const ink = style.color;
-    const accent = getComputedStyle(document.querySelector("a")).color;
-    const {width, height} = canvas;
-    context.clearRect(0, 0, width, height);
+    const accent = style.getPropertyValue("--accent").trim();
+    const scale = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.scale(scale, scale);
     const range = 18;
     const y = value => height / 2 - value / range * (height / 2 - 8);
     const x = frequency => (Math.log10(frequency) - Math.log10(20)) / (Math.log10(20000) - Math.log10(20)) * width;
@@ -103,7 +103,7 @@
       context.lineTo(width, y(value));
       context.stroke();
     }
-    context.globalAlpha = 0.6;
+    context.globalAlpha = 0.85;
     context.fillStyle = ink;
     context.font = "12px sans-serif";
     BANDS.forEach((frequency, index) => {
@@ -257,13 +257,7 @@
 
   $("#eq-download").addEventListener("click", () => {
     const name = $("#eq-name").value.replace(/[\\/:*?"<>|]/g, "").trim() || "My Profile";
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([fileText()], {type: "text/plain"}));
-    link.download = `${name}.eq`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    saveFile(`${name}.eq`, fileText(), "text/plain");
     setStatus(`Downloaded ${name}.eq.`, "good");
   });
 
@@ -280,7 +274,8 @@
   });
 
   buildSliders();
-  drawCurve();
+  new ResizeObserver(drawCurve).observe($("#eq-curve"));
+  document.addEventListener("schemechange", drawCurve);
 
   const device = window.MUTool;
   if (device) {

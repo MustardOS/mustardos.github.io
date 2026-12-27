@@ -1,8 +1,6 @@
 description: >
   Add a shaped edge around video content and preview every change over the current picture.
 
-goback: muxmedia-settings
-
 visible:
   - name: Shape
     icon: border

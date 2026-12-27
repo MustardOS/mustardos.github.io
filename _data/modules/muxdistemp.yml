@@ -1,10 +1,7 @@
 description: >
-  Display Temperature lets you automatically shift the colour warmth of your screen between sunrise and sunset,
-  similar to a night light or blue light filter, or set a single fixed colour temperature manually. This is only
-  available on devices that support on-device colour temperature adjustment.<br><br>A warmer
-  screen can reduce eye strain during evening play.
-
-goback: muxtweakgen
+  Warms the colours of your screen between sunset and sunrise, like the night light on a phone, or keeps them at one
+  temperature you choose. This is only available on devices that can change their colour temperature.<br><br>A
+  warmer screen can be easier on your eyes when you play in the evening.
 
 visible:
   - name: Schedule

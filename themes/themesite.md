@@ -2,9 +2,7 @@
 layout: default
 title: Themes
 permalink: /themes
-nav_enabled: true
 nav_order: 5
-has_children: true
 ---
 
 # **Themes**
@@ -55,7 +53,7 @@ when the theme creator supplies one.
 <div class="guide" markdown="0">
     <h2 class="guide-heading">Creating a theme</h2>
 
-    <div class="guide-grid compact">
+    <div class="guide-grid compact three">
         <a class="guide-card" href="/themes/structure">
             <img src="/tour/assets/glyphs/muxtheme/folder.svg" alt="" width="36" height="36">
             <span class="guide-title">Theme Structure</span>
@@ -75,6 +73,11 @@ when the theme creator supplies one.
             <img src="/tour/assets/glyphs/muxconfig/colour.svg" alt="" width="36" height="36">
             <span class="guide-title">Scheme Files</span>
             <span class="guide-text">The colours, sizes and layout values for every screen.</span>
+        </a>
+        <a class="guide-card" href="/themes/layout">
+            <img src="/tour/assets/glyphs/muxcustom/backgroundscale.svg" alt="" width="36" height="36">
+            <span class="guide-title">Theme Layouts</span>
+            <span class="guide-text">Coverflow, bubbles and other free arrangements, with 3D turns for grids and lists.</span>
         </a>
         <a class="guide-card" href="/themes/alternative">
             <img src="/tour/assets/glyphs/muxcustom/alternate.svg" alt="" width="36" height="36">

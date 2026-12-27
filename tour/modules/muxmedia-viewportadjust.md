@@ -7,5 +7,4 @@ permalink: /tour/modules/muxmedia-viewportadjust
 parent: Display
 ancestor: Wasabi Menu
 nav_order: 1
-has_toc: false
 ---

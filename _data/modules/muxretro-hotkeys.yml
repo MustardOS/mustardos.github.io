@@ -2,8 +2,6 @@ description: >
   Configure shortcuts used while content is running. A shortcut combines <strong>MENU</strong> with one other
   button. Letting go of <strong>MENU</strong> without a shortcut opens the Pickles Menu.
 
-goback: muxretro-settings
-
 visible:
   - name: Hotkey Buttons
     icon: hotkeys

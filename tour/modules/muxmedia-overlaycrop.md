@@ -7,5 +7,4 @@ permalink: /tour/modules/muxmedia-overlaycrop
 parent: Overlay
 ancestor: Wasabi Menu
 nav_order: 3
-has_toc: false
 ---

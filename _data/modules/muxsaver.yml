@@ -1,0 +1,244 @@
+description: >
+  Fine tune the screensaver chosen in <strong>Power</strong>. Highlight <strong>Screensaver Type</strong> and press
+  <strong>Y</strong> to open the options for the screensaver selected there. Each screensaver has its own options,
+  shown below, and <strong>X</strong> previews the result before you save.
+
+section_note: >
+  Only the options for the selected screensaver are shown on the device. Disabled and Blank have no options.
+
+sections:
+  - name: DVD Bounce
+    desc: A logo drifting from edge to edge.
+    items:
+      - name: Colour
+        icon: colour
+        desc: >
+          How the logo is coloured. Default stays white and only changes colour on each bounce at the very top speed, Cycle on Bounce changes colour on every bounce, and Rainbow drifts slowly through every colour. Choose from Default, Cycle on Bounce or Rainbow.
+      - name: Logo Size
+        icon: size
+        desc: >
+          How large the bouncing logo is drawn. Choose from Small, Medium or Large.
+  - name: Starfield
+    desc: Stars streaming towards you from the centre of the screen.
+    items:
+      - name: Star Count
+        icon: count
+        desc: >
+          How many stars fly past at once. Choose from Few, Normal or Many.
+      - name: Trails
+        icon: trail
+        desc: >
+          Whether stars leave streaks behind them. Automatic only draws them at the very top speed. Choose from Automatic, Always or Never.
+  - name: Digital Rain
+    desc: Columns of characters falling down the screen.
+    items:
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the falling characters. Default is the familiar soft green. Choose from Default, White, Red, Orange, Amber, Green, Cyan, Blue, Purple or Pink.
+      - name: Character Size
+        icon: size
+        desc: >
+          How large each falling character is. Smaller characters fill the screen with more columns. Choose from Small, Medium or Large.
+  - name: Fireflies
+    desc: Glowing fireflies drifting in the dark.
+    items:
+      - name: Firefly Count
+        icon: count
+        desc: >
+          How many fireflies drift about the screen. Choose from 24, 48 or 96.
+      - name: Colour
+        icon: colour
+        desc: >
+          Warm gives a soft golden glow, Cool a pale blue, and Rainbow gives each firefly its own colour. Choose from Warm, Cool or Rainbow.
+  - name: Pulse Grid
+    desc: A grid that ripples outwards in waves.
+    items:
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the grid and its pulses. Choose from Default, White, Red, Orange, Amber, Green, Cyan, Blue, Purple or Pink.
+      - name: Cell Size
+        icon: size
+        desc: >
+          How large each square of the grid is. Choose from Small, Medium or Large.
+  - name: Circuit Trace
+    desc: Lines growing across the screen like a circuit board.
+    items:
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the circuit traces. Choose from Default, White, Red, Orange, Amber, Green, Cyan, Blue, Purple or Pink.
+      - name: Trace Count
+        icon: count
+        desc: >
+          How many traces can be drawing at the same time. Choose from 6, 12 or 24.
+      - name: Grid Size
+        icon: size
+        desc: >
+          How far apart the circuit lines are. Choose from Small, Medium or Large.
+  - name: Constellation
+    desc: Floating stars that join up with lines when they drift close.
+    items:
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the stars and the lines joining them. Choose from Default, White, Red, Orange, Amber, Green, Cyan, Blue, Purple or Pink.
+      - name: Star Count
+        icon: count
+        desc: >
+          How many stars float about the screen. Choose from 32, 64 or 128.
+      - name: Link Distance
+        icon: link
+        desc: >
+          How close two stars need to be before a line joins them. Choose from Short, Normal or Long.
+  - name: Mystify
+    desc: Twisting shapes trailing echoes behind them.
+    items:
+      - name: Shapes
+        icon: count
+        desc: >
+          How many shapes twist across the screen. Automatic shows two, or four at the very top speed. Choose from Automatic, 1, 2, 3 or 4.
+      - name: Trail Length
+        icon: trail
+        desc: >
+          How many echoes each shape leaves behind it. Choose from Short, Normal or Long.
+  - name: Maze Runner
+    desc: A runner escaping a hunter through a maze that builds itself.
+    items:
+      - name: Cell Size
+        icon: size
+        desc: >
+          How large each part of the maze is. Smaller cells make a bigger maze. Choose from Small, Medium or Large.
+      - name: Radar
+        icon: radar
+        desc: >
+          Whether the hunter sends out radar rings while it chases the runner. Choose from Disabled or Enabled.
+  - name: Block Fall
+    desc: Falling blocks that stack and clear on their own.
+    items:
+      - name: Block Size
+        icon: size
+        desc: >
+          How large the falling blocks are. Choose from Small, Medium or Large.
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the blocks and the board. Choose from Default, White, Red, Orange, Amber, Green, Cyan, Blue, Purple or Pink.
+  - name: Date and Time
+    desc: The time and date, fading between places on the screen.
+    items:
+      - name: Show Date
+        icon: clock
+        desc: >
+          Whether the date appears below the time. Choose from Disabled or Enabled.
+      - name: Show Seconds
+        icon: clock
+        desc: >
+          Whether the time includes seconds. Choose from Disabled or Enabled.
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the time and date. Default uses the text colour of the active theme. Choose from Default, White, Red, Orange, Amber, Green, Cyan, Blue, Purple or Pink.
+  - name: Video Wallpaper
+    desc: A video playing as the screensaver.
+    items:
+      - name: Shuffle
+        icon: shuffle
+        desc: >
+          Play a different video each time the screensaver starts, chosen from the theme video and the videos in your MUOS/wallpaper folder. Choose from Disabled or Enabled.
+  - name: Image Slideshow
+    desc: Your own images, one after another.
+    items:
+      - name: Image Time
+        icon: timer
+        desc: >
+          How long each image stays on the screen. Follow Speed uses the Screensaver Speed setting. Choose from Follow Speed, 5 Seconds, 10 Seconds, 20 Seconds, 30 Seconds or 60 Seconds.
+      - name: Transition
+        icon: transition
+        desc: >
+          How one image changes to the next. Choose from Crossfade or Cut.
+      - name: Order
+        icon: shuffle
+        desc: >
+          Name shows the images in order, starting from a random one. Random picks any image each time. Choose from Name or Random.
+  - name: Flying Box Art
+    desc: Box art from your content flying across the screen.
+    items:
+      - name: Box Count
+        icon: count
+        desc: >
+          How many boxes can fly across the screen at once. Choose from 4, 8 or 12.
+      - name: Box Size
+        icon: size
+        desc: >
+          How large the flying boxes are. Choose from Small, Medium or Large.
+  - name: Blue Screen
+    desc: An old style crash screen, followed by a pretend reboot.
+    items:
+      - name: Screens
+        icon: screens
+        desc: >
+          Which screens are shown. Crash and Reboot takes turns between the two. Choose from Crash and Reboot, Crash Only or Reboot Only.
+      - name: Background
+        icon: colour
+        desc: >
+          The colour behind the crash message. Choose from Blue or Black.
+  - name: Lava Lamp
+    desc: Slow blobs rising and falling in a lamp.
+    items:
+      - name: Blob Count
+        icon: count
+        desc: >
+          How many blobs float in the lamp. Random picks a new number each time. Choose from Random, 6, 9 or 12.
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the lamp. Random picks a new colour each time. Choose from Random, Amber, Ocean, Lime or Magenta.
+  - name: Gravity Glitch
+    desc: The screen breaking into pieces and falling apart.
+    items:
+      - name: Tile Size
+        icon: size
+        desc: >
+          How large the falling pieces of the screen are. Choose from Small, Medium or Large.
+      - name: Hold Time
+        icon: timer
+        desc: >
+          How long the screen stays whole before it starts to fall apart. Choose from Short, Normal or Long.
+  - name: Endless Hallway
+    desc: A walk down an endless pixel hallway.
+    items:
+      - name: Pixel Size
+        icon: size
+        desc: >
+          How chunky the hallway looks. Fine shows the most detail. Choose from Fine, Normal or Chunky.
+      - name: Paintings
+        icon: paintings
+        desc: >
+          Whether box art from your content hangs on the walls as paintings. Choose from Disabled or Enabled.
+      - name: Visitors
+        icon: visitors
+        desc: >
+          Whether someone occasionally crosses the hallway ahead. Choose from Disabled or Enabled.
+  - name: Pixel Moss
+    desc: Moss slowly growing over what was on the screen.
+    items:
+      - name: Cell Size
+        icon: size
+        desc: >
+          How large each patch of moss is. Choose from Small, Medium or Large.
+      - name: Flowers
+        icon: flowers
+        desc: >
+          Whether the moss flowers once it has covered the screen. Choose from Disabled or Enabled.
+      - name: Colour
+        icon: colour
+        desc: >
+          The colour of the moss. Random picks a new colour each time. Choose from Random, Moss, Lichen, Autumn or Frost.
+
+tip:
+  - info: Every option starts at a setting that matches how the screensaver has always looked, so nothing changes until you choose something different.
+  - info: Screensaver Speed in **Power** still applies to every screensaver.
+  - info: Leaving with unsaved changes asks whether to save or discard them.
+  - info: Screensaver options can also be set by a settings profile.

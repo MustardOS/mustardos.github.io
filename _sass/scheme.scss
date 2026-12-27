@@ -1,0 +1,66 @@
+.scheme-button {
+    flex: none;
+
+    svg {
+        display: block;
+        flex: none;
+        width: 1.3rem;
+        height: 1.3rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+    }
+
+    .to-light, .to-dark {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    [data-scheme="dark"] & .to-dark, [data-scheme="light"] & .to-light {
+        display: none;
+    }
+}
+
+.scheme-button.icon-only {
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--head);
+    cursor: pointer;
+
+    > span {
+        justify-content: center;
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    span > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    &:hover {
+        background: var(--row-on);
+        color: var(--ink);
+    }
+
+    @media (max-width: 40rem) {
+        display: none;
+    }
+}
+
+.menu .scheme-button.in-menu {
+    margin-top: 1rem;
+
+    @media (min-width: 40.01rem) {
+        display: none;
+    }
+}

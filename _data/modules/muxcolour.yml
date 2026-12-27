@@ -1,0 +1,283 @@
+description: >
+  Set your own colours over the active theme, one part of the screen at a time. Each section is separate, and anything
+  left on <strong>Theme</strong> keeps the theme's own colour, so you can change just the highlight and leave the rest
+  alone.<br><br>Your colours stay when you switch themes or alternatives. They are applied after the theme and before
+  the accessibility profiles, so High Contrast still wins when it is on.<br><br>An <strong>Alternative Theme</strong>
+  is a variant the theme maker designed, such as a light and a dark version, and it can change images, fonts, glyphs,
+  layout and spacing as well as colours. Custom Colours only change colours, work the same way on every theme, and
+  are layered on top of whichever theme and alternative you choose.
+
+section_note: >
+  Each part of the screen has its own section. Press <strong>L1</strong> or <strong>R1</strong> to move between them,
+  or press <strong>Left</strong> or <strong>Right</strong> while the section title is selected.
+
+sections:
+  - name: Preset Schemes
+    desc: >
+      Ready-made colour schemes and your own, listed under Reset to Default Scheme. Press <strong>Y</strong> to save the
+      colours of every section as a new scheme, as a single <code>.ini</code> file in <code>MUOS/colour</code>, or in
+      the folder you have open there. If every section is still on Theme there is nothing to save, and a message says
+      so. The presets sit in the <strong>Preinstalled</strong> folder. Your own schemes live in
+      <code>MUOS/colour</code>, either as single files or in folders one level deep, and each folder gets its own row.
+      Loading a scheme or resetting changes every section at once, and nothing is kept until you leave the screen and
+      save.
+    items:
+      - name: Reset to Default Scheme
+        icon: schemereset
+        desc: >
+          Puts every section back to <strong>Theme</strong>, after asking you to confirm.
+      - name: Folders
+        icon: folder
+        desc: >
+          Press <strong>A</strong> to open a folder and <strong>B</strong> to go back. The Preinstalled folder holds
+          twelve schemes, some calm and some not: Midnight Library, Sunday Morning Tea, Harbour Fog, Lavender Field at
+          Dusk, Embers and Ash, Grandma's Velvet Sofa, Haunted Arcade Carpet, Lemon Shark, Bubblegum Thunderstorm,
+          Toxic Pickle Jar, Vaporwave Laundromat and Deep Sea Disco. Each one passes the same readability checks as
+          this screen.
+      - name: Schemes
+        icon: scheme
+        desc: >
+          Every scheme has its own row. Press <strong>A</strong> to load one, or <strong>X</strong> to remove one of
+          your own. Each file holds one <code>key=value</code> line per section, such as <code>highlight=C69200</code>
+          or <code>background=1E1A12:0A0907</code> for a gradient. Sections a file leaves out stay on Theme.
+
+  - name: Highlight Background
+    desc: >
+      The bar behind the selected item in lists, and the selection in dialogues, grids and the keyboard. A custom
+      colour is drawn solid, even on themes that only colour the selected text.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>None</strong>, which removes the bar so only
+          the Highlight Text colour marks the selected item.
+
+  - name: Highlight Text
+    desc: >
+      The text and glyph of the selected item.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the highlight.
+
+  - name: Highlight Shadow
+    desc: >
+      The soft shadow behind the selected item's text. It only shows when Shadow Rendering is on and the theme draws
+      one.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which uses a shade of the
+          highlight background: deeper behind light text and paler behind dark text, so the shadow adds depth rather
+          than a glow.
+
+  - name: Background
+    desc: >
+      The colour behind everything on screen. Wallpaper from the theme still shows over it.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Gradient</strong>, which fades from the colour
+          at the top of the screen to a second colour at the bottom, like the bundled MustardOS theme. Gradient adds
+          <strong>Gradient Red</strong>, <strong>Gradient Green</strong>, <strong>Gradient Blue</strong> and
+          <strong>Gradient Lightness</strong> for the bottom colour.
+
+  - name: Text
+    desc: >
+      The text of items that are not selected.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the background.
+
+  - name: Text Shadow
+    desc: >
+      The soft shadow behind the text of items that are not selected. It only shows when Shadow Rendering is on and
+      the theme draws one.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which uses a shade of the
+          background: deeper behind light text and paler behind dark text.
+
+  - name: Glyphs
+    desc: >
+      The glyphs beside items that are not selected, and grid images on themes that tint them. The selected item's
+      glyph follows Highlight Text.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever stands out more on the background.
+
+  - name: Borders
+    desc: >
+      The borders around dialogues, help boxes and messages, and their titles when the colour is easy enough to read.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong> or <strong>Custom</strong>.
+
+  - name: Header Background
+    desc: >
+      The strip along the top of the screen. A custom colour is drawn solid, even on themes that leave the header see
+      through. On those themes, Theme lets the screen background show through.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>None</strong>, which removes the header
+          background so the screen background shows through.
+
+  - name: Header Text
+    desc: >
+      The title, clock and status glyphs in the header.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the header.
+
+  - name: Status Icons
+    desc: >
+      The battery, Wi-Fi and Bluetooth glyphs in the header. Wi-Fi and Bluetooth show a dimmer shade while they are
+      not connected, and the battery keeps the theme's charging and low colours.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever stands out more on the header.
+
+  - name: Footer Background
+    desc: >
+      The strip along the bottom of the screen. A custom colour is drawn solid, even on themes that leave the footer
+      see through. On those themes, Theme lets the screen background show through.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>None</strong>, which removes the footer
+          background so the screen background shows through.
+
+  - name: Footer Text
+    desc: >
+      The button glyphs and their labels in the footer.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the footer.
+
+  - name: Dialogue Background
+    desc: >
+      Behind dialogues, messages and the volume and brightness panel.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong> or <strong>Custom</strong>.
+
+  - name: Dialogue Text
+    desc: >
+      The titles and text in dialogues and messages. A custom Borders colour takes over the titles when it is easy to
+      read.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the dialogue background.
+
+  - name: Help Background
+    desc: >
+      Behind the help and information boxes opened with <strong>MENU</strong>.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong> or <strong>Custom</strong>.
+
+  - name: Help Text
+    desc: >
+      The titles and text in help and information boxes, and in task progress. A custom Borders colour takes over the
+      titles when it is easy to read.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the help background.
+
+  - name: Keyboard Background
+    desc: >
+      The on-screen keyboard and its keys. The selected key follows Highlight Background.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong> or <strong>Custom</strong>.
+
+  - name: Keyboard Text
+    desc: >
+      The letters on the on-screen keyboard keys. The selected key follows Highlight Text.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong>, <strong>Custom</strong>, or <strong>Automatic</strong>, which picks black or white,
+          whichever is easier to read on the keys.
+
+  - name: Progress Bar
+    desc: >
+      The filled part of the volume, brightness and task progress bars, with a faint shade of it for the empty track.
+    items:
+      - name: Colour
+        icon: mode
+        desc: >
+          <strong>Theme</strong> or <strong>Custom</strong>.
+
+settings_desc: >
+  These appear in every section once its Colour is set to <strong>Custom</strong>, or <strong>Gradient</strong> for the
+  Background. A bar beside each one shows the
+  value, and the screen updates as you change it.
+
+settings:
+  - name: Red
+    icon: red
+    desc: >
+      How much red is in the colour, from 0 to 255. Hold <strong>Left</strong> or <strong>Right</strong> to move
+      faster.
+  - name: Green
+    icon: green
+    desc: >
+      How much green is in the colour, from 0 to 255. Hold <strong>Left</strong> or <strong>Right</strong> to move
+      faster.
+  - name: Blue
+    icon: blue
+    desc: >
+      How much blue is in the colour, from 0 to 255. Hold <strong>Left</strong> or <strong>Right</strong> to move
+      faster.
+  - name: Lightness
+    icon: light
+    desc: >
+      Makes the colour lighter or darker while keeping its shade. The red, green and blue above move with it.
+
+tip:
+  - info: The screen shows your colours as you change them, so you can see the result before saving. Dialogue, help, keyboard and progress bar colours show once saved. Leaving without saving puts everything back.
+  - info: A section's colour is kept while you are on this screen, so you can switch it to **Theme** to compare and back to **Custom** without losing it.
+  - info: If a change makes text hard to read, such as Header Text on Header Background or Keyboard Text on Keyboard Background, a message says so straight away. Text needs a contrast of at least 4.5 to 1 against what is behind it, and glyphs and status icons 3 to 1, the WCAG minimum, checked at both ends of a gradient, and the highlight needs to stand a little apart from the background.
+  - info: Saving colours that are hard to read together always asks first.
+  - info: Press **X** to put the current section back to **Theme**, or to remove a saved scheme in Preset Schemes. Press **Y** in Preset Schemes to save a new scheme.
+  - info: Press **B** to leave, and choose whether to save your changes.

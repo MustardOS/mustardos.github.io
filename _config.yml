@@ -1,54 +1,26 @@
 title: MustardOS
 description: Custom Firmware (CFW) primarily for handheld devices. Configurable, themeable, friendly, easy-to-use.
-theme: just-the-docs
-
 url: https://muos.dev
+lang: en-AU
+image: /assets/logo/preview.png
 
-color_scheme: muos
+edit_url: https://github.com/MustardOS/mustardos.github.io/edit/main/
+release_url: https://github.com/MustardOS/release/releases
 
 defaults:
   - scope:
-      path: ""
+      path: tools
     values:
-      has_toc: false
+      contents: false
+  - scope:
+      path: lab.html
+    values:
+      contents: false
 
 plugins:
   - jekyll-sitemap
   - jekyll-last-modified-at
 
-gh_edit_link: true
-gh_edit_link_text: "Edit this page on GitHub"
-gh_edit_repository: "https://github.com/MustardOS/mustardos.github.io"
-gh_edit_branch: "main"
-gh_edit_view_mode: "edit"
-
-last_edit_timestamp: true
-last_edit_time_format: "%B %-d, %Y"
-
 sass:
   sourcemap: never
-  quiet_deps: true # silence deprecation warnings from just-the-docs' own vendored Sass, which we do not control
-  silence_deprecations: [import] # just-the-docs' own entry stylesheets still use @import; not ours to migrate
-
-aux_links:
-  Download: /devices
-  Community: https://community.muos.dev/
-  Discord: https://discord.gg/mustardos-1152022492001603615
-  Support: https://ko-fi.com/xonglebongle
-
-callouts:
-  warning:
-    title: Warning
-    color: blue
-  highlight:
-    title: Attention
-    color: yellow
-  note:
-    title: Note
-    color: purple
-  important:
-    title: Important
-    color: red
-  new:
-    title: New
-    color: green
+  style: compressed

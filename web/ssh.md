@@ -4,7 +4,6 @@ title: Secure Shell
 permalink: /web/ssh
 parent: Web Services
 nav_order: 3
-has_toc: false
 ---
 
 # **Secure Shell**
@@ -36,6 +35,6 @@ Secure Shell gives complete control of the device. Enable it only on a network y
 password with `passwd` if you plan to keep remote access on.
 {: .warning }
 
-Your device keeps its SSH identity between restarts. After reflashing or replacing its storage, your computer may warn
+Your device keeps its SSH identity between reboots. After reflashing or replacing its storage, your computer may warn
 that the identity changed. Confirm you are connecting to the right device before removing the old record.
 {: .note }

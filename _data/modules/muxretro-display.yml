@@ -2,8 +2,6 @@ description: >
   A detailed reference for the Visuals section of Pickles Settings. Changes appear on the game picture as they are
   made.
 
-goback: muxretro-settings
-
 visible:
   - name: Vignette
     icon: border
@@ -42,4 +40,4 @@ tip:
   - info: Collection stores the path of the original item. Updating the original also updates the collected entry.
   - info: Files can be organised in creator folders one level deep. Folders inside a creator folder are not included.
   - info: Pickles shaders use a different format from RetroArch shaders.
-  - info: Shader parameters are saved with your other settings, so they can be kept per content, core, or directory.
+  - info: Shader parameters are saved with your other settings, so they can be kept for the content, core or folder.

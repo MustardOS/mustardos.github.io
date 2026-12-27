@@ -2,8 +2,6 @@ description: >
   Move, stretch, and zoom the game picture until it sits exactly where you want it. Each change happens live
   behind the menu, so you can watch the picture shift as you press left and right.
 
-goback: muxretro-settings
-
 visible:
   - name: X Offset
     icon: viewportx

@@ -3,8 +3,6 @@ layout: default
 title: Task Toolkit
 permalink: /tasks
 nav_order: 7.5
-has_children: true
-has_toc: false
 ---
 
 # **Task Toolkit**

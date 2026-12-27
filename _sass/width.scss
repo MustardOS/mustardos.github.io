@@ -1,0 +1,44 @@
+:root {
+    --page-width: 100vw;
+    --shown-width: min(100vw, var(--page-width));
+}
+
+.top-bar, .frame {
+    max-width: var(--page-width);
+    margin-inline: auto;
+}
+
+.top-bar {
+    border-image: linear-gradient(var(--bg), var(--bg)) fill 0 / 0 / 0 100vw;
+}
+
+.page-width {
+    display: none;
+    flex: none;
+    padding-block: 0.4rem;
+    cursor: pointer;
+}
+
+@media (min-width: 56.01rem) {
+    .top-bar {
+        container: top-bar / inline-size;
+    }
+
+    @container top-bar (max-width: 107.5rem) {
+        .top-links:not(.top-aside) {
+            display: none;
+        }
+    }
+}
+
+@media (min-width: 59.5rem) {
+    .top-aside {
+        display: flex;
+    }
+}
+
+@media (min-width: 96.01rem) {
+    .page-width {
+        display: block;
+    }
+}

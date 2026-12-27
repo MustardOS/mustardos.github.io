@@ -1,9 +1,6 @@
 description: >
-  Assign alternative visual icons to your content, helping you quickly identify special attributes or personal 
-  categories in your library. Tags can mark progress, status, or content type. Think of these glyphs as tiny visual 
-  notes for how you view or use your content.
-
-goback: muxoption
+  Give your content a different icon so you can spot it in a list. Tags can show what you have finished, what you
+  are still playing or what kind of game it is. Think of them as tiny notes to yourself.
 
 visible:
   - name: Abandoned

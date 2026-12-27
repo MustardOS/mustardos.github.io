@@ -3,8 +3,6 @@ description: >
   manager required.<br><br>The catalogue and its preview images are fetched automatically the first time you open
   this screen, and each entry shows whether it has already been downloaded.
 
-goback: muxtheme
-
 visible:
   - name: Theme
     icon: theme

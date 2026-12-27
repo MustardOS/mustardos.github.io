@@ -1,0 +1,1889 @@
+{
+  "3do_arcade_saot.bin": {
+    "md5": [
+      "8970fc987ab89a7f64da9f8a8c4333ff"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "5200.rom": {
+    "md5": [
+      "281f20ea4320404ec820fb7ec0693b38"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "64dd_ipl.bin": {
+    "md5": [
+      "8d3d9f294b6e174bc7b1d2fd1c727530"
+    ],
+    "size": [
+      4194304
+    ]
+  },
+  "7800 bios (u).rom": {
+    "md5": [
+      "0763f1ffb006ddbe32e52d497ee848ae"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "aes.zip": {
+    "md5": [
+      "9d2ff2333e23910cf56f7f785609d36a"
+    ],
+    "size": [
+      850591
+    ]
+  },
+  "ataribas.rom": {
+    "md5": [
+      "0bac0c6a50104045d902df4503a4c30b"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "atariosa.rom": {
+    "md5": [
+      "eb1f32f5d9f382db1bbfb8d7f9cb343a"
+    ],
+    "size": [
+      10240
+    ]
+  },
+  "atariosb.rom": {
+    "md5": [
+      "4177f386a3bac989a981d3fe3388cb6c",
+      "a3e8d617c95d08031fe1b20d541434b2"
+    ],
+    "size": [
+      10240
+    ]
+  },
+  "atarixl.rom": {
+    "md5": [
+      "06daac977823773a3eea3422fd26a703"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "bas13.rom": {
+    "md5": [
+      "c2fc43556eb6b7b25bdf5955bd9df825"
+    ],
+    "size": []
+  },
+  "bios.gg": {
+    "md5": [
+      "672e104c3be3a238301aceffc3b23fd6"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "bios.min": {
+    "md5": [
+      "1e4fb124a3a886865acb574f388c803d"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "bios.sms": {
+    "md5": [
+      "840481177270d5642a14ca71ee72844c"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bios7.bin": {
+    "md5": [
+      "df692a80a5b1bc90728bc3dfc76cd948"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "bios9.bin": {
+    "md5": [
+      "a392174eb3e572fed6447e956bde4b25"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "bios_cd_e.bin": {
+    "md5": [
+      "e66fa1dc5820d254611fdcdba0662372"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "bios_cd_j.bin": {
+    "md5": [
+      "278a9397d192149e84e820ac621a8edd"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "bios_cd_u.bin": {
+    "md5": [
+      "2efd74e3232ff260e371b99f84024f7f",
+      "854b9150240a198070150e4566ae1290"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "bios_e.sms": {
+    "md5": [
+      "840481177270d5642a14ca71ee72844c"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bios_j.sms": {
+    "md5": [
+      "24a519c53f67b00640d0048ef7089105"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bios_md.bin": {
+    "md5": [
+      "45e298905a08f9cfb38fd504cd6dbc84",
+      "d3293ebaaa7f4eb2a6766b68a0fb4609"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "bios_u.sms": {
+    "md5": [
+      "840481177270d5642a14ca71ee72844c"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bk/b11m_bos.rom": {
+    "md5": [
+      "fe4627d1e3a1535874085050733263e7"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bk/b11m_ext.rom": {
+    "md5": [
+      "dc52f365d56fa1951f5d35b1101b9e3f"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bk/bas11m_0.rom": {
+    "md5": [
+      "946f6f23ded03c0e26187f0b3ca75993"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "bk/bas11m_1.rom": {
+    "md5": [
+      "1e6637f32aa7d1de03510030cac40bcf"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bk/basic10.rom": {
+    "md5": [
+      "3fa774326d75410a065659aea80252f0"
+    ],
+    "size": [
+      24576
+    ]
+  },
+  "bk/disk_327.rom": {
+    "md5": [
+      "5015228eeeb238e65da8edcd1b6dfac7"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "bk/focal10.rom": {
+    "md5": [
+      "5737f972e8638831ab71e9139abae052"
+    ],
+    "size": [
+      24576
+    ]
+  },
+  "bk/monit10.rom": {
+    "md5": [
+      "95f8c41c6abf7640e35a6a03cecebd01"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "bootloader-dbvz.rom": {
+    "md5": [
+      "9da101cd2317830649a31f8fa46debec"
+    ],
+    "size": [
+      512
+    ]
+  },
+  "bs-x.bin": {
+    "md5": [
+      "fed4d8242cfbed61343d53d48432aced"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "c52.bin": {
+    "md5": [
+      "f1071cdb0b6b10dde94d3bc8a6146387"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "cgb_boot.bin": {
+    "md5": [
+      "dbfce9db9deaa2567f6a84fde55f9680"
+    ],
+    "size": [
+      2304
+    ]
+  },
+  "cm32l_control.rom": {
+    "md5": [
+      "bfff32b6144c1d706109accb6e6b1113"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "cm32l_pcm.rom": {
+    "md5": [
+      "08cdcfa0ed93e9cb16afa76e6ac5f0a4"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "coco3.rom": {
+    "md5": [
+      "7233c6c429f3ce1c7392f28a933e0b6f"
+    ],
+    "size": []
+  },
+  "coco3p.rom": {
+    "md5": [
+      "4ae57e5a8e7494e5485446fefedb580b"
+    ],
+    "size": []
+  },
+  "colecovision.rom": {
+    "md5": [
+      "2c66f5911e5b42b8ebe113403548eee7"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "cx4.data.rom": {
+    "md5": [
+      "037ac4296b6b6a5c47c440188d3c72e3"
+    ],
+    "size": [
+      3072
+    ]
+  },
+  "d32.rom": {
+    "md5": [
+      "3420b96031078a4ef408cad7bf21a33f"
+    ],
+    "size": []
+  },
+  "d64_1.rom": {
+    "md5": [
+      "5f0bee59710e55f5880e74890912ed78"
+    ],
+    "size": []
+  },
+  "d64_2.rom": {
+    "md5": [
+      "fd91edce7be5e7c2d88e46b76956a8aa"
+    ],
+    "size": []
+  },
+  "dc/airlbios.zip": {
+    "md5": [
+      "7a11bfe0cc72886d032e386db68f890c"
+    ],
+    "size": [
+      715730
+    ]
+  },
+  "dc/awbios.zip": {
+    "md5": [
+      "85254fbe320ca82a768ec2c26bb08def"
+    ],
+    "size": [
+      42296
+    ]
+  },
+  "dc/dc_boot.bin": {
+    "md5": [
+      "e10c53c2f8b90bab96ead2d368858623"
+    ],
+    "size": [
+      2097152
+    ]
+  },
+  "dc/f355bios.zip": {
+    "md5": [
+      "547f3d12aed389058ca06148f1cca0ed"
+    ],
+    "size": [
+      1394278
+    ]
+  },
+  "dc/f355dlx.zip": {
+    "md5": [
+      "1028615bcac4c31634a3364ce5c04044"
+    ],
+    "size": [
+      2328436
+    ]
+  },
+  "dc/hod2bios.zip": {
+    "md5": [
+      "f4011d3116500354edf7302a90402711"
+    ],
+    "size": [
+      1479106
+    ]
+  },
+  "dc/naomi.zip": {
+    "md5": [
+      "526eda1e2a7920c92c88178789d71d84"
+    ],
+    "size": [
+      9321533
+    ]
+  },
+  "dc/naomi2.zip": {
+    "md5": [
+      "c50072cbab75673e1b1a6b94355e6fa8"
+    ],
+    "size": [
+      7022501
+    ]
+  },
+  "ddos10.rom": {
+    "md5": [
+      "1c965da49b6c5459b8353630aa1482e7"
+    ],
+    "size": []
+  },
+  "disk.rom": {
+    "md5": [
+      "80dcd1ad1a4cf65d64b7ba10504e8190"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "disk11.rom": {
+    "md5": [
+      "8cab28f4b7311b8df63c07bb3b59bfd5"
+    ],
+    "size": []
+  },
+  "disksys.rom": {
+    "md5": [
+      "ca30b50f880eb660a320674ed365ef7a"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "dmg_boot.bin": {
+    "md5": [
+      "32fbbd84168d3482956eb3c5051637f5"
+    ],
+    "size": [
+      256
+    ]
+  },
+  "dsi_bios7.bin": {
+    "md5": [
+      "559dae4ea78eb9d67702c56c1d791e81"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "dsi_bios9.bin": {
+    "md5": [
+      "87b665fce118f76251271c3732532777"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "dsp1.data.rom": {
+    "md5": [
+      "3d81b45fa0c2aa8b852dfb1ece7c0971"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "dsp1.program.rom": {
+    "md5": [
+      "ae209fbe789fbf11a48aea5ab1197321"
+    ],
+    "size": [
+      6144
+    ]
+  },
+  "dsp1b.data.rom": {
+    "md5": [
+      "1e3f568634a7d8284020dddc0ae905bc"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "dsp1b.program.rom": {
+    "md5": [
+      "d10f446888e097cbf500f3f663cf4f6d"
+    ],
+    "size": [
+      6144
+    ]
+  },
+  "dsp2.data.rom": {
+    "md5": [
+      "e9417e29223b139c3c4b635a2a3b8744"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "dsp2.program.rom": {
+    "md5": [
+      "aa6e5922a3ed5ded54f24247c11143c5"
+    ],
+    "size": [
+      6144
+    ]
+  },
+  "dsp3.data.rom": {
+    "md5": [
+      "0a81210c0a940b997dd9843281008ee6"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "dsp3.program.rom": {
+    "md5": [
+      "d99ca4562818d49cee1f242705bba6f8"
+    ],
+    "size": [
+      6144
+    ]
+  },
+  "dsp4.data.rom": {
+    "md5": [
+      "ee4990879eb68e3cbca239c5bc20303d"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "dsp4.program.rom": {
+    "md5": [
+      "a151023b948b90ffc23a5b594bb6fef2"
+    ],
+    "size": [
+      6144
+    ]
+  },
+  "ep128emu/roms/basic20.rom": {
+    "md5": [
+      "8e18edce4a7acb2c33cc0ab18f988482"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "ep128emu/roms/basic21.rom": {
+    "md5": [
+      "e972fe42b398c9ff1d93ff014786aec6"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "ep128emu/roms/brd.rom": {
+    "md5": [
+      "6af0402906944fd134004b85097c8524"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "ep128emu/roms/epd19hft.rom": {
+    "md5": [
+      "12cfc9c7e48c8a16c2e09edbd926d467"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "ep128emu/roms/epfileio.rom": {
+    "md5": [
+      "a68ebcbc73a4d2178d755b7755bf18fe"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "ep128emu/roms/exdos13.rom": {
+    "md5": [
+      "ddff70c014d1958dc75378b6c9aab6f8"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "ep128emu/roms/exos20.rom": {
+    "md5": [
+      "5ad3baaad3b5156d6b60b34229a676fb"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "ep128emu/roms/exos21.rom": {
+    "md5": [
+      "f36f24cbb87745fbd2714e4df881db09"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "ep128emu/roms/exos24uk.rom": {
+    "md5": [
+      "55af78f877a21ca45eb2df68a74fcc60"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "ep128emu/roms/hun.rom": {
+    "md5": [
+      "22167938f142c222f40992839aa21a06"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "ep128emu/roms/zt19hfnt.rom": {
+    "md5": [
+      "653daaf7b9b29c2c4e577f489580f247"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "ep128emu/roms/zt19uk.rom": {
+    "md5": [
+      "228540b6be83ae2acd7569c8ff0f91d0"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "exec.bin": {
+    "md5": [
+      "62e761035cb657903761800f4437b8af"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "extbas11.rom": {
+    "md5": [
+      "21070aa0496142b886c562bf76d7c113"
+    ],
+    "size": []
+  },
+  "fbneo/bubsys.zip": {
+    "md5": [
+      "f81298afd68a1a24a49a1a2d9f087964"
+    ],
+    "size": [
+      7950
+    ]
+  },
+  "fbneo/cchip.zip": {
+    "md5": [
+      "df6f8a3d83c028a5cb9f2f2be60773f3"
+    ],
+    "size": [
+      2700
+    ]
+  },
+  "fbneo/decocass.zip": {
+    "md5": [
+      "b7e1189b341bf6a8e270017c096d21b0"
+    ],
+    "size": [
+      16107
+    ]
+  },
+  "fbneo/isgsm.zip": {
+    "md5": [
+      "4a56d56e2219c5e2b006b66a4263c01c"
+    ],
+    "size": [
+      10207
+    ]
+  },
+  "fbneo/midssio.zip": {
+    "md5": [
+      "5904b0de768d1d506e766aa7e18994c1"
+    ],
+    "size": [
+      163
+    ]
+  },
+  "fbneo/namcoc69.zip": {
+    "md5": [
+      "ad9af7a9560cad74f1644328213748f6"
+    ],
+    "size": [
+      7771
+    ]
+  },
+  "fbneo/namcoc70.zip": {
+    "md5": [
+      "aa569a303793510b2b4173480148de4b"
+    ],
+    "size": [
+      7822
+    ]
+  },
+  "fbneo/namcoc75.zip": {
+    "md5": [
+      "17516c33298e52424ffb58afc2ad208c"
+    ],
+    "size": [
+      8709
+    ]
+  },
+  "fbneo/neogeo.zip": {
+    "md5": [
+      "00dad01abdbf8ea9e79ad2fe11bdb182"
+    ],
+    "size": [
+      1859335
+    ]
+  },
+  "fbneo/nmk004.zip": {
+    "md5": [
+      "bfacf1a68792d5348f93cf724d2f1dda"
+    ],
+    "size": [
+      3556
+    ]
+  },
+  "fbneo/pgm.zip": {
+    "md5": [
+      "87cc944eef4c671aa2629a8ba48a08e0"
+    ],
+    "size": [
+      2094636
+    ]
+  },
+  "fbneo/skns.zip": {
+    "md5": [
+      "3f956c4e7008804cb47cbde49bd5b908"
+    ],
+    "size": [
+      924762
+    ]
+  },
+  "fbneo/ym2608.zip": {
+    "md5": [
+      "79ae0d2bb1901b7e606b6dc339b79a97"
+    ],
+    "size": [
+      7609
+    ]
+  },
+  "fmpac.rom": {
+    "md5": [
+      "6f69cc8b5ed761b03afd78000dfb0e19"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "fuse/128p-0.rom": {
+    "md5": [
+      "a249565f03b98d004ee7f019570069cd"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/128p-1.rom": {
+    "md5": [
+      "6e09e5d3c4aef166601669feaaadc01c"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/256s-0.rom": {
+    "md5": [
+      "b9fda5b6a747ff037365b0e2d8c4379a"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/256s-1.rom": {
+    "md5": [
+      "643861ad34831b255bf2eb64e8b6ecb8"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/256s-2.rom": {
+    "md5": [
+      "d8ad507b1c915a9acfe0d73957082926"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/256s-3.rom": {
+    "md5": [
+      "ce0723f9bc02f4948c15d3b3230ae831"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/gluck.rom": {
+    "md5": [
+      "d5869034604dbfd2c1d54170e874fd0a"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "fuse/trdos.rom": {
+    "md5": [
+      "0da70a5d2a0e733398e005b96b7e4ba6"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "g7400.bin": {
+    "md5": [
+      "c500ff71236068e0dc0d0603d265ae76"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "galaksija/chrgen.bin": {
+    "md5": [
+      "ecae5c55d75a2fe0871d0ebd95663628"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "galaksija/rom1.bin": {
+    "md5": [
+      "c7ce14d6a81062db862f3ce5afedcfb6"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "galaksija/rom2.bin": {
+    "md5": [
+      "b406d05922dac2eaf3c2e68157b1b468"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "gb_bios.bin": {
+    "md5": [
+      "32fbbd84168d3482956eb3c5051637f5"
+    ],
+    "size": [
+      256
+    ]
+  },
+  "gba_bios.bin": {
+    "md5": [
+      "a860e8c0b6d573d191e4ec7db1b1e4f6"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "gbc_bios.bin": {
+    "md5": [
+      "dbfce9db9deaa2567f6a84fde55f9680"
+    ],
+    "size": [
+      2304
+    ]
+  },
+  "gexpress.pce": {
+    "md5": [
+      "6d2cb14fc3e1f65ceb135633d1694122"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "goldstar.bin": {
+    "md5": [
+      "8639fd5e549bd6238cfee79e3e749114"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "grom.bin": {
+    "md5": [
+      "0cd5946c6473e42e8e4c2137785e427f"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "jopac.bin": {
+    "md5": [
+      "279008e4a0db2dc5f1c048853b033828"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "kanji.rom": {
+    "md5": [
+      "febe8782b466d7c3b16de6d104826b34"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "keropi/cgrom.dat": {
+    "md5": [
+      "cb0a5cfcf7247a7eab74bb2716260269"
+    ],
+    "size": [
+      786432
+    ]
+  },
+  "keropi/iplrom.dat": {
+    "md5": [
+      "7fd4caabac1d9169e289f0f7bbf71d8e"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "keropi/iplrom30.dat": {
+    "md5": [
+      "f373003710ab4322642f527f567e020a"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "kick33180.a500": {
+    "md5": [
+      "85ad74194e87c08904327de1a9443b7a"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "kick34005.a500": {
+    "md5": [
+      "82a21c1890cae844b3df741f2762d48d"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "kick34005.cdtv": {
+    "md5": [
+      "89da1838a24460e4b93f4f0c5d92d48d"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "kick37175.a500": {
+    "md5": [
+      "dc10d7bdd1b6f450773dfb558477c230"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick37350.a600": {
+    "md5": [
+      "465646c9b6729f77eea5314d1f057951"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick39106.a1200": {
+    "md5": [
+      "b7cc148386aa631136f510cd29e42fc3"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick39106.a4000": {
+    "md5": [
+      "9b8bdd5a3fd32c2a5a6f5b1aefc799a5"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick40060.cd32": {
+    "md5": [
+      "5f8924d013dd57a89cf349f4cdedc6b1",
+      "f2f241bf094168cfb9e7805dc2856433"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick40060.cd32.ext": {
+    "md5": [
+      "bb72565701b1b6faece07d68ea5da639"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick40063.a600": {
+    "md5": [
+      "e40a5dfb3d017ba8779faba30cbd1c8e"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick40068.a1200": {
+    "md5": [
+      "646773759326fbac3b2311fd8c8793ee"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "kick40068.a4000": {
+    "md5": [
+      "9bdedde6a4f33555b4a270c8ca53297d"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "lynxboot.img": {
+    "md5": [
+      "fcd403db69f54290b51035d82f835e7b"
+    ],
+    "size": [
+      512
+    ]
+  },
+  "machines/shared roms/msx.rom": {
+    "md5": [
+      "364a1a579fe5cb8dba54519bcfcdac0d"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "macii.rom": {
+    "md5": [
+      "66223be1497460f1e60885eeb35e03cc"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "mc10.rom": {
+    "md5": [
+      "f29e94ff36577ffb6a787959e45bfe85"
+    ],
+    "size": []
+  },
+  "mpr-17933.bin": {
+    "md5": [
+      "3240872c70984b6cbfda1586cab68dbe"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "msx.rom": {
+    "md5": [
+      "364a1a579fe5cb8dba54519bcfcdac0d",
+      "aa95aea2563cd5ec0a0919b44cc17d47"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "msx2.rom": {
+    "md5": [
+      "ec3a01c91f24fbddcbcab0ad301bc9ef"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "msx2ext.rom": {
+    "md5": [
+      "2183c2aff17cf4297bdb496de78c2e8a"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "msx2p.rom": {
+    "md5": [
+      "6d8c0ca64e726c82a4b726e9b01cdf1e",
+      "847cc025ffae665487940ff2639540e5"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "msx2pext.rom": {
+    "md5": [
+      "7c8243c71d8f143b2531f01afa6a05dc"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "msxdos2.rom": {
+    "md5": [
+      "6418d091cd6907bbcf940324339e43bb"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "mt32_control.rom": {
+    "md5": [
+      "5626206284b22c2734f3e9efefcd2675"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "mt32_pcm.rom": {
+    "md5": [
+      "89e42e386e82e0cacb4a2704a03706ca"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/000-lo.lo": {
+    "md5": [
+      "fc7599f3f871578fe9a0453662d1c966"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "neocd/front-sp1.bin": {
+    "md5": [
+      "5c2366f25ff92d71788468ca492ebeca"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd.bin": {
+    "md5": [
+      "f39572af7584cb5b3f70ae8cc848aba2"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd_f.rom": {
+    "md5": [
+      "8834880c33164ccbe6476b559f3e37de"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd_sf.rom": {
+    "md5": [
+      "043d76d5f0ef836500700c34faef774d"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd_st.rom": {
+    "md5": [
+      "f6325a33c6d63ea4b9162a3fa8c32727"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd_sz.rom": {
+    "md5": [
+      "971ee8a36fb72da57aed01758f0a37f5"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd_t.rom": {
+    "md5": [
+      "de3cf45d227ad44645b22aa83b49f450"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/neocd_z.rom": {
+    "md5": [
+      "11526d58d4c524daef7d5d677dc6b004"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/ng-lo.rom": {
+    "md5": [
+      "e255264d85d5765013b1b2fa8109dd53"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "neocd/top-sp1.bin": {
+    "md5": [
+      "122aee210324c72e8a11116e6ef9c0d0"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neocd/uni-bioscd.rom": {
+    "md5": [
+      "08ca8b2dba6662e8024f9e789711c6fc"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "neogeo.zip": {
+    "md5": [
+      "00dad01abdbf8ea9e79ad2fe11bdb182"
+    ],
+    "size": [
+      1859335
+    ]
+  },
+  "np2kai/2608_bd.wav": {
+    "md5": [
+      "d94546e70f17fd899be8df3544ab6cbb"
+    ],
+    "size": [
+      19192
+    ]
+  },
+  "np2kai/2608_hh.wav": {
+    "md5": [
+      "08c54a0c1f774a5538a848a6665a34b4"
+    ],
+    "size": [
+      36722
+    ]
+  },
+  "np2kai/2608_rim.wav": {
+    "md5": [
+      "465ea0768b27da404aec45dfc501404b"
+    ],
+    "size": [
+      5288
+    ]
+  },
+  "np2kai/2608_sd.wav": {
+    "md5": [
+      "d71004351c8bbfdad53b18222c061d49"
+    ],
+    "size": [
+      15558
+    ]
+  },
+  "np2kai/2608_tom.wav": {
+    "md5": [
+      "96a4ead13f364734f79b0c58af2f0e1f"
+    ],
+    "size": [
+      23092
+    ]
+  },
+  "np2kai/2608_top.wav": {
+    "md5": [
+      "593cff6597ab9380d822b8f824fd2c28"
+    ],
+    "size": [
+      57016
+    ]
+  },
+  "np2kai/bios.rom": {
+    "md5": [
+      "cd237e16e7e77c06bb58540e9e9fca68"
+    ],
+    "size": [
+      98304
+    ]
+  },
+  "np2kai/font.bmp": {
+    "md5": [
+      "7da1e5b7c482d4108d22a5b09631d967"
+    ],
+    "size": [
+      524350
+    ]
+  },
+  "np2kai/font.rom": {
+    "md5": [
+      "38d32748ae49d1815b0614970849fd40"
+    ],
+    "size": [
+      288768
+    ]
+  },
+  "np2kai/itf.rom": {
+    "md5": [
+      "72ea51443070f0e9212bfc9b793ee28e"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "np2kai/sound.rom": {
+    "md5": [
+      "524473c1a5a03b17e21d86a0408ff827"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "o2rom.bin": {
+    "md5": [
+      "562d5ebf9e030a40d6fabfc2f33139fd"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "painter.rom": {
+    "md5": [
+      "403cdea1cbd2bb24fae506941f8f655e"
+    ],
+    "size": [
+      65536
+    ]
+  },
+  "palmos40-en-m500.rom": {
+    "md5": [
+      "abed11421f47bbf3f654af618e0c6a8a",
+      "f50e4d5e4d98dc831f2c34a9107651eb"
+    ],
+    "size": [
+      2359296
+    ]
+  },
+  "palmos41-en-m515.rom": {
+    "md5": [
+      "83cb1d1c76e568b916dc2e7c0bf669f6"
+    ],
+    "size": [
+      4194304
+    ]
+  },
+  "palmos52-en-t3.rom": {
+    "md5": [
+      "a46861541c63b20aba7bf172b0d853e1",
+      "de46ec84d9aabf655eabdf9b00a3845d"
+    ],
+    "size": [
+      16777216
+    ]
+  },
+  "palmos60-en-t3.rom": {
+    "md5": [
+      "c2fae3ff41cc4f94be0fdaed1523ea99"
+    ],
+    "size": [
+      16777216
+    ]
+  },
+  "panafz1-kanji.bin": {
+    "md5": [
+      "b8dc97f778a6245c58e064b0312e8281"
+    ],
+    "size": [
+      933636
+    ]
+  },
+  "panafz1.bin": {
+    "md5": [
+      "f47264dd47fe30f73ab3c010015c155b"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz10-norsa.bin": {
+    "md5": [
+      "1477bda80dc33731a65468c1f5bcbee9"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz10.bin": {
+    "md5": [
+      "51f2f43ae2f3508a14d9f56597e2d3ce"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz10e-anvil-norsa.bin": {
+    "md5": [
+      "cf11bbb5a16d7af9875cca9de9a15e09"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz10e-anvil.bin": {
+    "md5": [
+      "a48e6746bd7edec0f40cff078f0bb19f"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz10ja-anvil-kanji.bin": {
+    "md5": [
+      "428577250f43edc902ea239c50d2240d"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz1j-kanji.bin": {
+    "md5": [
+      "c23fb5d5e6bb1c240d02cf968972be37"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz1j-norsa.bin": {
+    "md5": [
+      "f6c71de7470d16abe4f71b1444883dc8"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "panafz1j.bin": {
+    "md5": [
+      "a496cfdded3da562759be3561317b605"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "pcfx.rom": {
+    "md5": [
+      "08e36edbea28a017f79f8d4f7ff9b6d7"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "ps1_rom.bin": {
+    "md5": [
+      "81bbe60ba7a3d1cea1d48c14cbcc647b"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "ps2-0230a-20080220.bin": {
+    "md5": [
+      "21038400dc633070a78ad53090c53017"
+    ],
+    "size": []
+  },
+  "psxonpsp660.bin": {
+    "md5": [
+      "c53ca5908936d412331790f4426c6c33"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "quasi88/disk.rom": {
+    "md5": [
+      "793f86784e5608352a5d7f03f03e0858"
+    ],
+    "size": [
+      2048
+    ]
+  },
+  "quasi88/n88.rom": {
+    "md5": [
+      "4f984e04a99d56c4cfe36115415d6eb8"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "quasi88/n88_0.rom": {
+    "md5": [
+      "d675a2ca186c6efcd6277b835de4c7e5",
+      "e28fe3f520bea594350ea8fb00395370"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "quasi88/n88_1.rom": {
+    "md5": [
+      "a8e298da7ac947669bcb1ff25cee0a83",
+      "e844534dfe5744b381444dbe61ef1b66"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "quasi88/n88_2.rom": {
+    "md5": [
+      "6548fa45061274dee1ea8ae1e9e93910",
+      "9d03154fd9abfc28c4e6d4dc705e6e23"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "quasi88/n88_3.rom": {
+    "md5": [
+      "e1791f8154f1cdf22b576a1a365b6e1f",
+      "fc4b76a402ba501e6ba6de4b3e8b4273"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "quasi88/n88jisho.rom": {
+    "md5": [
+      "2e548679423370262f36cbde38a22789"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "quasi88/n88knj1.rom": {
+    "md5": [
+      "d81c6d5d7ad1a4bbbd6ae22a01257603"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "quasi88/n88knj2.rom": {
+    "md5": [
+      "898a3b7b6c3326e8b2069765bca2b944"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "quasi88/n88n.rom": {
+    "md5": [
+      "2ff07b8769367321128e03924af668a0"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "same_cdi/bios/cdibios.zip": {
+    "md5": [
+      "709acce6e9c4043b851ea7429b8e7eff"
+    ],
+    "size": [
+      472798
+    ]
+  },
+  "same_cdi/bios/cdimono1.zip": {
+    "md5": [
+      "c59f92647701428bc453976740eb75cf"
+    ],
+    "size": [
+      660996
+    ]
+  },
+  "same_cdi/bios/cdimono2.zip": {
+    "md5": [
+      "97aa5f47030cd9fdb679d4fafbb0e332"
+    ],
+    "size": [
+      244291
+    ]
+  },
+  "sanyotry.bin": {
+    "md5": [
+      "35fa1a1ebaaeea286dc5cd15487c13ea"
+    ],
+    "size": [
+      1048576
+    ]
+  },
+  "saturn_bios.bin": {
+    "md5": [
+      "af5828fdff51384f99b3c4926be27762"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "scph1001.bin": {
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "scph101.bin": {
+    "md5": [
+      "6e3735ff4c7dc899ee98981385f6f3d0"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "scph5500.bin": {
+    "md5": [
+      "8dd7d5296a650fac7319bce665a6a53c"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "scph5501.bin": {
+    "md5": [
+      "490f666e1afb15b7362b406ed1cea246"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "scph5502.bin": {
+    "md5": [
+      "32736f17079d0b2b7024407c39bd3050"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "scph7001.bin": {
+    "md5": [
+      "1e68c231d0896b7eadcad1d7d8e76129"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "sega_101.bin": {
+    "md5": [
+      "85ec9ca47d8f6807718151cbcca8b964"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "sgb_bios.bin": {
+    "md5": [
+      "d574d4f9c12f305074798f54c091a8b4"
+    ],
+    "size": [
+      256
+    ]
+  },
+  "sl31253.bin": {
+    "md5": [
+      "ac9804d4c0e9d07e33472e3726ed15c3"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "sl31254.bin": {
+    "md5": [
+      "da98f4bb3242ab80d76629021bb27585"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "sl90025.bin": {
+    "md5": [
+      "95d339631d867c8f1d15a5f2ec26069d"
+    ],
+    "size": [
+      1024
+    ]
+  },
+  "st010.data.rom": {
+    "md5": [
+      "254d70762b6f59f99c27c395aba7d07d"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "st010.program.rom": {
+    "md5": [
+      "1d70019179a59a566a0bb5d3f2845544"
+    ],
+    "size": [
+      49152
+    ]
+  },
+  "st011.data.rom": {
+    "md5": [
+      "10bd3f4aa949737ab9836512c35bcc29"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "st011.program.rom": {
+    "md5": [
+      "95222ebf1c0c2990bcf25db43743f032"
+    ],
+    "size": [
+      49152
+    ]
+  },
+  "st018.data.rom": {
+    "md5": [
+      "49c898b60d0f15e90d0ba780dd12f366"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "st018.program.rom": {
+    "md5": [
+      "dda40ccd57390c96e49d30a041f9a9e7"
+    ],
+    "size": [
+      131072
+    ]
+  },
+  "stbios.bin": {
+    "md5": [
+      "d3a44ba7d42a74d3ac58cb9c14c6a5ca"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "syscard1.pce": {
+    "md5": [
+      "2b7ccb3d86baa18f6402c176f3065082"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "syscard2.pce": {
+    "md5": [
+      "3a456f0eccff039eb5ff045f56ec1c3b",
+      "3cdd6614a918616bfc41c862e889dd79"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "syscard3.pce": {
+    "md5": [
+      "38179df8f4ac870017db21ebcbf53114"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "ti83.rom": {
+    "md5": [
+      "d4448d09bbfde687c04f9e3310e023ab"
+    ],
+    "size": [
+      262144
+    ]
+  },
+  "ti83plus.rom": {
+    "md5": [
+      "8011181f810b5ec4e9d6a03f0e14257a"
+    ],
+    "size": [
+      524288
+    ]
+  },
+  "ti83se.rom": {
+    "md5": [
+      "c6ff8204c5c81b7be34614dbbd690c8b"
+    ],
+    "size": [
+      2097152
+    ]
+  },
+  "tos.img": {
+    "md5": [
+      "c1c57ce48e8ee4135885cee9e63a68a2"
+    ],
+    "size": [
+      196608
+    ]
+  },
+  "upd7801g.s01": {
+    "md5": [
+      "635a978fd40db9a18ee44eff449fc126"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "vice/jiffydos_1541-ii.bin": {
+    "md5": [
+      "1b1e985ea5325a1f46eb7fd9681707bf"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "vice/jiffydos_1571_repl310654.bin": {
+    "md5": [
+      "41c6cc528e9515ffd0ed9b180f8467c0"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "vice/jiffydos_1581.bin": {
+    "md5": [
+      "20b6885c6dc2d42c38754a365b043d71"
+    ],
+    "size": [
+      32768
+    ]
+  },
+  "vice/jiffydos_c128.bin": {
+    "md5": [
+      "cbbd1bbcb5e4fd8046b6030ab71fc021"
+    ],
+    "size": [
+      16384
+    ]
+  },
+  "vice/jiffydos_c64.bin": {
+    "md5": [
+      "be09394f0576cf81fa8bacf634daf9a2"
+    ],
+    "size": [
+      8192
+    ]
+  },
+  "vircon32bios.v32": {
+    "md5": [
+      "73f04397cbb2dafcf2047b19a856153a"
+    ],
+    "size": [
+      1073060
+    ]
+  },
+  "xmil/iplrom.x1": {
+    "md5": [
+      "eeeea1cd29c6e0e8b094790ae969bfa7"
+    ],
+    "size": [
+      4096
+    ]
+  },
+  "xmil/iplrom.x1t": {
+    "md5": [
+      "851e4a5936f17d13f8c39a980cf00d77"
+    ],
+    "size": [
+      2048
+    ]
+  }
+}

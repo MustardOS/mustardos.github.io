@@ -2,8 +2,6 @@ description: >
   Choose a Pickles shader for the game picture. The browser keeps catalogue actions at the top and sorts folders and
   files alphabetically without regard to letter case.
 
-goback: muxretro-settings
-
 visible:
   - name: Downloads
     icon: shader
@@ -26,8 +24,8 @@ visible:
   - name: Adjust
     icon: settings
     desc: >
-      Change the parameters supplied by the selected shader and reset them when required. Leaving with changes asks
-      where to save them, the same as any other Pickles setting.
+      Change the parameters supplied by the selected shader. <strong>Reset Parameters</strong> puts them back to the
+      values the shader came with. Leaving with changes asks where to save them, the same as any other Pickles setting.
 
 tip:
   - info: Use Collect on an original item to place it in Collection.

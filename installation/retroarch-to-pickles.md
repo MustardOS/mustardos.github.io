@@ -4,7 +4,6 @@ title: Moving from RetroArch
 permalink: /installation/retroarch-to-pickles
 nav_order: 3
 parent: Installation
-has_toc: false
 ---
 
 # **Moving from RetroArch**
@@ -16,7 +15,7 @@ up again, and how to bring your save games across.
 ## Choosing Pickles for your content
 
 Pickles is chosen first for any system that supports it. Content that was assigned to RetroArch before stays with
-RetroArch until you change it. Highlight the content or folder in Explore Content, press **X** to open Content Options,
+RetroArch until you change it. Highlight the content or folder in Explore, press **X** to open Content Options,
 choose **Core**, and press **Left** or **Right** to pick the Pickles version of the core. Use the **Recursive** scope
 on a top folder to change every folder below it at once, as described in
 [Core Assignment]({{ site.baseurl }}/systems/cores).
@@ -79,7 +78,7 @@ Pickles Menu, opened with **MENU** while you play.
 | RetroAchievements sign in    | [RetroAchievements]({{ site.baseurl }}/tour/modules/muxretro-settings-cheevo) in Settings                         |
 
 When you leave a Pickles settings screen after a change, it asks whether the change should apply to This Content,
-This Core, This Directory or This Session Only, which covers what game, core and directory overrides did in
+This Core, This Folder or This Session Only, which covers what game, core and content directory overrides did in
 RetroArch. [Pickles and Wasabi]({{ site.baseurl }}/docs/infrastructure/players) explains how these levels work
 together.
 

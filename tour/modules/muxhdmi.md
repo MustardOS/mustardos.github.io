@@ -6,5 +6,4 @@ glyph: muxhdmi
 permalink: /tour/modules/muxhdmi
 parent: General
 nav_order: 2
-has_toc: false
 ---

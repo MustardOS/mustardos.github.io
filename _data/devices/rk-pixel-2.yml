@@ -10,9 +10,11 @@ features:
   hdmi: 0
   screen: "640x480"
 downloads:
-  - variant:
-    hash: 2d2b3d79dacb6e9d049d6af8b6b10cc1231617533672dc515daaf188cfcf5a90
-    gofile: https://gofile.io/d/UJEelRBd
-    mega: https://mega.nz/file/E65l2bgJ#4I4p98-bwlvulOf_Ilx5aEPVEduK1C17nK4c6QoFErc
-    filen: https://app.filen.io/#/d/d247f7a7-f413-43a2-b72f-3ed2b991a162%2369576161705f575854442d494a37446b50567278616b6f714b7a567351575548
-    torrent: MustardOS_RK-PIXEL-2_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RK-PIXEL-2_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 851133800
+    hash: f5a142b16f7c90b9e041654db583190e53097aaef92d22018a96a327689ba44f
+  - edition: low-fat
+    file: Low-Fat-Mustard_RK-PIXEL-2_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 236730704
+    hash: 15beac47bd7c1ef756ef89028b5827bc9ebd55b423e63a8139982b428be54990

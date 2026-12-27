@@ -1,35 +1,16 @@
 (() => {
   "use strict";
 
-  // Pages copied into the Web Dashboard carry this marker, so the same tools can open and
-  // save files on the device there and keep using file pickers and downloads on the website.
-  if (!document.querySelector('meta[name="mustardos-device"]')) {
+  const {element} = window.MUPage;
+  const link = window.MUDevice;
+  const tool = document.querySelector(".tool");
+  if (link && tool) link.panel(tool);
+  if (!link || !link.live()) {
     window.MUTool = null;
     return;
   }
 
-  const SESSION_KEY = "muos-session";
   const encode = path => path.split("/").map(encodeURIComponent).join("/");
-
-  function session() {
-    try { return sessionStorage.getItem(SESSION_KEY) || ""; } catch (error) { return ""; }
-  }
-
-  function remember(token) {
-    try {
-      if (token) sessionStorage.setItem(SESSION_KEY, token);
-      else sessionStorage.removeItem(SESSION_KEY);
-    } catch (error) {
-      return;
-    }
-  }
-
-  function element(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
 
   function dialog(title) {
     const box = element("dialog", "device-dialog");
@@ -110,31 +91,13 @@
     });
   }
 
-  async function unlock() {
-    const code = await ask("Unlock the dashboard", "Web Dashboard Code", "", "Saving to the device needs the six digit code from Configuration > Connectivity > Web Dashboard Code on the device.");
-    if (!code) return false;
-    const response = await fetch("/api/session", { method: "POST", headers: { "X-muOS-Code": code }, cache: "no-store" });
-    let payload = {};
-    try { payload = await response.json(); } catch (error) { payload = {}; }
-    if (!response.ok || !payload.token) throw new Error(payload.error || "That code was not accepted");
-    remember(payload.token);
-    return true;
-  }
-
-  async function request(path, options = {}, retried = false) {
-    const headers = Object.assign({}, options.headers || {});
-    const token = session();
-    if (token) headers["X-muOS-Session"] = token;
-    const response = await fetch(path, { method: options.method || "GET", body: options.body, headers, cache: "no-store" });
-    if (response.status === 401 && !retried) {
-      remember("");
-      if (await unlock()) return request(path, options, true);
-      throw new Error("Not saved, the dashboard is still locked");
-    }
+  async function request(path, options = {}) {
+    const response = await link.request(path, options);
+    if (response.status === 401) throw new Error("Not saved. Enter the Web Dashboard Code in the Device Link window.");
     if (!response.ok) {
       let payload = {};
       try { payload = await response.json(); } catch (error) { payload = {}; }
-      throw new Error(payload.error || `Request failed (${response.status})`);
+      throw new Error(payload.error || response.error || `Request failed (${response.status})`);
     }
     return response;
   }
@@ -160,10 +123,14 @@
     core: async () => {
       const state = await json("/api/tools/core");
       const text = await (await request("/api/tools/core/core.json")).text();
-      return { source: state.source, text };
+      return { sources: state.systems || {}, text };
     },
-    saveCore: async text => { await request("/api/tools/core", { method: "POST", body: text }); },
-    resetCore: async () => { await request("/api/tools/core", { method: "DELETE" }); },
+    saveCore: async (namespace, system, text) => {
+      await request(`/api/tools/core/${encodeURIComponent(namespace)}/${encodeURIComponent(`${system}.json`)}`, { method: "POST", body: text });
+    },
+    resetCore: async system => {
+      await request(system ? `/api/tools/core/${encodeURIComponent(`${system}.json`)}` : "/api/tools/core", { method: "DELETE" });
+    },
     contentRoots: async () => (await json("/api/tools/content")).roots || [],
     folder: (root, dir) => json(`/api/tools/content/${root}/${dir ? `${encode(dir)}/` : ""}`),
     readPlaylist: async (root, path) => (await request(`/api/tools/content/${root}/${encode(path)}`)).text(),

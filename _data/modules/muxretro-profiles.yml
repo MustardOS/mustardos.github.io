@@ -2,8 +2,6 @@ description: >
   Apply a complete group of Pickles settings in one step or save the current setup as a named profile. Profiles do
   not change core options.
 
-goback: muxretro-settings
-
 visible:
   - name: Safe
     icon: settings
@@ -16,7 +14,7 @@ visible:
     desc: Apply settings that favour presentation on devices with enough performance available.
   - name: User Profiles
     icon: settings
-    desc: Apply or delete profiles you have saved previously. The current profile is identified in the value column.
+    desc: Apply or remove profiles you have saved previously. The current profile is identified in the value column.
   - name: Save Current
     icon: settings
     desc: >

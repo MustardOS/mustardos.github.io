@@ -1,8 +1,5 @@
 description: >
-  Quickly find your content across all storage. Whether you are looking within a single folder or across every 
-  connected storage device, this tool helps you locate specific content.
-
-goback: muxplore
+  Find content by name, in the folder you came from or across every connected storage device.
 
 visible:
   - name: Lookup
@@ -18,7 +15,8 @@ visible:
     icon: global
     desc: >
       Searches across all currently mounted and active storage devices, including SD1, SD2, and USB. Ideal for 
-      locating content when you are unsure which device or directory it resides in.
+      locating content when you are unsure which card or folder it is in.
 
 tip:
-  - info: A folder with a launch file set shows as a single result, just as it does in Explore Content, and choosing a result takes you straight to it.
+  - info: Press **Y** on a result to add it to a collection.
+  - info: A folder with a launch file set shows as a single result, just as it does in Explore, and choosing a result takes you straight to it.

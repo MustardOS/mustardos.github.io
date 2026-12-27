@@ -4,8 +4,6 @@ description: >
   <strong>A</strong> to rename the device or to connect and disconnect it, and <strong>X</strong> to forget it
   entirely and remove it from the paired list.
 
-goback: muxbtall
-
 visible:
   - name: Friendly Name
     icon: friendlyname

@@ -2,8 +2,6 @@ description: >
   Set the colour and brightness for a single lighting zone, reached by selecting it from the Zone list on the main
   RGB Lights screen. Every zone is independent, so changes made here only ever affect this one zone.
 
-goback: muxrgb
-
 visible:
   - name: Colour
     icon: colour

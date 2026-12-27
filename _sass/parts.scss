@@ -1,0 +1,100 @@
+@use "tokens" as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.45rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--head);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover:not(:disabled), &:focus-visible {
+        @include focused(var(--row-on));
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    p > & {
+        margin: 0.25rem 0.35rem 0.25rem 0;
+    }
+}
+
+.btn-primary {
+    background: var(--row-on);
+    color: var(--ink);
+
+    &:hover:not(:disabled), &:focus-visible {
+        background: var(--row-bright);
+    }
+}
+
+.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+}
+
+.btn, .link {
+    &.danger {
+        color: var(--bad);
+    }
+
+    &[data-glyph]::before {
+        @include glyph(1.1em);
+        content: "";
+    }
+}
+
+.link[data-glyph]::before {
+    display: inline-block;
+    margin-inline-end: 0.35em;
+    vertical-align: -0.2em;
+}
+
+.btn.danger:hover:not(:disabled), .btn.danger:focus-visible {
+    background: var(--bad);
+    color: var(--bg);
+}
+
+.btn-primary.danger {
+    background: var(--bad);
+    color: var(--bg);
+}
+
+.box {
+    @include tile;
+    padding: 1rem 1.1rem;
+
+    h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+    }
+}

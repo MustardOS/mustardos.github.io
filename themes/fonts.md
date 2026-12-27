@@ -4,7 +4,6 @@ layout: default
 permalink: /themes/fonts
 parent: Themes
 nav_order: 3
-has_toc: false
 ---
 
 # **Custom Fonts**
@@ -19,7 +18,9 @@ folder for a version made for one screen size.
     <div><code>font/{module}.ttf</code><span>The main font for one screen.</span></div>
     <div><code>font/header/default.ttf</code><span>The header font.</span></div>
     <div><code>font/footer/default.ttf</code><span>The footer font.</span></div>
-    <div><code>font/panel/default.ttf</code><span>The font for grid panels.</span></div>
+    <div><code>font/panel/default.ttf</code><span>The font for grid panels. In list mode the list sits inside the
+        same panel, so this font also replaces the list font. Use <code>font/panel/{module}.ttf</code> to limit it to
+        one grid screen.</span></div>
     <div><code>font/{area}/{module}.ttf</code><span>A header, footer or panel font for one screen.</span></div>
 </div>
 
@@ -54,5 +55,10 @@ MustardOS looks in the resolution folder first, then the theme root. In each pla
 If nothing matches, the bundled interface font is used.
 
 Font sizes and padding are set in the `[font]` section of the [scheme reference]({{site.baseurl}}/themes/scheme#section-font).
-A user's own Font Settings always take priority over the theme.
+A theme's fonts are used when Font Source in Font Settings is set to Theme. The Theme Picker switches Font Source to
+Theme when the chosen theme contains fonts. A user's own sizes and Text Scale in Font Settings always take priority over
+the theme.
 {: .note }
+
+Fonts differ in size at the same point size. When a theme ships its own font, adjust `FONT_LIST_SIZE` until its
+lowercase letters match the height of the bundled font at that resolution.

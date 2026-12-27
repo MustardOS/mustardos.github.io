@@ -5,8 +5,6 @@ description: >
   folder.<br><br>Selecting an archive installs it in place, and archives can be organised into folders for easier
   browsing.
 
-goback: muxcustom
-
 visible:
   - name: Folder
     icon: folder

@@ -5,15 +5,13 @@ description: >
   change the port it listens on. The ports below are the defaults, so if one clashes with something else on your
   network you are free to move it.
 
-goback: muxconnect
-
 visible:
   - name: Local DNS Resolver
     icon: mdns
     desc: >
       Makes the device available through a memorable <code>.local</code> address. If another device already uses the
       selected name, MustardOS adds a number and tries again, such as <code>muos1.local</code>.
-      <h5><strong>Settings</strong></h5><p>Local Name: <code>muos</code> by default</p>
+      <h4>Settings</h4><p>Local Name: <code>muos</code> by default</p>
   - name: Web Dashboard
     icon: landing
     desc: >
@@ -21,32 +19,26 @@ visible:
       Pickles saves, Remote View and the Editors and Tools. Other MustardOS dashboards discovered on the local network
       appear in the device switcher. Authentication can keep changes behind the six-digit Web Dashboard Code shown on
       the device.
-      <h5><strong>Settings</strong></h5><p>Web Port, Authentication and the Remote View settings</p>
+      <h4>Settings</h4><p>Web Port, Authentication and the Remote View settings</p>
   - name: Secure Shell
     icon: sshd
     desc: >
       Remote command line access over SSH from a terminal on your computer. Log in as <code>root</code> with the
       password <code>root</code>.
-      <h5><strong>Settings</strong></h5><p>Port: <code>22</code></p>
+      <h4>Settings</h4><p>Port: <code>22</code></p>
   - name: Secure File Transfer
     icon: sftp
     desc: >
       Moves files on and off your device with any SFTP app. Log in as <code>muos</code> with the password
       <code>muos</code> to reach your storage cards, USB storage, the boot partition and MustardOS itself, along with
       shortcuts to your history, collections and catalogue. Storage that is not inserted or mounted is left out.
-      <h5><strong>Settings</strong></h5><p>Port: <code>2022</code></p>
+      <h4>Settings</h4><p>Port: <code>2022</code></p>
   - name: Virtual Terminal
     icon: ttyd
     desc: >
       A shell you can open straight in a browser, handy for a quick bit of maintenance without reaching for an SSH
       client. A username and password can be set if you would like one, or left blank for direct access.
-      <h5><strong>Settings</strong></h5><p>Port: <code>8080</code><br>Username and Password: optional</p>
-  - name: Syncthing
-    icon: syncthing
-    desc: >
-      Keeps folders in step between your device and your other machines, quietly copying changes across as you make
-      them.
-      <h5><strong>Settings</strong></h5><p>Web Port: <code>7070</code></p>
+      <h4>Settings</h4><p>Port: <code>8080</code><br>Username and Password: optional</p>
 
 settings_desc: >
   Every service opens onto its own screen of settings. Only the rows that suit that service are shown, so most will
@@ -68,7 +60,7 @@ settings:
   - name: Port
     icon: port
     desc: >
-      The port the service listens on, anywhere from 1 to 65535. Web Dashboard and Syncthing call theirs
+      The port the service listens on, anywhere from 1 to 65535. The Web Dashboard calls its
       <strong>Web Port</strong>, since that is the one you point a browser at.
   - name: Username
     icon: username

@@ -12,7 +12,7 @@
     var WJ = "\u2060";
     var HYPHEN = /[-\u2010\u2012\u2013\u2014]/;
     var BREAKS = /[-\u2010\u2012\u2013\u2014\/]/;
-    var SKIP = { PRE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, SCRIPT: 1, STYLE: 1, SVG: 1, NOSCRIPT: 1 };
+    var SKIP = { PRE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, SCRIPT: 1, STYLE: 1, NAV: 1, SVG: 1, NOSCRIPT: 1 };
     var FIXED = { CODE: 1, KBD: 1, SAMP: 1 };
     var joined = new WeakMap();
 
@@ -105,7 +105,9 @@
             else return;
         } else if (!inside(gapAt.node.parentElement, FIXED)) {
             glueWord(info, 1);
-            replace(info.parts, gap, 1, HYPHEN.test(info.text.charAt(gap - 1)) ? WJ + NBSP : NBSP);
+            var end = info.words[0].end;
+            replace(info.parts, gap, 1, HYPHEN.test(info.text.charAt(end - 1)) ? WJ + NBSP : NBSP);
+            for (var pos = gap - 1; pos >= end; pos--) replace(info.parts, pos, 1, "");
             glueWord(layout(nodes), 0);
             if (oneLine(nodes, 0)) return;
             restore(nodes);

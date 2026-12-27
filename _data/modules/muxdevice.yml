@@ -1,9 +1,7 @@
 description: >
-  Configure highly specific device level options and integrations. These settings control deep system behaviour 
-  and hardware communication. These should <strong>NOT</strong> be changed unless instructed to do so by a 
-  MustardOS developer, as improper modification may affect system stability or functionality.
-
-goback: muxdetail
+  These settings control how MustardOS talks to the hardware in your device. Please do <strong>NOT</strong> change
+  them unless a MustardOS developer has asked you to, because the wrong value can stop parts of your device from
+  working properly.
 
 visible:
   - name: Bluetooth Integration

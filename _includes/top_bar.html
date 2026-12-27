@@ -1,0 +1,42 @@
+<header class="top-bar">
+    <button type="button" class="menu-button" id="site-menu-button" aria-controls="site-menu" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="top-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">
+        {% include logo.svg %}
+        <span>{{ site.title }}</span>
+    </a>
+    <nav class="top-links" aria-label="Main sections">
+        {%- for link in site.data.menu.top %}
+        <a href="{{ link.url | relative_url }}"{% if page.trail contains link.url %} aria-current="true"{% endif %}>{{ link.title }}</a>
+        {%- endfor %}
+    </nav>
+    <div class="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 20 20"/></svg>
+        <input type="search" id="search-input" placeholder="Search" aria-label="Search {{ site.title }}" aria-controls="search-results"
+               autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+        <div class="search-results" id="search-results" aria-live="polite" hidden></div>
+    </div>
+    <nav class="top-links top-aside" aria-label="Community">
+        {%- for link in site.data.menu.aside %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor %}
+    </nav>
+    <select class="page-width" id="page-width" aria-label="Page width" title="Page width" autocomplete="off">
+        {%- for choice in site.data.menu.width.choices %}
+        <option value="{{ choice.size }}"{% if choice.size == site.data.menu.width.default %} selected data-default{% endif %}>{{ choice.title }}</option>
+        {%- endfor %}
+    </select>
+    <script>
+        (function (picker) {
+            var saved = null;
+            try { saved = localStorage.getItem("page-width"); } catch (error) {}
+            if (!Array.from(picker.options).some(function (choice) { return choice.value === saved; })) return;
+            picker.value = saved;
+            document.documentElement.style.setProperty("--page-width", saved);
+        })(document.getElementById("page-width"));
+    </script>
+    {% include scheme_button.html class="icon-only" %}
+    {% include fun_button.html class="icon-only" %}
+    <a class="btn btn-primary" href="{{ site.data.menu.action.url | relative_url }}">{{ site.data.menu.action.title }}</a>
+</header>

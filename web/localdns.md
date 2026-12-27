@@ -4,7 +4,6 @@ title: Local DNS Resolver
 permalink: /web/localdns
 parent: Web Services
 nav_order: 1
-has_toc: false
 ---
 
 # **Local DNS Resolver**
@@ -32,7 +31,7 @@ With Local DNS enabled, these services announce themselves on the network, and o
 the Web Dashboard's device switcher:
 
 <div class="guide-tags" markdown="0">
-    <span>Web Dashboard</span><span>Secure Shell</span><span>Secure File Transfer</span><span>Virtual Terminal</span><span>Syncthing</span>
+    <span>Web Dashboard</span><span>Secure Shell</span><span>Secure File Transfer</span><span>Virtual Terminal</span>
 </div>
 
 `.local` names need support from your computer, phone and network. If the name does not work, use the device's IPv4

@@ -9,7 +9,7 @@ layout: default
 <p>If you believe this is an error please reach out to the MustardOS crew!</p>
 {% else %}
 
-<h1><strong>MustardOS {{ release.ver }} {{ release.code }}</strong></h1>
+<h1>MustardOS {{ release.ver }} {{ release.code }}</h1>
 
 {% case release.type %}
 {% when "current" %}
@@ -22,138 +22,27 @@ layout: default
 
 {% if release.pronunciation %}
 <hr>
-<h3><strong>Pronunciation</strong></h3>
+<h2>Pronunciation</h2>
 <p>{{ release.pronunciation }}</p>
 {% endif %}
 
 <hr>
 
-{%- assign full_image = release.full_image -%}
-{%- assign update_archive = release.update_archive -%}
-{%- assign has_downloads = false -%}
-
-{% if full_image %}
-{% assign has_downloads = true %}
-{% assign item = full_image %}
-
-<h2 class="release-download-title" data-download-type="full_image">
-    <span class="device-name"></span>
-    Download – Full Image
-</h2>
-
-<p class="release-download-links" data-download-type="full_image">
-    {% if item.gofile %}
-    <a href="{{ item.gofile }}" class="btn btn-primary fs-5 mb-4 mb-md-0 mr-2 text-grey-dk-300">
-        Download from Gofile
-    </a>
-    {% endif %}
-    {% if item.mega %}
-    <a href="{{ item.mega }}" class="btn fs-5 mb-4 mb-md-0 mr-2">
-        Download from MEGA
-    </a>
-    {% endif %}
-    {% if item.filen %}
-    <a href="{{ item.filen }}" class="btn fs-5 mb-4 mb-md-0">
-        Download from Filen
-    </a>
-    {% endif %}
-</p>
-
-{% assign kinds = "important,warning,note" | split: "," %}
-{% for kind in kinds %}
-{% if item[kind] %}
-{% for msg in item[kind] %}
-<blockquote class="{{ kind }}">
-    {{ msg | markdownify }}
-</blockquote>
-{% endfor %}
-{% endif %}
-{% endfor %}
-{% endif %}
-
-
-{% if update_archive %}
-{% if full_image %}<hr>{% endif %}
-
-{% assign has_downloads = true %}
-{% assign item = update_archive %}
-
-<h2 class="release-download-title" data-download-type="update_archive">
-    <span class="device-name"></span>
-    Download – Update Archive
-</h2>
-
-<p class="release-download-links" data-download-type="update_archive">
-    {% if item.gofile %}
-    <a href="{{ item.gofile }}" class="btn btn-primary fs-5 mb-4 mb-md-0 mr-2 text-grey-dk-300">
-        Download from Gofile
-    </a>
-    {% endif %}
-    {% if item.mega %}
-    <a href="{{ item.mega }}" class="btn fs-5 mb-4 mb-md-0 mr-2">
-        Download from MEGA
-    </a>
-    {% endif %}
-    {% if item.filen %}
-    <a href="{{ item.filen }}" class="btn fs-5 mb-4 mb-md-0">
-        Download from Filen
-    </a>
-    {% endif %}
-</p>
-
-{% for kind in kinds %}
-{% if item[kind] %}
-{% for msg in item[kind] %}
-<blockquote class="{{ kind }}">
-    {{ msg | markdownify }}
-</blockquote>
-{% endfor %}
-{% endif %}
-{% endfor %}
-{% endif %}
-
-
-{% unless has_downloads %}
-{% if release.type == "progress" %}
-<h3><strong>Not available yet!</strong></h3>
-<p><em>This release is still in development, check back soon for download links!</em></p>
-{% elsif release.type == "current" %}
-<h3><strong>Downloads coming soon!</strong></h3>
-<p><em>The download links for this release are on their way, check back shortly!</em></p>
+{% case release.type %}
+{% when "current" %}
+{% include release_downloads.html %}
+{% when "progress" %}
+<h2>Not available yet</h2>
+<p><em>This release is still in development, check back soon for downloads!</em></p>
 {% else %}
-<h3><strong>No longer available!</strong></h3>
+<h2>No longer available</h2>
 <p><em>This release is lost to time...</em></p>
-{% endif %}
-{% endunless %}
-
-{% if release.type == "current" %}
-<script>
-    window.MUOS_DEVICES = {
-    {% for d in site.data.devices %}
-    "{{ d[1].internal }}": {
-        name: "{{ d[1].name }}",
-            downloads: [
-            {% for dl in d[1].downloads %}
-        {
-            variant: "{{ dl.variant | escape }}"{% if dl.gofile %},
-            gofile: "{{ dl.gofile }}"{% endif %}{% if dl.mega %},
-            mega: "{{ dl.mega }}"{% endif %}{% if dl.filen %},
-            filen: "{{ dl.filen }}"{% endif %}{% if dl.torrent %},
-            torrent: "{{ dl.torrent }}"{% endif %}{% if dl.hash %},
-            hash: "{{ dl.hash }}"{% endif %}
-        }{% unless forloop.last %},{% endunless %}
-        {% endfor %}
-    ]
-    }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-    };
-</script>
-{% endif %}
+{% endcase %}
 
 <hr>
 
 {% if release.summary %}
-<h2><strong>Release Highlights</strong></h2>
+<h2>Release highlights</h2>
 <p>{{ release.summary }}</p>
 {% if release.highlights %}
 <div class="feature-grid release-highlights">
@@ -180,59 +69,49 @@ layout: default
 {% endfor %}
 
 {% if has_info %}
-<h2><strong>Additional Information</strong></h2>
+<h2>Additional information</h2>
 {% for kind in kinds %}
 {% assign value = release[kind] %}
 {% if value %}
-{% for msg in value %}
 <blockquote class="{{ kind }}">
+    {% for msg in value %}
     {{ msg | markdownify }}
+    {% endfor %}
 </blockquote>
-{% endfor %}
 {% endif %}
 {% endfor %}
 <hr>
 {% endif %}
 
-<h2><strong>Support MustardOS</strong></h2>
+<h2>Support MustardOS</h2>
 <p>There are a few ways to help MustardOS grow:</p>
 <ul>
-    <li>Take part in the <a href="https://community.muos.dev">Community Forum</a></li>
-    <li>Be helpful around the <a href="https://discord.gg/mustardos-1152022492001603615">Discord Server</a></li>
-    <li>Contribute code directly to our <a href="https://github.com/MustardOS">GitHub Repositories</a></li>
+    <li>Take part in the <a href="https://community.muos.dev/">Community Forum</a></li>
+    <li>Help others on the <a href="https://discord.gg/mustardos-1152022492001603615">Discord Server</a></li>
+    <li>Contribute to our <a href="https://github.com/MustardOS">GitHub Repositories</a></li>
     <li>Tell others about MustardOS</li>
 </ul>
 
-<p><strong>You can join the testing crew directly by:</strong></p>
+<p>You can also join the testing crew by:</p>
 <ul>
-    <li>Supporting XongleBongle via a <a href="https://ko-fi.com/xonglebongle">Ko-fi Subscription</a></li>
-    <li>Boosting the <a href="https://discord.gg/muos">Discord Server</a></li>
-    <li>Contributing major code pull requests on our <a href="https://github.com/MustardOS">GitHub Repositories</a></li>
+    <li>Supporting XongleBongle with a <a href="https://ko-fi.com/xonglebongle">Ko-fi Subscription</a></li>
+    <li>Boosting the <a href="https://discord.gg/mustardos-1152022492001603615">Discord Server</a></li>
+    <li>Sending major pull requests to our <a href="https://github.com/MustardOS">GitHub Repositories</a></li>
     <li>Being a positive and helpful member of the community</li>
 </ul>
 
-<hr>
-
-<h2><strong>Support Development Crew</strong></h2>
-<p>
-    We are a small crew, and your support helps us bring MustardOS to more devices. If you can, support the
-    development crew below:
-</p>
-
-{% if release.support and release.support.development %}
-{% for dev in release.support.development %}
-<h3>{{ dev.name }} – <a href="{{ dev.url }}">{{ dev.url }}</a></h3>
-{% endfor %}
-{% else %}
-<h3>AntiKk – <a href="https://buymeacoffee.com/antikk">https://buymeacoffee.com/antikk</a></h3>
-<h3>Corey – <a href="https://ko-fi.com/cmclark00">https://ko-fi.com/cmclark00</a></h3>
-<h3>Bitter Bizarro – <a href="https://ko-fi.com/bitterbizarro">https://ko-fi.com/bitterbizarro</a></h3>
-{% endif %}
+<p>We are a small crew, and your support helps us bring MustardOS to more devices. You can also support these members of
+    the development crew:</p>
+<ul>
+    {%- for dev in site.data.support %}
+    <li><a href="{{ dev.url }}">{{ dev.name }} on {{ dev.site }}</a></li>
+    {%- endfor %}
+</ul>
 
 <hr>
 
 {% if release.contributors %}
-<h2><strong>Contributors</strong></h2>
+<h2>Contributors</h2>
 <ul>
     {% for contributor in release.contributors %}
     <li>{{ contributor }}</li>
@@ -244,7 +123,7 @@ layout: default
 
 {% if release.changes %}
 {% assign changes_sorted = release.changes | sort_natural %}
-<h2><strong>Changes</strong></h2>
+<h2>Changes</h2>
 {% if release.summary %}
 <details class="release-changes">
     <summary>Browse the {{ changes_sorted.size }} recorded changes</summary>
@@ -267,48 +146,3 @@ layout: default
 {% endif %}
 
 {% endif %}
-
-<script>
-    (function () {
-        if (!location.hash || !window.MUOS_DEVICES) return;
-
-        let dev = MUOS_DEVICES[location.hash.slice(1)];
-        if (!dev || !Array.isArray(dev.downloads)) return;
-
-        let blocks = document.querySelectorAll('.release-download-links[data-download-type="full_image"]');
-        if (!blocks.length) return;
-
-        function buildButtons(d) {
-            let html = [];
-
-            if (d.gofile) html.push('<a class="btn btn-primary fs-5 mb-4 mb-md-0 mr-2 text-grey-dk-300" href="' + d.gofile + '">Download from Gofile</a>');
-            if (d.mega) html.push('<a class="btn fs-5 mb-4 mb-md-0 mr-2" href="' + d.mega + '">Download from MEGA</a>');
-            if (d.filen) html.push('<a class="btn fs-5 mb-4 mb-md-0 mr-2" href="' + d.filen + '">Download from Filen</a>');
-            if (d.torrent) html.push('<a class="btn fs-5 mb-4 mb-md-0" href="/assets/torrents/' + d.torrent + '.torrent">Download Torrent</a>');
-
-            return html.join("");
-        }
-
-        blocks.forEach(function (el) {
-            let html = "";
-
-            dev.downloads.forEach(function (d) {
-                html += '<div style="margin-bottom:1rem;">';
-                if (d.variant && d.variant.trim().length > 0) html += '<h3 style="padding-bottom:0.25rem;"><strong>' + d.variant + '</strong></h3>';
-
-                html += buildButtons(d);
-                if (d.hash) html += '<p style="margin:0;"><strong>SHA256</strong> <code>' + d.hash + '</code></p>';
-
-                html += '</div>';
-            });
-
-            el.innerHTML = html;
-        });
-
-        document.querySelectorAll(".release-download-title").forEach(function (title) {
-            let span = title.querySelector(".device-name");
-            if (span) span.textContent = dev.name + " –";
-        });
-
-    })();
-</script>

@@ -3,15 +3,12 @@ layout: default
 title: Grand Tour
 permalink: /tour
 nav_order: 1
-has_children: true
-has_toc: false
 ---
 
 # <strong>The Grand Tour</strong>
 
-Your guide to every screen, menu and setting in the current MustardOS release, from the main menu to advanced
-settings and system information (_and maybe a secret or two_). Each stop explains what every option does, shows the
-icon you will see on your device, and adds a few tips worth knowing.
+Every screen in the current MustardOS release has a stop on this tour (_and maybe a secret or two_). Each stop explains
+what the options do and shows the icons you will see on your device, with a few tips along the way.
 
 <div class="guide" markdown="0">
     <h2 class="guide-heading">Where do you want to start?</h2>
@@ -20,7 +17,7 @@ icon you will see on your device, and adds a few tips worth knowing.
         <a class="guide-card" href="/tour/modules/muxlaunch">
             <img src="/tour/assets/glyphs/muxlaunch/explore.svg" alt="" width="48" height="48">
             <span class="guide-title">MustardOS Frontend</span>
-            <span class="guide-text">Everything outside of a game: the Main Menu, Explore Content, Configuration and
+            <span class="guide-text">Everything outside of a game: the Main Menu, Explore, Configuration and
                 every setting in between.</span>
             <span class="guide-go">Explore the Frontend</span>
         </a>
@@ -38,6 +35,13 @@ icon you will see on your device, and adds a few tips worth knowing.
                 television and radio, with bookmarks, visual effects and audio visualisers.</span>
             <span class="guide-go">Explore Wasabi</span>
         </a>
+        <a class="guide-card" href="/tour/modules/muxreader">
+            <img src="/tour/assets/glyphs/muxreader/chutney.svg" alt="" width="48" height="48">
+            <span class="guide-title">Chutney Menu</span>
+            <span class="guide-text">The document reader built into MustardOS, for books, comics, manuals and plain
+                text, with themes, rotation and page transitions.</span>
+            <span class="guide-go">Explore Chutney</span>
+        </a>
         <a class="guide-card" href="/tour/modules/muxterm">
             <img src="/tour/assets/glyphs/muxterm/terminal.svg" alt="" width="48" height="48">
             <span class="guide-title">Mustard Terminal</span>
@@ -45,13 +49,16 @@ icon you will see on your device, and adds a few tips worth knowing.
                 small settings menu for the font and colours.</span>
             <span class="guide-go">Explore the Terminal</span>
         </a>
+        <a class="guide-card" href="/tour/modules/muxinstall">
+            <img src="/tour/assets/glyphs/muxretro/download.svg" alt="" width="48" height="48">
+            <span class="guide-title">Installer</span>
+            <span class="guide-text">The first screen on a brand new device, for the date and time, language,
+                profiles and an input test before finishing the install.</span>
+            <span class="guide-go">Explore the Installer</span>
+        </a>
     </div>
 
     <div class="guide-extra">
-        <a class="tour-card" href="/tour/modules/muxinstall">
-            <img src="/tour/assets/glyphs/muxretro/download.svg" alt="" width="24" height="24">
-            <span>The Installer on a brand new device</span>
-        </a>
         <a class="tour-card" href="/tour/map">
             <img src="/tour/assets/glyphs/muxretro/search.svg" alt="" width="24" height="24">
             <span>Tour Map: every screen on one page</span>

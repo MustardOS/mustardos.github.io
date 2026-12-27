@@ -5,7 +5,6 @@ permalink: /web/dashboard/api
 parent: Web Dashboard
 grand_parent: Web Services
 nav_order: 1
-has_toc: false
 ---
 
 # **Web Dashboard API**
@@ -36,6 +35,10 @@ curl http://muos.local/state/status.json
     <div><code>Same origin</code><span>Any request other than GET that carries an <code>Origin</code> header must come
         from the dashboard address itself, or it is refused with 403. Scripts that send no <code>Origin</code> header
         are not affected.</span></div>
+    <div><code>Device address</code><span>Requests must use the device's IP address, a one-word name, or a local name
+        ending in <code>.local</code>, <code>.lan</code>, <code>.home</code>, <code>.internal</code> or
+        <code>.home.arpa</code>. Any other <code>Host</code> is refused with 403, so a website cannot reach the
+        dashboard by pointing its own name at your device.</span></div>
     <div><code>No caching</code><span>Answers are sent with <code>Cache-Control: no-store</code>, so each request
         shows the device as it is now.</span></div>
 </div>
@@ -76,7 +79,9 @@ Authentication on shared or untrusted networks.
 
 {: .warning }
 Five wrong codes in a minute from one address locks that address out with 429, starting at a minute and doubling up to
-15 minutes. More than 30 wrong codes a minute from all addresses together locks everyone out for a short time.
+15 minutes. More than 30 wrong codes a minute from all addresses together locks everyone out for a short time. After 50 wrong
+codes since the device last started, no code is accepted until the device is restarted, even if the dashboard itself
+is restarted. Sessions that are already open keep working.
 
 ## Device status
 
@@ -95,22 +100,50 @@ slower details. They never need a code.
 curl -s http://muos.local/state/status.json | jq '.battery'
 ```
 
+## Device actions
+
+Each of these needs the device code when Authentication is enabled, and answers as soon as the work has started.
+
+| Request | What it does |
+|---------|--------------|
+| <span class="api-route"><span class="api-method api-post">POST</span><code>/api/device/restart</code></span>  | Closes whatever is running and restarts the device. |
+| <span class="api-route"><span class="api-method api-post">POST</span><code>/api/device/shutdown</code></span> | Closes whatever is running and shuts the device down. |
+| <span class="api-route"><span class="api-method api-post">POST</span><code>/api/device/report</code></span>   | Saves a problem report to SD1. Read `/state/report.json` for its progress. |
+
+`report.json` holds the time the report `started`, a `state` of `working`, `ready` or `failed`, and the `root` and `file`
+to download once it is ready.
+
 ## File Management
 
 File Management exposes the same mounted storage locations as the dashboard. User storage is writable whenever it is
 mounted. Internal and boot storage are protected, and each change must also include `X-muOS-System-Write: confirm`.
 
+Files that hold passwords or keys are never listed, downloaded or archived: the dashboard secret, the network,
+terminal and web terminal login settings in Internal, and the saved Wi-Fi profiles in `MUOS/network` on each card.
+
+Files that can hold account details need unlocking before they download when Authentication is enabled, and are listed
+with `private` set. They are `.muxbak` backups, `.cfg` files whose names start with `retroarch`, `emu.cfg`,
+`scummvm.ini` and `ppsspp_retroachievements.dat`.
+
 <div class="guide-paths" markdown="0">
     <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/files</code></span><span>Lists the available storage roots. Each root includes an
-        <code>id</code>, display <code>label</code>, filesystem <code>path</code> and whether it is
-        <code>protected</code>. Removable roots only appear while mounted.</span></div>
+        <code>id</code>, display <code>label</code>, filesystem <code>path</code>, whether it is
+        <code>protected</code> and whether its filesystem supports Unix <code>permissions</code>. Removable roots only
+        appear while mounted.</span></div>
     <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/files/{root}/browse/{path}</code></span><span>Lists a folder, its free and total space, and
-        its files. Each item includes its name, type, size and modification time.</span></div>
-    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/files/{root}/download/{path}</code></span><span>Downloads a file. Byte ranges are supported
-        for large media and resumable transfers. A folder downloads as a ZIP file.</span></div>
-    <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/files/{root}/archive/{path}</code></span><span>Starts building one ZIP file from two or more
-        items in the folder. Send their names as plain text, one to a line. Returns a <code>job</code>, or 429 while
-        two archives are already being built.</span></div>
+        its files, with <code>permissions</code> set when the folder's filesystem supports Unix permissions. Each item
+        includes its <code>name</code>, whether it is a <code>directory</code> or a <code>link</code>, its
+        <code>bytes</code>, <code>modified</code> time, three digit <code>mode</code>, and <code>permissions</code> when
+        its mode can be changed.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/files/{root}/download/{path}</code></span><span>Downloads a file as an attachment. Byte
+        ranges are supported for large media and resumable transfers. Folders are downloaded through an archive
+        instead, and asking for one here returns 400.</span></div>
+    <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/files/{root}/archive/{path}</code></span><span>Starts building one archive from one or more
+        items in the folder. Send their names as plain text, one to a line, and choose the format with
+        <code>X-muOS-Archive-Format</code>: <code>zip</code> (the default), <code>tar.gz</code> or
+        <code>tar.xz</code>. Needs unlocking when Authentication is enabled. Returns a <code>job</code>, or 429
+        while two archives are already being built. Archives are prepared in the device's memory, so a selection
+        larger than the free memory fails with an <code>error</code> in its status.</span></div>
     <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/files/{root}/archive-status/{job}</code></span><span>Returns <code>state</code>
         (<code>waiting</code>, <code>working</code>, <code>ready</code> or <code>failed</code>), the
         <code>current</code> item, <code>completed</code> and <code>total</code> items, the archive size in
@@ -124,7 +157,21 @@ mounted. Internal and boot storage are protected, and each change must also incl
         path as plain text in the body.</span></div>
     <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/files/{root}/copy/{path}</code></span><span>Copies an item. Send the destination path as
         plain text in the body.</span></div>
+    <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/files/{root}/chmod/{path}</code></span><span>Changes the permissions of a file or folder.
+        Send a three digit mode such as <code>755</code> as plain text in the body. Returns 409 on a filesystem without
+        Unix permissions, such as a FAT or exFAT card.</span></div>
     <div><span class="api-route"><span class="api-method api-delete">DELETE</span><code>/api/files/{root}/remove/{path}</code></span><span>Removes a file or folder recursively.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/files/log</code></span><span>Lists the last 256 file changes, newest
+        first. The log is kept in <code>/opt/muos/log/web_files.tsv</code> so it survives a restart, and that file
+        cannot be read through the files API. Needs unlocking when Authentication is enabled. Each entry includes its
+        <code>time</code>, <code>action</code> (<code>mkdir</code>, <code>remove</code>, <code>chmod</code>,
+        <code>move</code>, <code>copy</code>, <code>upload</code> or <code>replace</code>), whether it was
+        <code>ok</code>, the HTTP <code>status</code>, the <code>root</code> and its <code>label</code>, the
+        <code>path</code>, the <code>target</code> of a move or copy, the <code>mode</code> of a permission change,
+        the upload <code>size</code>, the <code>error</code> when it failed and the <code>client</code> address.
+        Uploads that stop part way are listed as failed.</span></div>
+    <div><span class="api-route"><span class="api-method api-delete">DELETE</span><code>/api/files/log</code></span><span>Clears the file log and removes its file. Needs unlocking when
+        Authentication is enabled.</span></div>
 </div>
 
 {: .warning }
@@ -220,7 +267,7 @@ Authentication is off, and need a code or session when it is on.
 
 {: .note }
 Commands work the same way as the hotkeys on the device. While the Pickles menu is open only `quit` is carried out,
-pausing and speed changes are refused during netplay, and quick saves follow the game's save state rules. `quit` saves
+pausing and speed changes are refused during Network Play, and quick saves follow the game's save state rules. `quit` saves
 first when Auto Save is on.
 
 ```sh
@@ -299,10 +346,120 @@ curl -X POST -H "X-muOS-Session: 0f4c..." --data 1 http://muos.local/api/input/a
 curl -X POST -H "X-muOS-Session: 0f4c..." --data 0 http://muos.local/api/input/a
 ```
 
+## Theme Lab
+
+The Theme Lab on the website reads and changes the theme settings the device uses, and makes and switches between your
+own themes, through these requests passed on by the Device Link.
+Reading is open, and changes need a session.
+
+<div class="guide-paths" markdown="0">
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/studio</code></span><span>Returns
+        <code>values</code> (every setting the Theme Lab can change, keyed by its path under the device configuration),
+        <code>active</code> (the theme in use), <code>creating</code> (a theme is being created), <code>theme</code>
+        (the colour the active theme gives each part of the screen, plus <code>background_bottom</code>) and
+        <code>themes</code> (every installed theme with its <code>folder</code> and whether it is your <code>own</code>,
+        made in the Theme Lab) and <code>lab</code>, which holds the <code>root</code> and <code>path</code> of the
+        MUOS/lab folder for uploads through <code>/api/files</code>, its <code>files</code>, <code>walls</code>, the file
+        each wallpaper slot of the theme in use is set to, <code>fontfiles</code>, the fonts in MUOS/lab/font, and
+        <code>fonts</code>, the font each slot is set to, <code>packages</code>, the theme packages in MUOS/lab/share,
+        <code>credit</code>, the first line of the theme's credits, <code>shots</code>, your screenshots,
+        <code>music</code>, the tracks the theme plays, <code>variants</code> and <code>variant</code>, the colour
+        variants and the one in use, <code>lights</code> and <code>splash</code>, its lighting and splash colours,
+        <code>overlayfiles</code>, the pictures in MUOS/lab/overlay,
+        <code>overlays</code>, what each overlay slot is
+        set to, <code>previews</code>, the three preview images with what each is <code>set</code> to and where the current one
+        is, <code>mediafiles</code>, the music and sounds in
+        MUOS/lab/media, and <code>media</code>, with each sound and the music giving the file it is <code>set</code> to
+        and the <code>root</code> and <code>path</code> of the theme's own sound for previewing.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/studio/scheme</code></span><span>The
+        settings prepared by the last <code>schemeread</code> or <code>scheme</code> request, with <code>screen</code>,
+        <code>target</code>, the file changes are saved in, <code>variant</code>, the colour variant in use, and
+        <code>fields</code>, each an array of section, key, type, minimum, maximum, current value and whether the Theme
+        Lab changed it.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/studio/glyphs</code></span><span>Lists
+        the <code>screens</code> that have glyphs, each with its glyph <code>folder</code> and its <code>title</code> in
+        the device language.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/studio/glyphs/{folder}</code></span><span>Lists
+        the <code>glyphs</code> of one screen, each with its <code>name</code>, the <code>root</code> and
+        <code>path</code> of the file the device uses for it now, for reading through <code>/api/files</code>, and
+        <code>set</code>, the picture it was replaced with, plus the picture <code>files</code> in MUOS/lab/glyph.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/studio/art/{kind}/{type}</code></span><span>Lists
+        the <code>names</code> that can be given art for a <code>kind</code> (<code>Folder</code>,
+        <code>Application</code> or <code>Collection</code>) and <code>type</code> (<code>grid</code> or
+        <code>box</code>), each with the <code>root</code> and <code>path</code> of the art used now and <code>set</code>,
+        plus the picture <code>files</code> in MUOS/lab/art.</span></div>
+    <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/studio/set</code></span><span>Saves
+        one or more settings, sent as <code>path=value</code> lines, and redraws the device screen. Only the Custom
+        Colours under <code>settings/theme</code>, the font sizes and text scale under <code>settings/font</code>, and the
+        <code>soundvol</code> and <code>bgmvol</code> volumes under <code>settings/general</code> are accepted. An empty value hands a colour back to the theme. A
+        <code>show=</code> line with <code>launcher</code>, <code>explore</code>, <code>collection</code> or
+        <code>history</code> also switches the device to that screen.</span></div>
+    <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/studio/show</code></span><span>Switches
+        the device to the screen named in the body, which must be <code>launcher</code>, <code>explore</code>,
+        <code>collection</code> or <code>history</code>.</span></div>
+    <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/studio/create</code></span><span>Starts
+        creating a theme from <code>name</code>, <code>colours</code>, <code>layouts</code>, <code>menu</code>,
+        <code>font</code> and <code>apply</code> lines, and answers 202 straight away. An <code>action=remix</code> line
+        with <code>source=</code> naming an installed theme copies it into a new theme of your own instead, and
+        <code>action=use</code> with <code>source=</code> naming one of your own themes switches the device to
+        it. <code>action=wall</code> with <code>slot=</code> (<code>default</code> for every screen, or
+        <code>muxlaunch</code>, <code>muxplore</code>, <code>muxcollect</code>, <code>muxhistory</code>,
+        <code>muxapp</code>, <code>muxconfig</code>, <code>muxinfo</code>, <code>muxcharge</code>,
+        <code>bootlogo</code>, <code>reboot</code>, <code>shutdown</code>, <code>screensaver</code> or
+        <code>kiosk</code>, where only the screensaver takes videos) and
+        <code>source=</code> naming a file in MUOS/lab sets a wallpaper of the theme in use, and an empty
+        <code>source=</code> puts the theme's own wallpaper back. <code>action=glyph</code> with <code>screen=</code>,
+        <code>glyph=</code> and <code>source=</code> naming a file in MUOS/lab/glyph replaces a glyph of the theme in
+        use the same way, and <code>action=art</code> with <code>kind=</code>, <code>type=</code>, <code>glyph=</code>
+        naming the folder, application or collection, and <code>source=</code> naming a file in MUOS/lab/art gives it
+        art. <code>action=font</code> with <code>slot=</code> (<code>default</code>, <code>header</code>,
+        <code>footer</code> or <code>panel</code>) and <code>source=</code> naming a file in MUOS/lab/font sets a
+        font. <code>action=rename</code> with <code>name=</code> renames the theme in use, <code>action=credit</code>
+        with <code>name=</code> sets the first line of its credits, <code>action=export</code> saves it as a package in
+        MUOS/lab/share, <code>action=preview</code> with <code>slot=</code> (<code>0</code> to <code>2</code>) and
+        <code>source=</code> naming a picture in MUOS/lab, <code>screenshot: </code> and a screenshot name, or
+        <code>screen</code> for the latest Remote View picture sets a preview image, <code>action=variant</code> with <code>op=</code> (<code>use</code>,
+        <code>create</code> or <code>delete</code>), <code>name=</code> and, to create a copy of the variant in use,
+        <code>source=copy</code> looks after colour variants, <code>action=light</code> with <code>slot=</code>
+        (<code>l</code> or <code>r</code>) and <code>value=</code> sets the lighting of the variant in use,
+        <code>action=splash</code> with <code>key=</code> (<code>background</code>, <code>gradient</code>,
+        <code>tint</code> or <code>tintalpha</code>) and <code>value=</code> sets its splash colours, an empty value
+        putting the theme's own back for both, <code>action=scheme</code> with <code>screen=</code> (empty for every screen or a
+        module such as <code>muxlaunch</code>), <code>section=</code>, <code>key=</code> and <code>value=</code> sets a
+        scheme setting in the theme's JSON, or puts the theme's own back when the value is empty,
+        <code>action=delete</code> with <code>source=</code> deletes one of your own Theme Lab themes, switching to MustardOS first when it is in use, <code>action=colour</code> with <code>slot=</code>, a Custom Colours role such as <code>highlight</code> or
+        <code>all</code>, and <code>value=</code> sets that colour on every part of the theme that uses it, or puts the
+        theme's own back when the value is empty, <code>action=schemeread</code> with <code>screen=</code> prepares the settings for
+        <code>/api/studio/scheme</code>, <code>action=overlay</code> with <code>slot=</code> (<code>screen</code> or
+        <code>game</code>) and <code>source=</code> naming a picture in MUOS/lab/overlay sets an overlay, <code>action=music</code> with one <code>track=</code> line for each file in
+        MUOS/lab/media sets the theme's music, or puts its own music back when there are none, <code>action=media</code>
+        with <code>slot=</code> naming a sound such as <code>navigate</code> and <code>source=</code> naming a WAV file
+        in MUOS/lab/media sets that sound, and
+        <code>action=import</code> with <code>source=</code> naming a package there installs it,
+        answering <code>unsafe</code> when the package has unsafe paths.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/studio/create</code></span><span>Returns
+        <code>status</code> (<code>working</code>, <code>ok</code>, <code>exists</code>, <code>name</code>,
+        <code>failed</code>, <code>unsafe</code> or <code>none</code>) and <code>folder</code>, the name of the theme that was created, copied
+        or switched to.</span></div>
+</div>
+
+```sh
+curl -X POST -H "X-muOS-Session: 0f4c..." --data-binary $'settings/theme/colour_highlight=1E6FD9' \
+    http://muos.local/api/studio/set
+```
+
+Writing `/run/muos/theme_live` on the device redraws the current screen with the latest settings, which is how
+the Theme Lab shows each change. When the file holds one of the screen names above, the device switches to that screen
+instead. The frontend writes the active theme's colours to `/run/muos/theme_colours` each time a theme loads.
+
 ## Editors and Tools
 
-The Editors and Tools in the dashboard open and save device files through these requests. Reading is open, and saving
-needs a code or session.
+The Editors and Tools on the website open and save device files through these requests, passed on by the Device Link
+page at `/bridge.html`. The website opens that page in a small window and sends it `mustardos-hello` with
+`postMessage`, and after the person chooses Allow it answers `mustardos-bridge` and relays each `mustardos-request`
+(`id`, `method`, `path`, `body`, `contentType`) as a `mustardos-response` (`id`, `status`, `ok`, `contentType`, `body`).
+It only accepts messages from the MustardOS website and only passes on `/api/tools`, `/api/studio`, `/api/files`,
+`/api/screen` and `/media` requests. Reading is open, and saving needs a code or session.
 
 <div class="guide-paths" markdown="0">
     <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools</code></span><span>Lists the areas with <code>name</code> and <code>writable</code>, plus
@@ -324,14 +481,17 @@ needs a code or session.
 | `theme`           | Installed themes, for checking           | No       |
 
 <div class="guide-paths" markdown="0">
-    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools/core</code></span><span>Returns <code>source</code>: <code>user</code> when you have your own
-        core assignments, or <code>bundled</code>.</span></div>
-    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools/core/core.json</code></span><span>The core assignments in use.</span></div>
-    <div><span class="api-route"><span class="api-method api-put">PUT</span><code>/api/tools/core</code></span><span>Saves your own core assignments. The body must be a JSON object.</span></div>
-    <div><span class="api-route"><span class="api-method api-delete">DELETE</span><code>/api/tools/core</code></span><span>Goes back to the bundled assignments, keeping a backup of yours.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools/core</code></span><span>Returns <code>systems</code>, each system key with
+        <code>user</code> when you have your own file for it, or <code>standard</code>.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools/core/core.json</code></span><span>Every system in use as one object keyed by system, each with its <code>namespace</code> from its folder.</span></div>
+    <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools/core/{system}.json</code></span><span>One system file in use. A <code>{namespace}/</code> prefix is accepted and ignored.</span></div>
+    <div><span class="api-route"><span class="api-method api-put">PUT</span><code>/api/tools/core/{namespace}/{system}.json</code></span><span>Saves your own file for one system in that namespace folder, removing your copies in other folders. The body must be a JSON object without <code>namespace</code>.</span></div>
+    <div><span class="api-route"><span class="api-method api-delete">DELETE</span><code>/api/tools/core/{system}.json</code></span><span>Takes that system back to its standard file, keeping a backup of yours.</span></div>
+    <div><span class="api-route"><span class="api-method api-delete">DELETE</span><code>/api/tools/core</code></span><span>Takes every system back to its standard file, keeping a backup of each.</span></div>
     <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/tools/content</code></span><span>Lists the content folders as <code>roots</code>, each with an
         <code>index</code> and <code>path</code>. Browse one with <code>/api/tools/content/{index}/{folder}/</code>,
-        and read or save <code>.m3u</code> playlists inside it.</span></div>
+        read <code>.m3u</code> playlists and <code>.cue</code> and <code>.gdi</code> disc sheets inside it, and save
+        <code>.m3u</code> playlists.</span></div>
 </div>
 
 ## Library
@@ -344,8 +504,8 @@ These areas are available under **Library** in File Management. Reading is open,
     <div><span class="api-route"><span class="api-method api-get">GET</span><code>/api/catalogue</code></span><span>Every catalogue system with its artwork counts. Add
         <code>/{system}</code> for the files of one system.</span></div>
     <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/catalogue/{system}/{type}/{file}</code></span><span>Uploads artwork. Types are <code>box</code>,
-        <code>grid</code>, <code>preview</code>, <code>text</code>, <code>manual</code> and the <code>overlay/</code>
-        types. <code>box</code> and <code>preview</code> also accept <code>.mp4</code>, and a video's start, end and fade
+        <code>grid</code>, <code>preview</code>, <code>text</code>, <code>manual</code> and
+        <code>overlay/base</code>. <code>box</code> and <code>preview</code> also accept <code>.mp4</code>, and a video's start, end and fade
         settings are saved as <code>_edit/{name}.conf</code> beside it.</span></div>
     <div><span class="api-route"><span class="api-method api-post">POST</span><code>/api/catalogue/refresh</code></span><span>Reads the catalogue again, after artwork has been
         changed on the device.</span></div>
@@ -376,11 +536,11 @@ Uploads are limited to 32 MB.
 | 200  | Done.                                                                                         |
 | 400  | Something in the request is not valid, such as a name, path or file type.                     |
 | 401  | Unlock the dashboard with the code from Web Dashboard Code on the device.                     |
-| 403  | Read only, a different origin, or the files cannot be changed from the dashboard.             |
+| 403  | Read only, a different origin or device address, or the files cannot be changed from the dashboard. |
 | 404  | Not found, or the feature is turned off on the device.                                        |
 | 405  | That method is not used for this request.                                                     |
 | 409  | The matching screen is open on the device, or the change clashes with something already there. |
 | 413  | The request is too large. File Management uploads are streamed instead and are limited by destination free space. |
-| 429  | Too many wrong codes. Wait and try again.                                                     |
+| 429  | Too many wrong codes. Wait and try again, or restart the device after 50 wrong codes.         |
 | 503  | Wasabi or the input service did not accept the request.                                        |
 | 507  | There is not enough free space to complete an upload.                                         |

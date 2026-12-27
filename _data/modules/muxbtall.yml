@@ -1,12 +1,9 @@
 description: >
-  The Bluetooth module lists every device you have previously paired, showing its name and whether it is currently
-  Connected or Disconnected. Selecting a paired device opens its detail screen, where you can rename it, check its
-  battery and address, or connect, disconnect, and forget it.<br><br>Bluetooth is switched on at startup, but
-  MustardOS never connects to paired devices by itself, so connect to them from here when you want to use them. The
-  module opens once Bluetooth has finished starting. Press <strong>X</strong> to scan for new devices that have not
-  been paired yet.
-
-goback: muxconnect
+  Lists every Bluetooth device you have paired and shows whether it is Connected or Disconnected. Select one to
+  rename it, check its battery and address, connect or disconnect it, or forget it.<br><br>Bluetooth is switched on
+  at startup, but MustardOS never connects to paired devices by itself, so connect to them from here when you want
+  to use them. This screen opens once Bluetooth has finished starting. Press <strong>X</strong> to scan for new
+  devices that have not been paired yet.
 
 visible:
   - name: Paired Device

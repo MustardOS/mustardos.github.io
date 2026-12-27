@@ -6,5 +6,4 @@ glyph: muxremap
 permalink: /tour/modules/muxremap
 parent: General
 nav_order: 4
-has_toc: false
 ---

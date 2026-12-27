@@ -4,7 +4,6 @@ title: Writing Your Own Tasks
 parent: Task Toolkit
 permalink: /tasks/writing
 nav_order: 1
-has_toc: false
 ---
 
 # **Writing Your Own Tasks**
@@ -23,6 +22,8 @@ set of `TASK_` functions, and the same script still works when you run it from a
     <div class="guide-step"><strong>Try it</strong>Open <b>Applications &gt; Task Toolkit</b> and run it. Folders only
         appear once they hold a script.</div>
 </div>
+
+The [Task Builder](/tools/task-builder) writes the script for you from a list of commands, which is a quick way to start.
 
 ## A first task
 
@@ -62,6 +63,7 @@ The frontend reads these comment lines from the top of the script. Each is writt
 | `EXECUTION_MODE`   | `progress`, `prompt` or `terminal` | How the task runs. Without this line the task opens a terminal. |
 | `CAN_CANCEL`       | `0` or `1`                         | Whether **B** can stop the task while it runs.                  |
 | `NEVER_CANCEL`     | `1`                                | Refuses cancelling even where `CAN_CANCEL` allows it. Use it for work that must not stop halfway. |
+| `TURBO`            | `0` or `1`                         | Runs the task at full processor speed unless this is `0`. Turn it off for tasks that measure speed. |
 | `PROTOCOL_VERSION` | `1`                                | The version of the task functions the script was written for.   |
 
 <div class="guide-paths" markdown="0">

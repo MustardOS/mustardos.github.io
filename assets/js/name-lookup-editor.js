@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
+  const {saveFile, statusLine} = window.MUPage;
+  const setStatus = statusLine("status");
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const plain = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const safeKey = key => key !== "__proto__" && key !== "prototype" && key !== "constructor";
@@ -13,7 +15,6 @@
     specific: "Works like global.json for one ROM folder. Name the file after that folder, for example Nintendo Game Boy Advance.json. A folder-specific file replaces global lookup for that folder."
   };
 
-  function setStatus(text, kind = "") { $("#status").textContent = text; $("#status").className = `status ${kind}`.trim(); }
   function sortedEntries() { return Object.entries(data).sort((a, b) => a[0].localeCompare(b[0], "en-AU", { sensitivity: "base" })); }
   function uniqueKey(base) { let key = base; let i = 2; while (own(data, key) || !safeKey(key)) key = `${base} ${i++}`; return key; }
   function replaceKey(oldKey, newKey) {
@@ -135,9 +136,9 @@
   $("#download").addEventListener("click", () => {
     const errors = validate().filter(([level]) => level === "error");
     if (errors.length) { setStatus("Fix validation errors before downloading.", "bad"); return; }
-    const blob = new Blob([serialised()], { type: "application/json" });
-    const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = $("#filename").value.trim(); link.click(); URL.revokeObjectURL(link.href);
-    setStatus(`${link.download} downloaded.`, "good");
+    const name = $("#filename").value.trim();
+    saveFile(name, serialised(), "application/json");
+    setStatus(`${name} downloaded.`, "good");
   });
 
   renderKind(); render();

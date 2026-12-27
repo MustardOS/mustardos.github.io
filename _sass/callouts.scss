@@ -1,0 +1,61 @@
+@use "sass:list";
+
+.label {
+    display: inline-block;
+    padding: 0.1rem 0.65rem;
+    border-radius: 999px;
+    background: var(--box-alt);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.label-green {
+    background: var(--good);
+    color: var(--bg);
+}
+
+.label-yellow {
+    background: var(--row-on);
+    color: var(--ink);
+}
+
+$callouts: (
+    "note": ("Note", var(--muted)),
+    "highlight": ("Attention", var(--accent)),
+    "warning": ("Warning", var(--warn)),
+    "important": ("Important", var(--bad)),
+    "new": ("New", var(--good)),
+    "early": ("Early Stages", var(--accent)),
+);
+
+@each $name, $parts in $callouts {
+    $colour: list.nth($parts, 2);
+
+    p.#{$name}, blockquote.#{$name}, blockquote.#{$name}-title {
+        padding: 0.85rem 1.1rem;
+        border-radius: var(--radius);
+        background: color-mix(in srgb, #{$colour} 13%, var(--bg));
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    p.#{$name}::before, blockquote.#{$name}::before {
+        display: block;
+        color: $colour;
+        content: list.nth($parts, 1);
+        font-weight: 700;
+    }
+
+    p.#{$name}-title, blockquote.#{$name}-title > p:first-child {
+        margin-bottom: 0.25rem;
+        color: $colour;
+        font-weight: 700;
+    }
+}

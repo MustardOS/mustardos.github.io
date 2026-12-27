@@ -1,10 +1,7 @@
 description: >
-  Scans for nearby Bluetooth devices that have not yet been paired, listing each one found before the scan window
-  closes. Selecting a device connects and pairs with it straight away, after which you are returned to the paired
-  device list.<br><br>Press <strong>X</strong> to restart the scan, or <strong>Y</strong> to view further
-  information about the highlighted device before deciding to connect.
-
-goback: muxbtall
+  Scans for nearby Bluetooth devices you have not paired yet and lists them as they are found. Select one to pair
+  and connect to it, and you go straight back to the list of paired devices.<br><br>Press <strong>X</strong> to scan
+  again, or <strong>Y</strong> to see more about the highlighted device before you connect.
 
 visible:
   - name: Discovered Device

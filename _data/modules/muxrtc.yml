@@ -1,8 +1,6 @@
 description: >
-  Manually adjust the system clock and calendar settings used with the frontend, emulators, and applications alike. 
-  These controls ensure accurate timestamps for files, logs, and saved data even without network access.
-
-goback: muxtweakgen
+  Set the date and time yourself when your device has no network to get them from. MustardOS, your emulators and
+  your applications all use this clock, and so do the times saved with your files.
 
 visible:
   - name: Timezone

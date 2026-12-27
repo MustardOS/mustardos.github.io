@@ -1,0 +1,21 @@
+{%- include current_release.html -%}
+{%- capture offered -%}
+{%- for pair in site.data.devices -%}{%- for download in pair[1].downloads -%}|{{ download.edition }}|{%- endfor -%}{%- endfor -%}
+{%- endcapture -%}
+
+{% if offered == "" %}
+<h2>Downloads coming soon</h2>
+<p><em>The downloads for this release are on their way, check back shortly!</em></p>
+{% else %}
+<h2>Download</h2>
+<p>Choose your device to get its image, or browse every file on GitHub.</p>
+<p><a href="/devices#find-your-download" class="btn btn-primary">Choose Your Device</a></p>
+{% for edition in site.data.editions %}
+{% assign key = edition.id | append: "|" | prepend: "|" %}
+{% if offered contains key %}
+<h3>{{ edition.name }}</h3>
+<p>{{ edition.desc }}</p>
+<p><a href="{{ site.release_url }}/tag/{{ current_tag }}{{ edition.suffix }}" class="btn">View {{ edition.name }} on GitHub</a></p>
+{% endif %}
+{% endfor %}
+{% endif %}

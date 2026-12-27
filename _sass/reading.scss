@@ -1,0 +1,232 @@
+@use "tokens" as *;
+
+.frame.with-contents {
+    grid-template-columns: $menu minmax(0, 1fr) $contents;
+}
+
+.contents {
+    @include side-column;
+
+    .btn {
+        display: none;
+    }
+
+    a {
+        padding-block: 0.2rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+
+        &.here {
+            color: var(--head);
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 var(--accent);
+            border-radius: 0;
+        }
+
+        &.here:hover {
+            border-radius: var(--radius);
+            color: var(--ink);
+        }
+    }
+
+    .sub a {
+        padding-left: 1.5rem;
+    }
+}
+
+.crumbs {
+    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+
+    ol {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        margin: 0;
+        color: var(--muted);
+
+        & + li::before {
+            margin-inline: 0.5rem;
+            content: "/" / "";
+        }
+    }
+}
+
+.page > :first-child {
+    margin-top: 0;
+}
+
+.page-foot {
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+
+    p {
+        margin: 0.35rem 0;
+    }
+}
+
+.page-steps {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+
+    a {
+        @include tile-link;
+        flex: 0 1 22rem;
+        padding: 0.7rem 1.1rem;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 400;
+    }
+
+    .step-on {
+        margin-left: auto;
+        text-align: right;
+    }
+}
+
+.heading-link {
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.4em;
+    opacity: 0;
+
+    svg {
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-width: 1.5;
+    }
+
+    :is(h2, h3, h4):hover > &, &:focus-visible {
+        opacity: 1;
+    }
+
+    @media (hover: none) {
+        display: none;
+    }
+}
+
+.code-block {
+    position: relative;
+}
+
+.code-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    opacity: 0;
+
+    .code-block:hover &, &:focus-visible {
+        opacity: 1;
+    }
+
+    @media (hover: none) {
+        opacity: 1;
+    }
+}
+
+.highlight {
+    .c, .c1, .cm, .cs, .cp {
+        color: var(--muted);
+    }
+
+    .k, .kd, .kn, .kr, .kc, .nb, .nt, .nf {
+        color: var(--accent);
+    }
+
+    .s, .s1, .s2, .sb, .se, .sx {
+        color: var(--good);
+    }
+
+    .m, .mi, .mf, .mb, .no, .nv {
+        color: var(--warn);
+    }
+
+    .na, .nl {
+        color: var(--head);
+    }
+
+    .err {
+        color: inherit;
+    }
+}
+
+@media (max-width: 78rem) {
+    .frame.with-contents {
+        grid-template-columns: $menu minmax(0, 1fr);
+    }
+
+    .contents {
+        position: static;
+        grid-column: 2;
+        order: -1;
+        height: auto;
+        padding: 1rem clamp(1rem, 3vw, 3rem) 0;
+
+        h2, ul {
+            display: none;
+        }
+
+        .btn {
+            display: flex;
+            padding-block: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        &.open ul {
+            display: block;
+            margin-top: 0.5rem;
+        }
+    }
+
+    .menu {
+        grid-row: 1 / span 2;
+        order: -2;
+    }
+}
+
+@media (max-width: 56rem) {
+    .frame.with-contents {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contents {
+        grid-column: 1;
+    }
+}
+
+@media print {
+    .top-bar, .menu, .contents, .page-steps, .heading-link, .code-copy, .skip-link {
+        display: none !important;
+    }
+
+    :root, :root[data-scheme] {
+        @include light-colours;
+        --bg: #fff;
+        --canvas: #fff;
+        --tile: none;
+    }
+
+    html, body::before {
+        background: none;
+    }
+
+    .frame {
+        display: block;
+    }
+}

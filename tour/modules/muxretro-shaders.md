@@ -7,5 +7,4 @@ permalink: /tour/modules/muxretro-shaders
 parent: Visuals
 ancestor: Pickles Menu
 nav_order: 3
-has_toc: false
 ---

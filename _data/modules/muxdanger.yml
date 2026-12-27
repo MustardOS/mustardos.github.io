@@ -1,10 +1,8 @@
 description: >
-  Reserved for the bravest of tinkerers, this section provides direct access to low level system controls that affect 
-  storage behaviour, power suspension, and process scheduling.<br><br><em>These settings are powerful and risky!</em>
-  <br><br>Altering them without a clear understanding can impact stability, performance, or data integrity. 
-  Adjust only if you know what you are doing or if you like a bit of excitement in your life.
-
-goback: muxtweakgen
+  Reserved for the bravest of tinkerers. These low level settings change how storage, sleep and running programs are
+  handled.<br><br><em>These settings are powerful and risky!</em> <br><br>The wrong value can make your device slow
+  or unstable, or damage your data. Only change them if you know what you are doing or if you like a bit of
+  excitement in your life.
 
 visible:
   - name: Kernel Log Level
@@ -87,8 +85,9 @@ visible:
   - name: Suspend Power State
     icon: state
     desc: >
-      Changes how the system enters and resumes from sleep mode. Different suspend states balance between 
-      faster wake-up and lower idle power consumption.
+      The kernel sleep state used when <strong>Sleep Mode</strong> in Power is set to Kernel. <strong>mem</strong>
+      is the default and uses the least battery, while <strong>freeze</strong> is a lighter sleep that uses more.
+      It has no effect while the device is using Userspace sleep.
   - name: Online Processor Cores
     icon: cores
     desc: >
@@ -106,3 +105,9 @@ visible:
       The highest speed the graphics processor is allowed to reach, chosen from the speeds your device offers.
       <strong>Highest</strong> is the default and uses every speed available. Choose a lower speed to run cooler and
       make the battery last longer.
+  - name: Internal Storage
+    icon: emmc
+    desc: >
+      Offers the built-in eMMC of supported TrimUI devices as secondary storage after a reboot. Enabling it
+      changes nothing on the eMMC. Formatting or preparing it later erases the original system and data, which
+      MustardOS cannot restore. Disable the setting and reboot to hide it again.

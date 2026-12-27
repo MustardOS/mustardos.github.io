@@ -25,7 +25,7 @@ back. Services that need a network become available once an interface and addres
 
 <div class="guide-paths" markdown="0">
     <div><code>/run/muos</code><span>Temporary files the frontend, services and launch process use to coordinate.
-        They are gone after a restart.</span></div>
+        They are gone after a reboot.</span></div>
     <div><code>MUOS</code><span>Your persistent choices, saves and content, kept on the selected storage.</span></div>
     <div><code>/opt/muos</code><span>Read-only application resources and programs.</span></div>
 </div>

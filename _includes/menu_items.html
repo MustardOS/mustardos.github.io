@@ -1,0 +1,12 @@
+<ul>
+    {%- for item in include.items -%}
+    {%- assign item_open = false -%}
+    {%- if page.trail contains item.url -%}{%- assign item_open = true -%}{%- endif -%}
+    <li><a href="{% if item.url contains '://' %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
+        {%- if item.url == page.url %} aria-current="page"{% elsif item_open %} class="open"{% endif %}>
+        {{- item.icon -}}
+        <span>{{ item.title }}</span></a>
+        {%- if item_open and item.items.size > 0 -%}{%- include menu_items.html items=item.items -%}{%- endif -%}
+    </li>
+    {%- endfor -%}
+</ul>

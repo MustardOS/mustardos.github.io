@@ -1,11 +1,9 @@
 ---
-layout: module
-title: Community News
-module: muxnews
-glyph: muxnews
+layout: redirect
+title: Information
 permalink: /tour/modules/muxnews
-parent: Information
-grand_parent: MustardOS Frontend
-nav_order: 1
-has_toc: false
+redirect_to: /tour/modules/muxinfo
+nav_exclude: true
+sitemap: false
+search_exclude: true
 ---

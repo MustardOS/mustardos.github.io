@@ -1,11 +1,9 @@
 description: >
   Decides the order things appear in while you are browsing, from plain alphabetical through to how recently or how
-  often you have played something. Open it from Explore Content by pressing <strong>MENU</strong> and choosing
+  often you have played something. Open it from Explore by pressing <strong>MENU</strong> and choosing
   <strong>Sort Order</strong>.<br><br>Each method has a few variants of its own. Press <strong>Left</strong> or
   <strong>Right</strong> on a method to flip between them, such as A to Z or Z to A. Press <strong>A</strong> to
   apply, and you will be asked whether the order should stick to this folder alone or be used everywhere.
-
-goback: muxplore
 
 visible:
   - name: Natural Sort
@@ -56,11 +54,11 @@ hidden:
   - name: Apply Sort Order To
     desc: >
       After pressing <strong>A</strong> you are asked where the order should apply. <strong>Current
-      Directory</strong> keeps it to the folder you are in, while <strong>Current + Global</strong> uses it
+      Folder</strong> keeps it to the folder you are in, while <strong>Current + Global</strong> uses it
       everywhere else as well.
   - name: Reset
     desc: >
-      Press <strong>Y</strong> to put every method back to how it started, should you have wandered too far.
+      Press <strong>X</strong> to put every method back to how it started, should you have wandered too far.
 
 tip:
   - info: A folder can keep its own order, and that choice wins over whatever you have set globally.

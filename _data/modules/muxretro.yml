@@ -1,10 +1,9 @@
 description: >
-  Pickles is MustardOS' integrated Libretro player. Its menus follow the active MustardOS theme and keep game
-  settings, saves, controls, achievements and visual options in one familiar interface. Assign Pickles to a
-  system, folder or title through Core Assignment when you want to use it.<br><br>Hold <strong>MENU</strong> and
-  release it without pressing anything else to open the Pickles Menu while you play.<br><br>For an introduction
-  to both valid core players, read the
-  <a href="https://community.muos.dev/t/pickles-vs-retroarch/1592">Pickles and RetroArch FAQ</a> on the MustardOS
+  Pickles plays your games using Libretro cores. Its menus match your theme, and your saves, controls, achievements
+  and picture settings are all in the one place. Assign Pickles to a system, folder or title through Core Assignment
+  when you want to use it.<br><br>Hold <strong>MENU</strong> and release it without pressing anything else to open
+  the Pickles Menu while you play.<br><br>For an introduction to both valid core players, read the <a
+  href="https://community.muos.dev/t/pickles-vs-retroarch/1592">Pickles and RetroArch FAQ</a> on the MustardOS
   Community Forum.
 
 visible:
@@ -19,7 +18,7 @@ visible:
       Save exactly where you are and pick it back up later, even in games that never had a save feature of
       their own. There is a quick slot, an automatic one, and plenty of numbered slots, each with a small
       screenshot so you can tell them apart.
-      History can return you to a moment before a state was loaded, and Trash can restore a deleted state.
+      History can return you to a moment before a state was loaded, and Trash can restore a removed state.
   - name: Network Play
     icon: network
     link: muxretro-netplay
@@ -36,7 +35,7 @@ visible:
     icon: network
     link: muxretro-gamelink
     desc: >
-      Play a compatible linked game over the network, through a wired Direct Link, or with two machines running
+      Play a compatible linked game over the network, through a Device Link cable, or with two machines running
       side by side on this device.
   - name: Disc Control
     icon: disc
@@ -58,8 +57,8 @@ visible:
   - name: Content Switch
     icon: switch
     desc: >
-      Jump straight to another game or video from your history or collections without returning to Content
-      Explorer. Each entry shows whether it opens in Pickles or Wasabi. Hidden during Network Play or Game Link.
+      Jump straight to another game or video from your history or collections without returning to
+      Explore. Each entry shows whether it opens in Pickles or Wasabi. Hidden during Network Play or Game Link.
   - name: Settings
     icon: settings
     link: muxretro-settings
@@ -85,4 +84,4 @@ tip:
   - info: You can use the default **MENU** combinations for common actions without opening this menu. Every second button can be changed from Hotkey Buttons, and **X Reset** restores the defaults.
   - info: While two Game Boys are running on the one device, hold **MENU** and press **A** to swap which one your buttons control.
   - info: Not sure what a row does? Highlight it and tap **MENU** for a plain-English explanation of that exact item. The same works right through the Settings screens.
-  - info: When you back out of Settings after changing something, choose This Content, This Core, This Directory, This Session Only, or Discard.
+  - info: When you back out of Settings after changing something, choose This Content, This Core, This Folder, This Session Only, or Discard.

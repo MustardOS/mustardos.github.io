@@ -3,8 +3,6 @@ description: >
   quite, sitting slightly off-centre, a touch too small, or showing a scrappy border along one edge that the
   original console would have hidden behind a television bezel.
 
-goback: muxretro-video
-
 visible:
   - name: Adjustment
     icon: viewport

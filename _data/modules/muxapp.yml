@@ -4,8 +4,6 @@ description: >
   else following alphabetically underneath. <a href="https://community.muos.dev/c/application/20">More applications
   can be found here.</a>
 
-goback: muxlaunch
-
 visible:
   - name: Archive Manager
     icon: archive

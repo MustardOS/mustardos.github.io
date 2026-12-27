@@ -2,6 +2,7 @@ manufacturer: Anbernic
 name: RG40XX H
 internal: rg40xx-h
 desc: A rounded edge horizontal with two RGB sticks.
+display_note: 1
 features:
   form: horizontal
   sticks: 2
@@ -10,9 +11,11 @@ features:
   hdmi: 1
   screen: "640x480"
 downloads:
-  - variant:
-    hash: b4154328ab0ee7b0f83fe77f8aa6a86343caaf52651059b74060470c56f08649
-    gofile: https://gofile.io/d/4RXQapOK
-    mega: https://mega.nz/file/0z40TRoK#wY0__voyfUjeP7poYt5kl-b69Q9MM4-xY-8hnaCaiok
-    filen: https://app.filen.io/#/d/fb62bab6-3e22-4697-adf7-64005df24bbe%234a304b472d50796f7867483746515641757534336a4451385451653342644c74
-    torrent: MustardOS_RG40XX-H_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RG40XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 875569500
+    hash: 45d9fc7951f2a81c490f88a631b198b150eac2fd40aa8d4570b2c8c363267ab0
+  - edition: low-fat
+    file: Low-Fat-Mustard_RG40XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 244194916
+    hash: b9593bbf6a0e9daf7ca99aff7fcca53cfe18496e160c07a61ed322de5d455b09

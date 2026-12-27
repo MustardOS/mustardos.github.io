@@ -2,9 +2,7 @@
 layout: default
 title: Web Services
 permalink: /web
-nav_enabled: true
 nav_order: 7
-has_children: true
 ---
 
 # **Web Services**
@@ -26,7 +24,7 @@ starts when networking is ready.
         <a class="guide-list-row" href="/web/dashboard">
             <img src="/tour/assets/glyphs/muxwebserv/landing.svg" alt="" width="28" height="28">
             <span class="guide-list-text"><strong>Web Dashboard</strong>Device status, file management, play history,
-                collections, Remote View and the Editors and Tools.</span>
+                collections, Remote View and the Device Link for the website's Editors and Tools.</span>
             <span class="guide-list-meta"><span class="guide-badge on">Enabled</span><span>Port 80</span></span>
         </a>
         <a class="guide-list-row" href="/web/ssh">
@@ -45,11 +43,6 @@ starts when networking is ready.
             <img src="/tour/assets/glyphs/muxwebserv/ttyd.svg" alt="" width="28" height="28">
             <span class="guide-list-text"><strong>Virtual Terminal</strong>A root shell in your browser.</span>
             <span class="guide-list-meta"><span class="guide-badge">Disabled</span><span>Port 8080</span></span>
-        </a>
-        <a class="guide-list-row" href="/web/syncthing">
-            <img src="/tour/assets/glyphs/muxwebserv/syncthing.svg" alt="" width="28" height="28">
-            <span class="guide-list-text"><strong>Syncthing</strong>Folder synchronisation with other devices.</span>
-            <span class="guide-list-meta"><span class="guide-badge">Disabled</span><span>Port 7070</span></span>
         </a>
     </div>
 </div>
@@ -104,7 +97,6 @@ These services can expose files or a root shell. Enable only the services you ne
         service.</span></div>
     <div><code>Secure File Transfer</code><span>Signs in as <code>muos</code> and works on files with full root
         access, limited to the storage folders it offers.</span></div>
-    <div><code>Syncthing</code><span>Has its own device trust and folder sharing controls.</span></div>
 </div>
 
 Both Secure Shell and Secure File Transfer use well known default passwords. Change the root password with

@@ -1,9 +1,5 @@
 description: >
-  Displays detailed activity statistics for a single piece of content. This view focuses on how the
-  individual content is played, combining launch history, session times, and other contextual information
-  to provide a clear picture of when and how you play this particular content.
-
-goback: muxactivity
+  Shows when and how you play one piece of content, using its launch history and session times.
 
 visible:
   - name: Content Name

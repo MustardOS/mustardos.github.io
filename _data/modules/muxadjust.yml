@@ -1,0 +1,51 @@
+description: >
+  Changes the colours and Main Menu of the active theme, and how content screens are laid out, on top of whichever
+  theme is in use.<br><br>Explore, Collections and History each keep their own layout, so you could browse
+  folders as a list, see your collections as a grid and scroll through history as a carousel. Nothing here changes the
+  theme's files, and every option can go back to the theme's own choice.
+
+visible:
+  - name: Custom Colours
+    icon: customcolour
+    link: muxcolour
+    desc: >
+      Choose your own colours for the highlight background, its text and shadow, the background or a gradient, text
+      and its shadow, glyphs, borders, header, status icons, footer, dialogues, help, the keyboard and the progress
+      bar, whichever theme is in use. Start from a preset scheme, or save your own to load again later.
+  - name: Main Menu
+    icon: menuadjust
+    link: muxmenuadjust
+    desc: >
+      Choose the Main Menu style and arrangement, fine tune its layout, and change its item name, order and random
+      style on boot, on any theme.
+  - name: Explore
+    icon: explore
+    link: muxadjustscreen
+    desc: >
+      Opens the layout editor for Explore, the screen you use to browse your content folders.
+  - name: Collections
+    icon: collection
+    link: muxadjustscreen
+    desc: >
+      Opens the layout editor for your collections.
+  - name: History
+    icon: history
+    link: muxadjustscreen
+    desc: >
+      Opens the layout editor for recently played content.
+  - name: Reset Folders
+    icon: folders
+    desc: >
+      Shows how many Explore folders have their own layout or colours from Customise. Press A to remove them all after
+      asking you to confirm, so every folder follows the Explore layout and your usual Custom Colours again.
+  - name: Reset All Adjustments
+    icon: reset
+    desc: >
+      Returns the layout, list spacing and item counter of Explore, Collections and History to the theme default,
+      after asking you to confirm. Custom Colours, the Main Menu and anything saved with Customise in Explore are left as
+      they are.
+
+tip:
+  - info: Press **MENU** on any option for a short explanation of what it does.
+  - info: >
+      Settings profiles can carry these layouts too. They appear under **Content Layouts** in the Profile Builder.

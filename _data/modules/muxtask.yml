@@ -1,9 +1,6 @@
 description: >
-  The Task Toolkit provides a collection of maintenance and recovery utilities designed to keep your 
-  system healthy and organised. From clearing caches and restoring essential files to managing storage devices and 
-  generating diagnostic reports, it serves as a go to area for troubleshooting.
-
-goback: muxapp
+  The Task Toolkit holds maintenance and recovery tasks. They clear caches, restore files, manage storage and save
+  diagnostic reports, so it is the first place to look when something is not working.
 
 visible:
   - name: Clear Tasks
@@ -27,16 +24,12 @@ visible:
   - name: Grid Mode Toggles
     icon: folder
     desc: >
-      Switch grid mode on or off for the Main Menu, Applications, Collections, History, and Explore Content, one task
+      Switch grid mode on or off for the Main Menu, Applications, Collections, History, and Explore, one task
       for each screen.
   - name: Network Tasks
     icon: network
     desc: >
       Turn Ethernet on or off, and enable Wi-Fi through a USB adapter that uses the 8188eu chipset.
-  - name: Syncthing Tasks
-    icon: folder
-    desc: >
-      Start a Syncthing scan straight away, or turn automatic scanning on or off.
   - name: Migration Tasks
     icon: folder
     desc: >

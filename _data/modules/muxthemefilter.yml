@@ -3,8 +3,6 @@ description: >
   between showing only themes compatible with your device's current resolution or every theme regardless of
   resolution, narrow results down to only those with grid view, HDMI, or language support, or search by name.
 
-goback: muxthemedown
-
 visible:
   - name: Theme Compatibility
     icon: theme
@@ -15,7 +13,7 @@ visible:
   - name: Grid
     icon: grid
     desc: >
-      Only show themes that support the grid view layout for the Content Explorer.
+      Only show themes that support the grid view layout for Explore.
   - name: HDMI
     icon: hdmi
     desc: >

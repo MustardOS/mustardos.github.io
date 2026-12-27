@@ -4,8 +4,6 @@ description: >
   send it.<br><br>Useful when a game's default layout does not suit you, when you are using a controller
   whose buttons sit in a different order, or when you want jump on a different button.
 
-goback: muxretro-inputport
-
 visible:
   - name: Face Buttons
     icon: controller
@@ -21,7 +19,7 @@ visible:
     icon: controller
     desc: >
       Rows for the two small centre buttons, which many games use for pausing or bringing up a map.
-  - name: D-Pad Directions
+  - name: D-pad Directions
     icon: controller
     desc: >
       Rows for up, down, left, and right on the directional pad.
@@ -30,7 +28,7 @@ visible:
     desc: >
       Rows for each direction of the left and right sticks. Because these are ordinary rows, you can
       point a stick direction at a button or a button at a stick direction, which is how you give stick
-      control to a game that only understands the d-pad, or vice versa.
+      control to a game that only understands the D-pad, or vice versa.
   - name: Turbo
     icon: controller
     desc: >

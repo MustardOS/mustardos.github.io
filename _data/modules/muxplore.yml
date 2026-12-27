@@ -4,8 +4,6 @@ description: >
   small markers telling you whether you have played it before, whether it belongs to a collection, and whether it
   is ready to launch. Press <strong>MENU</strong> at any time for the list of things you can do from here.
 
-goback: muxlaunch
-
 visible:
   - name: Content Folder
     icon: folder
@@ -36,7 +34,19 @@ hidden:
     desc: >
       Press <strong>MENU</strong> to open the actions list. Depending on where you are you will find
       <strong>Information</strong>, the launch file actions below, <strong>Search</strong>, <strong>Sort
-      Order</strong>, <strong>Top Level</strong> to jump back to the root, and <strong>Help</strong>.
+      Order</strong>, <strong>Top Level</strong> to jump back to the root, <strong>Customise</strong> and
+      <strong>Help</strong>.
+  - name: Customise
+    desc: >
+      Choose <strong>Customise</strong> from the actions list to give the folder you are in its own colours and layout,
+      with a preview of the folder's real contents behind the options. <strong>Custom Colour</strong> picks one of
+      your saved colour presets or the preinstalled ones for this folder only, and <strong>Global</strong> keeps your
+      usual Custom Colours. Save a preset in Custom Colours first to use it here. <strong>Layout Source</strong> starts
+      on <strong>This Folder</strong>, and the options below it use the same editor as Explore in Theme Adjustments.
+      Press <strong>B</strong> to save and return to the folder, or set Layout Source to <strong>Explore Layout</strong>
+      and save to remove the folder's own layout. Each folder keeps its own settings in
+      <code>MUOS/info/layout/folder</code>, so one system could show as a grid in its own colours while the rest stay
+      as lists.
   - name: Information
     desc: >
       Hold <strong>MENU</strong> on an item to open its Information straight away, or choose
@@ -70,7 +80,7 @@ hidden:
   - name: Content Options
     link: muxoption
     desc: >
-      Press <strong>X</strong> on an item to open its options, covering core assignment, governor, control scheme,
+      Press <strong>X</strong> on an item to open its options, covering core assignment, performance, control scheme,
       and rather more besides.
   - name: Add to Collection
     link: muxcollect

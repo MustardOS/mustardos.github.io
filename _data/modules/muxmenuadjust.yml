@@ -1,0 +1,79 @@
+description: >
+  How the Main Menu looks and the order of its items, on any theme.<br><br>Open it from Theme Adjustments in the Theme
+  section of Customisation.
+
+visible:
+  - name: Main Menu Style
+    icon: menustyle
+    desc: >
+      How the Main Menu is laid out, whichever theme is in use: <strong>List</strong>, <strong>Grid</strong>,
+      <strong>Carousel</strong>, <strong>Coverflow</strong>, <strong>Bubbles</strong>, <strong>Orbit</strong>,
+      <strong>Dial</strong>, <strong>Card Stack</strong>, <strong>Clock</strong>, <strong>Rolodex</strong>,
+      <strong>Dock</strong>, <strong>Fan</strong>, <strong>Honeycomb</strong>, <strong>Tiles</strong>,
+      <strong>Sidebar</strong>, <strong>Fluent</strong>, <strong>Spotlight</strong>, <strong>Banners</strong>,
+      <strong>Cross Bar</strong>, <strong>Desktop</strong>, <strong>Tab Bar</strong>, <strong>Paged Row</strong>,
+      <strong>Slices</strong> or <strong>Mascot</strong>.
+      <strong>Original</strong> uses the layout an older theme was made with, or the style a newer theme picks for
+      itself. Themes without grid images show their list glyphs instead. Themes that draw their own Main Menu
+      artwork always use Original and their own item order.
+  - name: Arrangement
+    icon: menuarrange
+    desc: >
+      How the chosen Main Menu Style arranges its items. Grid offers <strong>Rows</strong>, <strong>Staggered</strong>
+      or <strong>Pages</strong>, Carousel offers <strong>Flat</strong>, <strong>Tilted</strong> or
+      <strong>Spotlight</strong>, Dock offers <strong>Bottom</strong> or <strong>Top</strong>, Sidebar offers
+      <strong>Side</strong> or <strong>Top</strong>, and Fluent offers <strong>Blocks</strong> or
+      <strong>Mascot</strong>. Other styles have a single <strong>Standard</strong> arrangement. An arrangement shows
+      <strong>Custom</strong> once its Main Menu Layout has been changed, and pressing <strong>X</strong> on it resets
+      those changes after asking you to confirm.
+  - name: Main Menu Layout
+    icon: menulayout
+    desc: >
+      Fine tune the current Main Menu Style while you watch it change. The first page holds the options that style
+      has, such as <strong>Size</strong>, <strong>Spacing</strong>, <strong>Shape</strong> (Standard, Square, Round
+      or Hexagon), <strong>Glyph Size</strong>, <strong>Tilt</strong>, <strong>Position</strong>,
+      <strong>Item Names</strong>, <strong>Text Size</strong>, <strong>Movement</strong>, <strong>Speed</strong>
+      and <strong>Focus Zoom</strong>. Styles with a name bar can move, turn, widen and fade it with
+      <strong>Name X</strong>, <strong>Name Y</strong>, <strong>Name Angle</strong>, <strong>Name Width</strong>
+      and <strong>Name Background</strong>. List adds <strong>Text Position</strong>,
+      <strong>Glyph Position</strong> and <strong>Selection Width</strong>. Slices adds <strong>Focus Width</strong>,
+      <strong>Slice Gap</strong>, <strong>Slant</strong> and the placement of its slice text. Mascot adds
+      <strong>Mascot Position</strong>, <strong>Mascot Size</strong>, <strong>Bounce Height</strong>,
+      <strong>Bounce Speed</strong> and <strong>Mascot Offset</strong>. Styles that move items through set
+      positions also get an <strong>Outer Items</strong> page that changes the size, spacing, angle, tilt and fade
+      of everything around the focused item, then a page for each position. Other styles get a page for each item.
+      Those pages move, resize, rotate, tilt, fade and resize the glyph of one position or item on its own. Hold
+      left or right to change a value faster. Use <strong>L1</strong> and <strong>R1</strong> to change page,
+      <strong>X</strong> to reset an option, <strong>Y</strong> to preview the menu without the panel,
+      <strong>B</strong> to save and <strong>Start</strong> to leave without saving. <strong>Save To</strong> picks where the changes go:
+      <strong>Override</strong> keeps them for the current theme on this device, <strong>Package</strong> writes
+      them into the theme's own <code>theme.json</code> so they ship with the theme, and <strong>Global</strong>
+      uses them for every theme that has neither. They are checked in that order.
+  - name: Main Menu Item Name
+    icon: menulabel
+    desc: >
+      Shows the name of the selected item in a bar on the Main Menu. Turn it off for a cleaner look, and the menu
+      styles spread out into the extra space.
+  - name: Random Style on Boot
+    icon: menurandom
+    desc: >
+      Picks a different Main Menu Style each time the device starts, from <strong>Grid</strong> through to
+      <strong>Mascot</strong>.
+  - name: Main Menu Order
+    icon: menuorder
+    desc: >
+      Shows <strong>Custom</strong> when the Main Menu items have been rearranged. To move an item, hold
+      <strong>Y</strong> on the Main Menu to pick it up, choose another item and press <strong>A</strong> to swap
+      them, or press <strong>B</strong> to cancel. While an item is picked up, the others
+      wiggle. Set this back to <strong>Default</strong> to restore the original order.
+  - name: Reset Main Menu
+    icon: menureset
+    desc: >
+      Returns every Main Menu setting to its default, including the style, item order and all saved layout edits
+      for every theme. You are asked to confirm first.
+
+tip:
+  - info: Press **MENU** on any option for a short explanation of what it does.
+  - info: >
+      Leaving Main Menu Layout, whether you save or not, brings you back to this screen with Main Menu Layout
+      selected.

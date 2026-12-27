@@ -4,8 +4,6 @@ description: >
   sections, with the controls that create the backup gathered at the end. Each item is either <strong>Included</strong> or <strong>Excluded</strong>.<br><br>The sections match <a href="/tour/modules/muxstorage">Storage</a>, so anything
   you move to a second card is easy to find here too.
 
-goback: muxconfig
-
 sections:
   - name: Saves and Activity
     desc: >
@@ -25,6 +23,10 @@ sections:
         desc: >
           Everything Wasabi keeps for you: resume points, history, bookmarks, equaliser profiles and the filters,
           shaders and overlays you have chosen.
+      - name: Chutney Data
+        icon: chutney
+        desc: >
+          Everything Chutney keeps for you: where you are up to in each document and your reading settings.
       - name: Screenshots
         icon: screenshot
         desc: >
@@ -49,7 +51,7 @@ sections:
       - name: Content Assignment
         icon: content
         desc: >
-          Tags, governor choices, and the systems and cores you have assigned to your content.
+          Tags, performance choices, and the systems and cores you have assigned to your content.
       - name: Launch Overrides
         icon: override
         desc: >
@@ -58,7 +60,12 @@ sections:
         icon: launch
         desc: >
           The file chosen to launch for each folder you have set up with
-          <a href="/installation/launch-files">Set Launch File</a> in Explore Content.
+          <a href="/installation/launch-files">Set Launch File</a> in Explore.
+      - name: Content Layouts
+        icon: layout
+        desc: >
+          The Explore, Collections and History layouts, and each folder's own layout and colours from Customise in
+          Explore.
       - name: Friendly Name Configs
         icon: name
         desc: >
@@ -90,14 +97,11 @@ sections:
         icon: network
         desc: >
           Saved Wi-Fi networks and how you prefer to connect to them.
-      - name: Syncthing Configs
-        icon: syncthing
-        desc: >
-          The settings Syncthing uses to keep devices in step.
-      - name: User Init Scripts
+      - name: User Hook Scripts
         icon: init
         desc: >
-          Anything in the <code>MUOS/init</code> folder that runs when your device starts.
+          Anything in the <code>MUOS/hook</code> folders that runs at set moments, such as startup or when content
+          closes.
       - name: Core Manifests
         icon: manifest
         desc: >
@@ -119,6 +123,14 @@ sections:
         icon: theme
         desc: >
           Installed themes and everything that comes with them.
+      - name: Colour Presets
+        icon: colour
+        desc: >
+          Your own colour presets saved in Custom Colours.
+      - name: Theme Lab Files
+        icon: lab
+        desc: >
+          Pictures, glyphs, fonts, sounds and theme packages for the <a href="/lab">Theme Lab</a>.
       - name: Background Music
         icon: music
         desc: >

@@ -4,7 +4,6 @@ title: Control Scheme
 module: muxcontrol
 glyph: muxcontrol
 permalink: /tour/modules/muxcontrol
-parent: Content Option
+parent: Content Options
 nav_order: 3
-has_toc: false
 ---

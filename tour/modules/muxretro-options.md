@@ -7,5 +7,4 @@ permalink: /tour/modules/muxretro-options
 parent: Advanced
 ancestor: Pickles Menu
 nav_order: 1
-has_toc: false
 ---

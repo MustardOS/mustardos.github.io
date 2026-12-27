@@ -1,12 +1,9 @@
 description: >
-  Track and analyse how you play across all your content, turning your playing data into some hopefully
-  super interesting insights. The Activity Tracker records launches, play time, devices, cores, and then
-  presents as both per content detail and global summaries that help you understand your habits and your
-  very unique and special play preferences.<br><br>The same statistics are available from Activity in the
-  Web Dashboard, or by opening the <code>MUOS/info/track</code> folder in the
-  <a href="/tools/activity-tracker">Activity Tracker Importer</a>, ready to share around for gloating purposes.
-
-goback: muxinfo
+  See how you play, from how long you spend on each game to when you usually pick up your device. The Activity
+  Tracker records launches, play time, devices and cores, then shows them for each piece of content and for
+  everything together. Some of it might even be super interesting.<br><br>The same statistics are available from
+  Activity in the Web Dashboard, or by opening the <code>MUOS/info/track</code> folder in the <a
+  href="/tools/activity-tracker">Activity Tracker Importer</a>, ready to share around for gloating purposes.
 
 visible:
   - name: Individual Content

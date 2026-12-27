@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Device Link
+full_title: How Device Link Works
 parent: How MustardOS Works
 permalink: /docs/infrastructure/device-link
 nav_order: 3
@@ -9,7 +10,7 @@ nav_order: 3
 # **Device Link**
 
 Device Link joins two MustardOS devices with a cable so they can play together without a Wi-Fi network. Pickles
-netplay and Game Link see the other device as if both were on the same network, and Wi-Fi stays available for
+Network Play and Game Link see the other device as if both were on the same network, and Wi-Fi stays available for
 everything else.
 
 {: .note }
@@ -88,7 +89,7 @@ Devices marked **Not available** do not show the **USB Cable** setting, and can 
 3. Connect the cable as shown above.
 4. Wait a few seconds for **USB Cable** and **Status** to show **Connected**.
 
-Then open Pickles netplay or Game Link as usual. **USB Function** (ADB or MTP) is paused while **USB Cable** is
+Then open Pickles Network Play or Game Link as usual. **USB Function** (ADB or MTP) is paused while **USB Cable** is
 enabled, and returns when it is disabled.
 
 ## If it does not connect

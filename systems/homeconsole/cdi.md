@@ -4,20 +4,9 @@ title: Philips CDi
 parent: Home Console
 grand_parent: Systems
 permalink: /systems/homeconsole/cdi
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Philips CDi"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Philips CDi**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

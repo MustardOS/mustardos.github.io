@@ -2,8 +2,6 @@ description: >
   Timeline saves are rolling save states captured in the background while you play. Each one appears as its own
   slot on the Game State screen, labelled with the time it was taken, so you can step back to an earlier moment.
 
-goback: muxretro-storage
-
 visible:
   - name: Timeline Save Duration
     icon: timeline

@@ -4,7 +4,6 @@ title: Sort Order
 module: muxorder
 glyph: muxorder
 permalink: /tour/modules/muxorder
-parent: Explore Content
+parent: Explore
 nav_order: 3
-has_toc: false
 ---

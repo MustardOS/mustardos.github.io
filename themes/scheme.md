@@ -4,13 +4,17 @@ layout: default
 permalink: /themes/scheme
 parent: Themes
 nav_order: 4
-has_toc: false
 ---
 
 # **Scheme Files**
 
-A scheme is a plain text `.ini` file that sets your theme's colours, transparency, sizes and positions. Each screen
-can have its own scheme, and every scheme only needs the settings you want to change.
+A scheme sets your theme's colours, transparency, sizes and positions. Each screen can have its own scheme, and every
+scheme only needs the settings you want to change. This page lists every setting by its INI section and key, which is
+also the name it has in `theme.json`.
+
+INI scheme files keep working, but MustardOS is slowly moving to [Theme JSON](/themes/json), so new themes should use
+`theme.json`. The [Theme Lab](/lab) moves an existing theme's INI files to JSON when you open it.
+{: .note }
 
 ## Key ideas
 
@@ -34,15 +38,20 @@ Several schemes can apply to one screen. They load in this order, and a later la
         every screen at that resolution.</div>
     <div class="guide-step"><strong>Screen</strong><code>/{resolution}/scheme/{module}.ini</code> applies to one
         screen.</div>
-    <div class="guide-step"><strong>Alternative</strong>The active <a href="/themes/alternative">alternative's</a> scheme
-        files.</div>
-    <div class="guide-step"><strong>Device override</strong><code>MUOS/theme/override/{module}.ini</code> on the device
+    <div class="guide-step"><strong>Alternative</strong>The active <a href="/themes/alternative">alternative's</a> INI,
+        then the <code>global</code>, <code>default</code> and screen schemes in its alternative folder.</div>
+    <div class="guide-step"><strong>Device override</strong><code>MUOS/theme/override/{module}.json</code> on the device
         itself, handy for quick tests without editing the theme.</div>
 </div>
 
 Layers 2 and 3 look in the resolution folder first, then fall back to the theme's root `scheme` folder. If the theme
 has no folder for the device's resolution, MustardOS scales a resolution the theme does support to fit the screen.
-Users can also choose a theme resolution themselves in Customisation.
+Users can also choose a theme resolution and scaling themselves in
+[Theme Adjustments]({{site.baseurl}}/tour/modules/muxadjust).
+
+Users can set their own colours over any theme with [Custom Colours]({{site.baseurl}}/tour/modules/muxcolour). These
+replace the matching colours after every scheme layer, including the active alternative.
+{: .note }
 
 ## Jump to a section
 
@@ -308,9 +317,13 @@ settings screen with unsaved changes.
 
 ### Section [grid]
 
-Allows for displaying a grid of icons for the main menu or content explorer. Content Explorer will only be displayed for
-directories that only contain folders. You can disable grid view for a specific folder by adding an empty `.nogrid` text
-file to the root of the directory.
+Allows for displaying a grid of icons for the main menu or Explore. Explore will only be displayed for
+folders that only contain folders. You can disable grid view for a specific folder by adding an empty `.nogrid` text
+file to the top of that folder.
+
+A grid with one row and an odd number of columns, such as 3 or 5, becomes a carousel. The focused item stays in the
+middle slot and the other items scroll past it. Set `CELL_COLUMN_ALIGN=1` so each cell sits in the centre of its column,
+and see [Theme Layouts]({{site.baseurl}}/themes/layout) to arrange the slots as coverflow or any other shape.
 
 | Setting                                       | Description                                                                                                                                                                              |
 |-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -355,17 +368,20 @@ file to the root of the directory.
 | ROW_COUNT=0                                   | Number of rows displayed on screen at one time                                                                                                                                           |
 | ROW_HEIGHT=0                                  | Height in pixels of each row                                                                                                                                                             |
 | ROW_PADDING=0                                 | Space, in pixels, between each row.                                                                                                                                                       |
+| CAROUSEL_FADE=0                               | Carousel only. Percentage of opacity removed from each item for every step away from the focused item. 0 turns it off.                                                                   |
+| LAYOUT_SLOT_GAP=0                             | Carousel layouts only. Extra pixels added between layout slots for every step away from the focused slot.                                                                                |
 | COLUMN_WIDTH=0                                | Width in pixels of each column                                                                                                                                                           |
 | CELL_COLUMN_ALIGN=1                           | Alignment of grid cell to column. <br>0 = Left<br>1 = Centre<br>2 = Right                                                                                                                |
 | CELL_ROW_ALIGN=1                              | Alignment of grid cell to row. <br>0 = Top<br>1 = Centre<br>2 = Bottom                                                                                                                   |
 | CELL_WIDTH=200                                | Width of cell in pixels.  Cell will be centred horizontally and vertically.                                                                                                             |
 | CELL_HEIGHT=200                               | Height of cell in pixels.  Cell will be centred horizontally and vertically.                                                                                                            |
-| CELL_RADIUS=10                                | Add radius to cell corners. 0 is a right angle. 10+ is very round.                                                                                                                       |
+| CELL_RADIUS=10                                | Radius of the cell corners in pixels. 0 gives square corners, and half the cell size gives a circle.                                                                                     |
 | CELL_BORDER_WIDTH=5                           | Cell border width in pixels.                                                                                                                                                             |
 | CELL_IMAGE_PADDING_TOP=5                      | Amount of padding between top edge of cell and cell image.  **Note:** If text alpha is set to 0 image will be centred in the cell by default.                                           |
 | CELL_TEXT_PADDING_BOTTOM=5                    | Amount of padding between bottom edge of cell and text label.                                                                                                                            |
 | CELL_TEXT_PADDING_SIDE=5                      | Amount of padding between edge of cell and text label.                                                                                                                                   |
 | CELL_TEXT_LINE_SPACING=0                      | Adjust spacing between lines for text labels that wrap text.  Negative values can be used to bring lines closer together.                                                                |
+| CELL_LABEL_LONG_MODE=0                        | Long text mode for cell labels. <br>0 = Wrap long lines<br>1 = Show an ellipsis<br>2 = Scroll back and forth<br>3 = Scroll around continuously<br>4 = Cut off at the edge<br>Every mode except 0 keeps the label to one line.           |
 | CELL_SHADOW=000000                            | Grid cell shadow colour                                                                                                                                                                  |
 | CELL_SHADOW_WIDTH=0                           | Width in pixels of the shadow                                                                                                                                                            |
 | CELL_SHADOW_X_OFFSET=10                       | Horizontal offset in pixels of the shadow                                                                                                                                                |
@@ -396,6 +412,10 @@ file to the root of the directory.
 | CELL_FOCUS_IMAGE_RECOLOUR_ALPHA=0             | Selected cell image recolour transparency.                                                                                                                                               |
 | CELL_FOCUS_TEXT=000000                        | Selected cell text colour.                                                                                                                                                               |
 | CELL_FOCUS_TEXT_ALPHA=255                     | Selected cell text transparency.                                                                                                                                                         |
+| CELL_FOCUS_GLOW=FFFFFF                        | Colour of the glow around the selected cell.                                                                                                                                             |
+| CELL_FOCUS_GLOW_WIDTH=0                       | Size of the selected cell glow in pixels. 0 turns the glow off.                                                                                                                          |
+| CELL_FOCUS_GLOW_PULSE=0                       | Length of one glow breathing cycle in milliseconds. 0 keeps the glow steady. The glow stays steady while Reduce Motion is on.                                                            |
+| CELL_ANIMATION_TIME=0                         | Length in milliseconds of the movement when the selection changes. Carousels glide to their new places, and other grids, bubbles included, give the selected glyph a small pop. 0 turns it off. Nothing moves while Reduce Motion is on.|
 
 ### Section [list]
 
@@ -404,6 +424,10 @@ For all list item backgrounds, gradients can be applied. L-R = 0-255.
 | Setting                               | Description                                                                                                                                                                                                                                       |
 |---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | LIST_DEFAULT_RADIUS=0                 | Background window border radius. 0 = square, 5+ = round. This applies setting applies to LIST_DEFAULT_BACKGROUND & LIST_FOCUS_BACKGROUND                                                                                                          |
+| LIST_ROTATE_Y=0                               | Turns the list into the screen in degrees. The left edge stays in place and the right side recedes. Screens with values fold down the middle instead, so labels and values both stay full size and fade out towards the fold. Section selectors stay flat. |
+| LIST_ROTATE_X=0                               | Tilts the list in degrees. Positive values move the top away and keep the bottom edge in place.                                                                                          |
+| LIST_PERSPECTIVE=0                            | Camera distance in pixels for a turned list. Smaller values give a stronger effect. 0 uses twice the screen width.                                                                       |
+| LIST_FADE=0                                   | Percentage of opacity removed from each row for every row away from the selection. Only visible rows count, and a section selector at the top fades like a row. 0 turns it off.          |
 | LIST_DEFAULT_BACKGROUND=ececec        | Unselected list item main background colour.                                                                                                                                                                                                      |
 | LIST_DEFAULT_BACKGROUND_ALPHA=0       | Unselected list item main background transparency.                                                                                                                                                                                                |
 | LIST_DEFAULT_GRADIENT_START=0         | Start point of the change towards the second background colour.                                                                                                                                                                                   |
@@ -422,7 +446,7 @@ For all list item backgrounds, gradients can be applied. L-R = 0-255.
 | LIST_DEFAULT_GLYPH_RECOLOUR_ALPHA=255 | Transparency of this colour.                                                                                                                                                                                                                      |
 | LIST_DEFAULT_LABEL_LONG_MODE=1        | Long mode behaviour for label text. <br>0 = Wrap long lines<br>1 = Show an ellipsis when unselected and scroll text when selected.                                                                                                                 |
 | LIST_DEFAULT_SHADOW_COLOUR=000000     | Unselected list item drop shadow colour.                                                                                                                                                                                                          |
-| LIST_DEFAULT_SHADOW_ALPHA=255         | Unselected list item drop shadow transparency. Accepted range is 1-255.                                                                                                                                                                            |
+| LIST_DEFAULT_SHADOW_ALPHA=255         | Unselected list item drop shadow transparency. Accepted range is 1-255. The shadow fades along with its text, so faded rows stay clean.                                                                                                            |
 | LIST_DEFAULT_SHADOW_X_OFFSET=2        | Unselected list item drop shadow horizontal offset in pixels.                                                                                                                                                                                     |
 | LIST_DEFAULT_SHADOW_Y_OFFSET=2        | Unselected list item drop shadow vertical offset in pixels.                                                                                                                                                                                       |
 | LIST_DISABLED_TEXT=a78b65             | Unavailable list item text colour.                                                                                                                                                                                                                |
@@ -479,7 +503,7 @@ When placed on charge without booting, the charging screen will appear.
 
 ### Section [verbose]
 
-Covers the verbose boot log overlay shown when Verbose Messages is enabled in Advanced settings.
+Covers the verbose boot log. MustardOS does not show it at the moment, so these settings have no effect.
 
 | Setting                           | Description                                           |
 |-----------------------------------|---------------------------------------------------------|
@@ -644,8 +668,9 @@ for advanced or experimental use.
 | ANIMATED_BACKGROUND=0     | If set to 1, treat the background image as an animated source rather than a single static frame. Requires a compatible sequence in place of a plain background image.                                                                                                                                                                                                                                                                              |
 | CONTENT_SIZE_TO_CONTENT=0 | Resizes list items to fit text of item. If enabled CONTENT_WIDTH will be used as a max width.                                                                                                                                                                                                                                                                                                                                                         |
 | CONTENT_ALIGNMENT=0       | Alignment of list items. 0 = Left, 1 = Centre, 2 = Right. `CONTENT_PADDING_LEFT` adjusts the position; negative values shift left and positive values shift right.                                                                                                                                                                                                                                                |
-| CONTENT_ITEM_COUNT=13     | Number of list items displayed in content panel. This setting along with CONTENT_HEIGHT to determine the height of each item. For example if CONTENT_HEIGHT = 300 and CONTENT_ITEM_COUNT = 10 then each item will be 30px tall. The first 28px will be used to display the item followed by a 2px gap.                                                                                                                                              |
+| CONTENT_ITEM_COUNT=13     | Number of list items displayed in content panel. This setting along with CONTENT_HEIGHT to determine the height of each item. For example if CONTENT_HEIGHT = 300 and CONTENT_ITEM_COUNT = 10 then each item will be 30px tall. The first 28px will be used to display the item followed by the CONTENT_ITEM_SPACING gap.                                                                                                                                              |
 | CONTENT_ITEM_HEIGHT=0     | Sets a static height for each list item.  If used number of items will be calculated based CONTENT_HEIGHT size.  **Note:** Should only be used if not using CONTENT_ITEM_COUNT                                                                                                                                                                                                                                                                        |
+| CONTENT_ITEM_SPACING=2    | Gap in pixels between list items, 0 or more. Users can override it in Theme Adjustments, for every list or for Explore, Collections and History on their own.                                                                                                                                                                                                                                                                                         |
 | CONTENT_PADDING_LEFT=0    | Number of pixels from screen left to list items. Commonly on 0.                                                                                                                                                                                                                                                                                                                                                                                       |
 | CONTENT_PADDING_TOP=0     | Number of pixels from screen top to list items.  <br> **Note:** By default the list is positioned based on header height + 2px. With a default header height of 42px the list will start 44px from the top in order for it to be past the header.  If you want the content list to take up the full screen you can use a value of -44 here.  If your header height is larger you would need to adjust accordingly.                                    |
 | CONTENT_HEIGHT=392        | Adjust the height of the content panel by pixels.  (Minimum value = 100 Maximum value = Device Screen Height)                                                                                                                                                                                                                                                                                                                                         |
@@ -656,6 +681,8 @@ for advanced or experimental use.
 | ANTIALIASING=1            | Apply antialiasing to fonts.<br>0 = Disabled<br>1 = Enabled                                                                                                                                                                                                                                                                                                                                                                                           |
 | LABEL_WIDTH=57            | Maximum width, as a percentage, allowed for the left-hand option label in a settings list before it truncates or scrolls.                                                                                                                                                                                                                                                                                                                            |
 | PEEK_OPACITY=48           | Opacity used for neighbouring content peeking into the current view.                                                                                                                                                                                                                                                                                                                     |
+| MENU_STYLE=-1             | Whether the Main Menu Style setting in Main Menu applies to this theme. Set it in muxlaunch.ini.<br>-1 = Automatic. Styles are allowed unless the Main Menu list text is fully transparent, which means the theme draws its own menu artwork.<br>0 = Never. The theme always uses its own Main Menu and the item order set by the user is ignored.<br>1 = Always. Use this once the theme has a plain wallpaper and works with every style. |
+| MENU_STYLE_NAME=         | Picks the Main Menu Style this theme starts with, such as `mascot` or `slices`. It is used while Main Menu Style in Main Menu is on Original, which it returns to whenever the theme is changed; choosing another style there replaces it. The Main Menu Layout editor then adjusts that style, and Save To Package keeps the tuning in the theme. Set it in muxlaunch.ini. |
 
 Static Alignment Values
 

@@ -35,5 +35,5 @@ This ensures 2508.2 > 2410.3 > 2405.1 etc.
     {%- endfor -%}
 </ul>
 {%- else -%}
-<p><em>No {{ type }} releases available.</em></p>
+<p><em>{% if type == "progress" %}No release is in progress.{% else %}No {{ type }} releases available.{% endif %}</em></p>
 {%- endif -%}

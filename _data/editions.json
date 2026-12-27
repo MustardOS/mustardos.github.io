@@ -1,0 +1,16 @@
+[
+    {
+        "id": "full",
+        "name": "Full Release",
+        "prefix": "MustardOS",
+        "suffix": "",
+        "desc": "Everything in MustardOS, with Pickles, RetroArch, standalone emulators, PortMaster, networking and themes."
+    },
+    {
+        "id": "low-fat",
+        "name": "Low Fat Mustard",
+        "prefix": "Low-Fat-Mustard",
+        "suffix": "_LFM",
+        "desc": "A smaller image for playing offline, with Pickles and one core for each system. It has no networking, Bluetooth, HDMI, PortMaster or extra themes."
+    }
+]

@@ -1,10 +1,7 @@
 description: >
-  Explains the different play style classifications used by the Activity Tracker.
-  Play styles are calculated from usage patterns such as session length, frequency,
-  consistency, and diversity. Some styles apply to individual content, while others
-  summarise overall behaviour across the entire tracked sessions.
-
-goback: muxactivity
+  Explains the play styles the Activity Tracker gives you. It works them out from how long you play, how often, how
+  regularly and how many different things you play. Some styles describe one piece of content and others describe
+  everything you have played.
 
 visible:
   - name: One and Done (Content)

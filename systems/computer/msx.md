@@ -1,23 +1,12 @@
 ---
 layout: default
-title: Microsoft - MSX
+title: Microsoft MSX
 parent: Computer
 grand_parent: Systems
 permalink: /systems/computer/msx
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Microsoft MSX"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Microsoft MSX**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

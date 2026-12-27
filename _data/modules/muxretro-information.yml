@@ -2,8 +2,6 @@ description: >
   A read-only reference screen for whatever is currently running, useful for troubleshooting or just
   satisfying your curiosity about exactly what core and content you are playing.
 
-goback: muxretro
-
 visible:
   - name: Core Name
     icon: core
@@ -22,7 +20,7 @@ visible:
     desc: >
       A CRC32 checksum of the content file, calculated in the background and cached so it is not recalculated
       on every launch.
-  - name: Loaded Via
+  - name: Content Loaded Via
     icon: loaded
     desc: >
       How the content reached the core, for example directly from disk or as a member extracted from an
@@ -61,3 +59,10 @@ visible:
       A summary of any required firmware files for the core, showing how many, if any, are missing from
       your system BIOS folder. Select this row to see every required and optional file individually, each
       marked as <strong>Valid</strong> or <strong>Missing</strong>. Only shown for cores that need firmware.
+  - name: Optimised Profile
+    icon: settings
+    desc: >
+      Whether a community profile was applied to this content, matched by its RetroAchievements hash.
+      Shows <strong>None</strong> when there is no profile, <strong>Optimised</strong> when every value in it was
+      applied, or <strong>Invalid</strong> when a profile was found but could not be fully used. See
+      <a href="/systems/optimised">Optimised Profiles</a>.

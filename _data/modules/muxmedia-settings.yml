@@ -1,9 +1,7 @@
 description: >
   Wasabi settings are arranged into sections. Press <strong>Left</strong>, <strong>Right</strong>, or the shoulder
   buttons to move between them. Video and audio each show the settings that apply to the current media. When you
-  leave after making a change, choose This Content, This Directory, This Session Only, or Discard.
-
-goback: muxmedia
+  leave after making a change, choose This Content, This Folder, This Session Only, or Discard.
 
 sections:
   - name: Video
@@ -33,6 +31,24 @@ sections:
           Choose the colour shown around a picture that does not fill the display. Atmosphere fills the space with a
           soft gradient of colours drawn from the edges of the picture, so it follows the scene. Black, Dark Grey and
           White stay fixed. Black is the default.
+      - name: Subtitle Size
+        icon: subtitle
+        desc: Show subtitles in Small, Medium or Large text. Medium is the default.
+      - name: Subtitle Style
+        icon: subtitle
+        desc: >
+          Outline draws white text with a dark edge. Box places the text on a dark panel, which can be easier to read
+          over bright scenes.
+      - name: Subtitle Position
+        icon: subtitle
+        desc: >
+          Picture keeps subtitles inside the video. Screen places them at the bottom of the display, which uses the
+          empty space below a wide video.
+      - name: Subtitle Delay
+        icon: subtitle
+        desc: >
+          Move subtitles later or earlier in 0.1 second steps, up to 60 seconds either way, when they do not line up
+          with the speech.
 
   - name: Visuals
     desc: Apply visual treatments and tune the colour of video content.
@@ -115,7 +131,7 @@ sections:
       - name: Reset Viewport
         icon: viewportreset
         desc: Restore the media viewport to its default placement and size.
-      - name: Current Playtime
+      - name: Current Play Time
         icon: playtime
         desc: Show or hide the current and total playback time over the content.
       - name: Header Visibility
@@ -183,6 +199,11 @@ sections:
       - name: Tracker Loop
         icon: repeat
         desc: Restart a tracker module from the beginning when it ends. This only appears for tracker modules.
+      - name: Keep Playing on Exit
+        icon: background
+        desc: >
+          Keep the music playing in the background when you leave Wasabi with <strong>B</strong> or the Quit hotkey.
+          Quit in the Wasabi Menu always stops the music. This only appears for music.
       - name: Fast Forward
         icon: fastforward
         desc: Choose whether the Fast Forward hotkey is Disabled, active while held, or toggled with a press.
@@ -223,7 +244,7 @@ sections:
         desc: >
           Make live TV behave like an old television, with the picture warming up when live TV first comes on. This
           only appears for live content, and Reduce Motion turns it off. The effect when leaving Wasabi is the
-          <strong>Power Off Effect</strong> setting in <a href="/tour/modules/muxcustom">Customisation</a>.
+          <strong>Power Effects</strong> setting in <a href="/tour/modules/muxcustom">Customisation</a>.
       - name: Sleep
         icon: idle_sleep
         desc: Allow or prevent automatic sleep while Wasabi is open. It is disabled by default.
@@ -242,5 +263,5 @@ sections:
 
 tip:
   - info: Settings preview over the current media, so colour, viewport, overlay, and visual changes can be judged before saving.
-  - info: Settings saved for This Content take priority over settings saved for This Directory.
+  - info: Settings saved for This Content take priority over settings saved for This Folder.
   - info: Wasabi colour filters, shaders, and overlays are kept separately from Pickles assets.

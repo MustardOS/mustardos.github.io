@@ -1,9 +1,7 @@
 description: >
-  Select your preferred language for the MustardOS interface. All translations are community-driven and maintained 
-  through <a href="https://weblate.org/">Weblate</a>.<br><br> Changing the language affects the frontend menu and 
-  interface text only. It does not alter emulator or game language settings.
-
-goback: muxconfig
+  Choose the language MustardOS uses. All translations come from the community through <a
+  href="https://weblate.org/">Weblate</a>.<br><br>This only changes the menus and text of MustardOS. Emulators and
+  games keep their own language settings.
 
 visible:
   - name: Language Option

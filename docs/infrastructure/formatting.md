@@ -15,7 +15,7 @@ followed by a single character, and everything after the code takes on its style
 ## Where codes work
 
 <div class="guide-paths" markdown="0">
-    <div><code>File and folder names</code><span>Content in Explore Content, Collections, History and Search shows its colours and styles. Long names still end in an ellipsis and scroll when highlighted.</span></div>
+    <div><code>File and folder names</code><span>Content in Explore, Collections, History and Search shows its colours and styles. Long names still end in an ellipsis and scroll when highlighted.</span></div>
     <div><code>Content descriptions</code><span>Catalogue text files shown from <strong>Information</strong> use the full set of colours and styles.</span></div>
     <div><code>Pickles manuals</code><span>Catalogue manuals in the Pickles manual viewer show colours, bold, italic, underline and strikethrough. Obfuscated text is not used there.</span></div>
     <div><code>Help and information boxes</code><span>Any message shown in the information box, including translated help text.</span></div>

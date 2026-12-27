@@ -4,10 +4,8 @@ description: >
   When you apply a profile you choose whether to <strong>Merge</strong> it, which keeps every setting the profile
   does not mention, or <strong>Replace</strong>, which first returns those settings to their defaults. Your settings
   from before are kept, so <strong>Restore Previous Profile</strong> can always take you back.<br><br>Profiles never
-  hold wireless network details, kiosk restrictions, Danger Settings or your passcode, so they are safe to share. Build your own with
+  hold Wi-Fi network details, kiosk restrictions, Danger Settings or your passcode, so they are safe to share. Build your own with
   the <a href="/tools/profile-builder">Profile Builder</a>.
-
-goback: muxconfig
 
 visible:
   - name: Restore Previous Profile
@@ -34,7 +32,7 @@ visible:
       A profile that came with your device. It is read from a <code>profile.conf</code> file when the device starts for
       the first time, and applied before the installer appears. The file can sit at the top of the card or in its
       <code>MUOS/profile</code> folder, on either the main card or a second card. A <code>wifi.conf</code> file beside
-      it can connect the device to a wifi network at the same time, as described in the
+      it can connect the device to a Wi-Fi network at the same time, as described in the
       <a href="/tools/profile-builder#network-settings-profile">Profile Builder</a>.
   - name: Your Profiles
     icon: user

@@ -11,9 +11,7 @@ description: >
   is listed here so you can choose which ones to use. They are applied in alphabetical order after any same name
   patches, and your choices are remembered for that game.<br><br>
   This screen appears in the Pickles Menu when the game's own folder holds at least one patch, and is hidden while
-  Netplay is active.
-
-goback: muxretro
+  Network Play is active.
 
 visible:
   - name: Patch

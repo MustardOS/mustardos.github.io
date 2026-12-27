@@ -3,7 +3,6 @@ layout: default
 title: Supporting MustardOS
 permalink: /docs/support
 nav_order: 4
-has_children: false
 ---
 
 # **Supporting MustardOS**

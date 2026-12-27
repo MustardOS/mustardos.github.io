@@ -4,7 +4,6 @@ title: Threaded Video
 module: muxraopt
 glyph: muxraopt
 permalink: /tour/modules/muxraopt
-parent: Content Option
+parent: Content Options
 nav_order: 4
-has_toc: false
 ---

@@ -1,11 +1,8 @@
 description: >
-  The Wi-Fi Network module lists every network profile you have saved, showing whether each one connects
-  automatically along with its priority, or only connects when selected manually. Selecting a profile opens it for
-  editing, where you can update its details or connect to it directly.<br><br>Press <strong>L</strong> or
-  <strong>R</strong> on a profile to toggle Auto Connect on or off, <strong>X</strong> to scan for nearby networks,
-  and <strong>Y</strong> to set up a brand new profile from scratch.
-
-goback: muxconnect
+  Lists the Wi-Fi networks you have saved, and shows which ones connect automatically and in what order. Select one
+  to change its details or connect to it.<br><br>Press <strong>L</strong> or <strong>R</strong> on a profile to turn
+  Auto Connect on or off, <strong>X</strong> to scan for nearby networks, and <strong>Y</strong> to set up a new
+  profile yourself.
 
 visible:
   - name: Network Profile

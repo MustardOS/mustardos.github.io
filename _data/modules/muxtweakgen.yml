@@ -1,10 +1,7 @@
 description: >
-  The General Settings module provides access to a variety of essential system options that define how the device
-  behaves and interacts with connected hardware. These settings cover display output, input responsiveness, and system
-  behaviour at startup.<br><br>Most adjustments here are safe for everyday use and allow you to fine tune your
-  <em>general</em> experience.
-
-goback: muxconfig
+  The settings most people look for first are in here, covering brightness, volume, shortcuts and what your
+  device does when it starts.<br><br>Most of them are safe to play with, so go ahead and fine tune your <em>general</em>
+  experience.
 
 sections:
   - name: Options
@@ -25,10 +22,10 @@ sections:
       desc: >
         Choose which audio output device the system sends sound to, useful on devices with more than one available
         audio path.
-    - name: DPAD Swap Hotkey
+    - name: D-pad Swap Hotkey
       icon: hkdpad
       desc: >
-        Configure which button combination toggles the DPAD swap function, useful for adjusting control layouts in 
+        Configure which button combination toggles the D-pad swap function, useful for adjusting control layouts in 
         certain games or emulators. This option only appears for specific devices without sticks.
     - name: Screenshot Hotkey
       icon: hkshot
@@ -37,7 +34,7 @@ sections:
     - name: Device Startup
       icon: startup
       desc: >
-        Choose what MustardOS will boot into after powering on, such as the main menu, content explorer, or whatever 
+        Choose what MustardOS will boot into after powering on, such as the main menu, Explore, or whatever 
         content you were last playing.
 
   - name: Additionals

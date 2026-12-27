@@ -6,5 +6,4 @@ glyph: muxnetwork
 permalink: /tour/modules/muxnetwork
 parent: Connectivity
 nav_order: 1
-has_toc: false
 ---

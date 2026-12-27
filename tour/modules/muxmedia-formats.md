@@ -7,7 +7,6 @@ card_desc: Every video and audio file type Wasabi recognises, with the common on
 permalink: /tour/modules/muxmedia-formats
 parent: Wasabi Menu
 nav_order: 5
-has_toc: false
 ---
 
 {%- assign formats = site.data.wasabi_formats -%}
@@ -79,8 +78,12 @@ only listed once it has a decoder built into Wasabi.
   from the beginning, even when opened from History.
 - When two unrelated formats share an extension, Wasabi checks the file itself. A `.dsf` file only plays when it holds
   DSD audio, and a CRI `.awb` sound bank is handled separately from an AMR-WB `.awb` recording.
+- Subtitle files (`.srt`, `.ass`, `.ssa`, and `.vtt`) are picked up when they sit beside a video with the same name,
+  such as `Movie.srt` or `Movie.en.srt`, and the part after the name becomes the track label. Files saved in older
+  Western encodings or UTF-16 are converted, and ASS and SSA files show their text without styling.
 - Playlists (`.m3u`, `.m3u8`, `.pls`, and `.json`) open as Tracks, Episodes, or Channels. See
-  **[Playlists](/tour/modules/muxmedia-playlists)** for how each is presented.
+  **[Playlists](/tour/modules/muxmedia-playlists)** for how each is presented, and
+  **[Live Channels](/systems/misc/mediaplayer#live-channels)** for setting up television and radio streams.
 - A recognised extension means Wasabi will offer to play the file. Unusual codecs inside a familiar container can
   still fail to decode.
 

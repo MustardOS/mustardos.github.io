@@ -10,9 +10,11 @@ features:
   hdmi: 0
   screen: "1024x768"
 downloads:
-  - variant:
-    hash: a2967670f336286793984786f1a85e22cf8dbdfba8bc6f1f957ffdf859619c1f
-    gofile: https://gofile.io/d/mNwgH5MC
-    mega: https://mega.nz/file/EiZnkISJ#I_jk56O05MTxhYPmagFuNndmh4SxTwbTS4cdqkuMeI0
-    filen: https://app.filen.io/#/d/adf98ec9-bcd1-4a46-98fb-2822c3ce8377%23354164484d30424d684a41577a54416c437376382d3956516f58356834546b62
-    torrent: MustardOS_TUI-BRICK_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_TUI-BRICK_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 881415264
+    hash: 4db3cd01aecf185aba771d69fe88a602c38683eee611a895e8c4587173a2a2c0
+  - edition: low-fat
+    file: Low-Fat-Mustard_TUI-BRICK_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 265487720
+    hash: d77b31fa7563ea6513e83f6ec03d37c0c1162d1129440e7ff1dcd4d4d7d3bdb8

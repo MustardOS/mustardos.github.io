@@ -2,8 +2,6 @@ description: >
   Choose artwork to place over video content. Wasabi keeps its overlay catalogue, downloads, and Collection separate
   from Pickles.
 
-goback: muxmedia-settings
-
 visible:
   - name: Downloads
     icon: download
@@ -20,7 +18,7 @@ visible:
   - name: Collect or Remove
     icon: collection
     desc: Press <strong>Y</strong> to collect an overlay, or remove it from Collection.
-  - name: Delete
+  - name: Remove Download
     icon: overlay
     desc: Press <strong>X</strong> to remove a user-installed overlay after confirmation.
 

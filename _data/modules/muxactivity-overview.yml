@@ -1,9 +1,6 @@
 description: >
-  Provides a summary of all launched play activity across MustardOS. This summarises all play data from every
-  tracked session to present long term trends, favourites, and unique habits, helping you understand how
-  you play your content as a whole.
-
-goback: muxactivity
+  Adds up every session you have played on MustardOS, so you can see your favourites, your habits and how they
+  change over time.
 
 visible:
   - name: Top Content by Time

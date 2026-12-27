@@ -1,17 +1,8 @@
 description: >
   Everything your device has to tell you, gathered in one place. Check the system and battery, storage space,
-  network details, activity, screenshots, community news, and the software included in the release.
-
-goback: muxlaunch
+  network details, activity, screenshots and the software included in the release.
 
 visible:
-  - name: Community News
-    icon: news
-    link: muxnews
-    desc: >
-      Announcements, feature highlights, and news from the community, gathered from the
-      <a href="https://community.muos.dev">MustardOS Community Forum</a> so you can keep up with what is happening
-      without leaving your device.
   - name: Activity Tracker
     icon: activity
     link: muxactivity

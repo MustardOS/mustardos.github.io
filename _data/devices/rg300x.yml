@@ -1,0 +1,21 @@
+manufacturer: Anbernic
+name: RG300X
+internal: rg300x
+desc: An older 3" device in the style of the Game Boy Micro.
+early: 1
+features:
+  form: horizontal
+  sticks: 0
+  wifi: 0
+  bluetooth: 0
+  hdmi: 1
+  screen: "640x480"
+downloads:
+  - edition: full
+    file: MustardOS_RG300X_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 721318984
+    hash: 71c07c75689d19c95c64de2a159d1d205c6260e63ab896e0f7e5abcbe480af26
+  - edition: low-fat
+    file: Low-Fat-Mustard_RG300X_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 221066836
+    hash: 56aa99828834cfeb2c442c7f0f1bc854f077cb46e98d586373f8fff1cb6edf11

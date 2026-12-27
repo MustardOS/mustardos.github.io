@@ -1,123 +1,463 @@
 ver: "2612"
 code: "Supernova"
-type: progress
+type: current
 pronunciation: "/ˌsuːpəˈnəʊvə/"
 
+important:
+  - Nintendo 64 content now plays in the Mupen64Plus Next core, and the standalone Mupen64Plus emulators have been
+    removed. Saves made with those emulators, kept in <code>MUOS/save/file/Mupen64Plus</code>, use a different format
+    that the core cannot read.
+  - Karashi is now the default core for the Mega Drive, 32X, Master System, Game Gear and SG-1000, and LCD Lab is the
+    default for Game &amp; Watch. A save state only loads in the core that made it, so choose the previous core in
+    Content Options to carry on from an older one. The Dragon and Tandy system is now called <strong>Tandy Color
+    Computer</strong> and plays in the LibReXRoar core. Assign the system to your folder again, and place the BASIC ROM
+    files for your computer in <code>MUOS/bios</code>.
+  - MustardOS no longer includes the ColecoVision, MSX, SF-7000 and Spectravideo system files. MSX cartridge games can
+    use the free C-BIOS, which is still included. MSX disk and tape games need your own files in
+    <code>MUOS/bios/Machines/Shared Roms</code>, and the other systems need theirs in their own folders inside
+    <code>MUOS/bios/Machines</code> when you play them in the blueMSX core.
+
+note:
+  - Each device now has a Full Release and may have Low Fat Mustard, a smaller image for playing offline with Pickles as
+    its only emulator. The <a href="/installation/install">Install Guide</a> compares the two. Images are now on GitHub
+    as <code>.img.xz</code> files, which Raspberry Pi Imager, Rufus and USBImager can write to an SD card without
+    extracting them first. The Anbernic RG300X, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28 and TrimUI Smart
+    Pro S are in their early stages, so you can use MustardOS on them today and may come across a few rough edges.
+  - Themes made for Andromeda, Jacaranda (and previous) still work, including those that use INI schemes. CPU governors are
+    now Performance levels, and anything you assigned to an older governor keeps working. Content assigned to a core
+    that is no longer included starts with the default core for its system. User Init Scripts are now User Hook Scripts,
+    and your scripts move from <code>MUOS/init</code> to <code>MUOS/hook/startup</code> when you update or restore a
+    backup.
+  - Syncthing is now a separate application, and the <code>rclone</code> command has been removed. The RG34XX SP,
+    RG35XX SP and RG SP use Userspace sleep by default so that opening the lid wakes them. It uses more battery than
+    Kernel sleep, and you can change it with Sleep Mode in the Power settings.
+
+summary: >
+  Supernova starts faster, uses less battery while asleep and lets you lay out and colour the menus yourself. It also
+  has a document reader, three more cores of our own and early support for six more devices. The highlights below cover
+  the largest additions, and the recorded changes are at the end of this page.
+
+highlights:
+  - title: Your Own Main Menu
+    icon: muxmenuadjust/menustyle
+    desc: >
+      Pick from sixteen Main Menu styles, such as Carousel, Orbit and Slices, then move, resize and tilt each item with
+      a live preview. Hold Y to put the items in your own order.
+  - title: Colours and Layouts
+    icon: muxcustom/themeopt
+    desc: >
+      Theme Adjustments recolours any theme and gives Explore, Collections and History a list, grid or carousel. Each
+      folder can have its own look.
+  - title: Theme Lab
+    icon: muxconfig/theme
+    desc: >
+      Build a theme on the MustardOS website, in your browser or live on a connected device, then save it as a package
+      to share.
+  - title: Chutney
+    icon: muxreader/chutney
+    desc: >
+      Our own reader for PDF and EPUB books, comics and text files, with bookmarks, four page themes and automatic page
+      turning. Pickles uses it to show PDF manuals.
+  - title: Karashi, LCD Lab and Feather
+    icon: muxassign/core
+    desc: >
+      Karashi plays Mega Drive, Mega CD, 32X, Master System, Game Gear and SG-1000 content. LCD Lab plays Game &amp;
+      Watch and other LCD handhelds. Feather plays Flash games in the Full Release on every device except the RG300X.
+  - title: Faster and Lighter
+    icon: muxgov/performance
+    desc: >
+      The menus appear sooner after power on, content opens and closes faster, and Performance levels replace CPU
+      governors.
+  - title: Pickles
+    icon: muxretro/settings
+    desc: >
+      Network Play reconnects dropped players, Content Clock sets the date a game sees, and Optimised Profiles apply
+      community settings to matching content.
+  - title: Wasabi
+    icon: muxmedia/wasabi
+    desc: >
+      Subtitles from inside a video or from a file beside it, music that keeps playing while you browse or play, and a
+      notice when a video is too demanding for your device.
+  - title: Six New Devices
+    icon: muxretro/controller
+    desc: >
+      Early support for the RG300X, H36S, Bubble, XU Mini M, Zero 28 and Smart Pro S. The RG Vita Pro can also play
+      PlayStation 2 content.
+
 contributors:
+  - 0xada.3
+  - adzpm
+  - antikk
   - bitter_bizarro
+  - ctanas
+  - imcokeman
+  - saitamasahil
+  - websanya
   - xonglebongle
 
 changes:
-  - Added additional lookup so the eMMC can stand in for the SD2 card if enabled
-  - Added default splash and overlay files to Web Dashboard catalogue folders
+  - Added a Battery Warning when choosing Sleep Until Wake or Userspace sleep
+  - Added a button map file, so a device can rename the key codes of its buttons
+  - Added a common layout for controllers with no mapping of their own
+  - Added a daily play log, rebuilt from earlier sessions, for the new play calendar
+  - Added a dropped frame count to the Wasabi information screen
+  - Added a fallback to the last known details for Bluetooth devices
+  - Added a file check to every catalogue, theme and data download
+  - Added a filesystem check for exFAT cards on devices with older kernels
+  - Added a Frames style to Turbo in Pickles, holding a button for a number of frames before releasing it
+  - Added a free space check before an update is installed
+  - Added a glyph fallback, so themes made for older versions still show glyphs on the new screens
+  - Added a guided tour page for Custom Colours
+  - Added a live preview of Custom Colours while they are being changed
+  - Added a live theme reload that redraws the current screen when theme settings change
+  - Added a lockout to the Web Dashboard after too many wrong codes, lasting until the device restarts
+  - Added a message in Pickles when a core cannot start or content cannot be opened
+  - Added a message in Wasabi when a video is too demanding for the device
+  - Added a message to the Box Art and Video screensavers when they have nothing to show
+  - Added a one-time cleanup that recovers exFAT space lost by earlier saves and settings changes, which on some cards had grown past a gigabyte
+  - Added a one-time copy of missing support files from SD1 to SD2
+  - Added a play calendar, share meters and an Applications group to Activity on the Web Dashboard
+  - Added a power on effect to Pickles and Wasabi when content starts after a launch splash
+  - Added a progress bar to file and folder uploads on the Web Dashboard
+  - Added a progress bar while the device starts
+  - Added a Reset Arrangement option for Main Menu layouts
+  - Added a RetroArch state tool that unpacks and converts save games and save states for Pickles
+  - Added a save prompt to Kiosk, Danger, HDMI and Device Settings
+  - Added a slower button, LED and USB polling rate while the device sleeps
+  - Added a software drawing fallback for when hardware drawing cannot start
+  - Added Achievement Animation to Customisation, with a livelier message when an achievement unlocks in Pickles
+  - Added Advanced Options to Network Play for the host name, port, input delay, connection timeout and Reconnect Window
+  - Added alternative themes defined by a JSON file alone
+  - Added animated GIF, WebP and APNG images and MP4 video as launch splashes, with any button press to skip
+  - Added application launches to the Activity Tracker
+  - Added archive choices of ZIP, tar.gz and tar.xz to the Web Dashboard file manager, for single files as well as folders
+  - Added Arrangement to the Main Menu settings, so related styles share one layout
+  - Added average temperature and battery use to the details in the Activity Tracker
+  - Added background music that keeps playing in the menus and in Pickles, with Play in Background in the Wasabi Menu
+  - Added background music to Now Playing on the Web Dashboard
+  - Added Blank screensaver that turns the backlight off instead of drawing something cool
+  - Added blinking Wi-Fi and Bluetooth glyphs in the header while they connect
+  - Added bookmarks, page number, reading time and automatic page turning to Chutney
+  - Added box art and save pictures to grid cells in Explore, Collections and History
+  - Added brightness, contrast, sharpness, saturation and Colour Filter settings to Chutney
+  - Added CHD disc image support when identifying content for achievements
+  - Added Chutney Data to Backup and Storage
+  - Added Chutney, our own reader for PDF, EPUB, CBZ, CBT and TXT files
+  - Added clock and date override to Pickles with Content Clock, seen only by the content being played
+  - Added code entry to the Web Dashboard before downloading backups and other files that can hold account details
+  - Added colour previews beside each colour in Custom Colours
+  - Added Columns, Rows, Cell Size, Item Names, List Item Count and List Item Spacing to each content layout
+  - Added Content Layouts, Colour Presets and Theme Lab Files to Backup and Storage
+  - Added Content Startup Advance to Pickles, skipping past logos and intros when content starts fresh
+  - Added Copy From Another Theme, Remix a Theme, Undo and Variants to the Theme Lab
+  - Added Core Mapping to Button Mapping in Pickles, listing the buttons a core names and which device buttons press each one
+  - Added Counter Position, Counter X Offset and Counter Y Offset to the content layouts
+  - Added cross fades between theme previews
+  - Added Custom Colours, with red, green, blue and lightness bars for 20 parts of the screen and twelve preinstalled schemes
+  - Added Customise to the Explore actions list, so each folder can keep its own layout and colours
+  - Added default splash and overlay files to the catalogue folders on the Web Dashboard
   - Added direct hotkeys in Pickles and Wasabi that work without holding MENU because of peer pressure
-  - Added eMMC danger setting to use the builtin eMMC on TrimUI devices as secondary storage
-  - Added fallback to the last known info for BT devices
-  - Added global splash and overlay files to the Web Dashboard catalogue with override
-  - Added paired devices to managed list when they are not seen during scans
-  - Added state tool to unpack and convert RetroArch save games and save states for Pickles
+  - Added Display Resolution to General settings on x86 devices
+  - Added DVD and Blu-ray picture subtitles to Wasabi, drawn to scale over the video
+  - Added early support for the Anbernic RG300X, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28 and TrimUI Smart Pro S
+  - Added eMMC danger setting to use the built-in eMMC on TrimUI devices as secondary storage
+  - Added Fan Speed to Device Details on devices with a fan
+  - Added faster value changes when holding the D-pad in the Main Menu Layout editor
+  - Added Feather, our own core for Flash games, to the Full Release on every device except the RG300X
+  - Added File Log to the Web Dashboard file manager, listing the last 256 file changes with their results and filters
+  - Added filters and hotkeys to Chutney, saved for one document, a folder, this session or everything
+  - Added folder and file permission changes to the Web Dashboard file manager
+  - Added Folder Columns and Folder Size to the content layouts for the row of folders above a grid or list
+  - Added font choices to Chutney, from the document, the system or your own in MUOS/font
+  - Added glyph, box art, font, music and overlay pages to the Theme Lab, with a sample screen that works without a device
+  - Added gradient backgrounds, None backgrounds and automatic text and shadow colours to Custom Colours
+  - Added Grid + List and Carousel + List content layouts for Explore and Collections, with folders in a row across the top and content underneath
+  - Added Grid Position, Grid X Offset and Grid Y Offset to the content layouts, for moving a grid or carousel around the screen
+  - Added History Limit to Customisation
+  - Added Image Time, Transition and Order to the Image Slideshow screensaver
+  - Added Karashi, our own core for the Mega Drive, 32X, Master System, Game Gear and SG-1000, as the default for those systems
+  - Added Karashi as a core for the Mega CD, with no BIOS file needed
+  - Added Keep Playing on Exit to the sound settings in Wasabi
+  - Added keyboard and mouse support to Pickles for cores that can use them
+  - Added Launch Splash choices for 1 to 10 seconds, Until Finished and Until Button Press
+  - Added launch splashes for all content, shown before Pickles, Wasabi, RetroArch or any external emulator starts, with a fade when Black Fade is on
+  - Added LCD Lab, our own core for Game & Watch and other LCD handhelds, as the default for that system
+  - Added Library Check to the website tools, finding duplicate content and broken disc sheets and playlists
+  - Added light and dark modes to the Web Dashboard
+  - Added List, Grid, Carousel and Vertical Carousel layouts for Explore, Collections and History on any theme, with a live sample screen
+  - Added Low Fat Mustard, a smaller edition for playing offline with Pickles as its only emulator
+  - Added Main Menu Item Name to hide the bar showing the selected item's name
+  - Added Main Menu Layout for fine tuning each Main Menu Style with a live preview, from spacing, angle and tilt to the position of each item
+  - Added Main Menu Order, with items rearranged by holding Y on the Main Menu
+  - Added Main Menu Style with List, Grid, Carousel, Bubbles, Orbit, Card Stack, Clock, Rolodex, Dock, Fan, Tiles, Sidebar, Fluent, Banners, Desktop and Slices
+  - Added Make a Sound Set, Make a Wallpaper and ready-made palettes to the Theme Lab
+  - Added MENU help on each Performance level showing the speeds it uses on the device
+  - Added MENU on Select for devices without a MENU button
+  - Added missing glyphs for Optimised Profiles, Pickles Override and Start
+  - Added mouse support to Picante8 for carts that use one, with speed, deadzone, hold button and cursor options
+  - Added muSudoku by ctanas to the preinstalled applications
+  - Added new theme settings for 3D cells, glows, fades, cell corners, percentage text, header time position, label widths and list spacing
+  - Added Open Lone Folder to Customisation, opening the only content folder straight away
+  - Added Optimised Profiles, applying community settings and core options to matching content in Pickles
+  - Added other DNS server choices for picky routers
+  - Added overlay offsets, moving the picture inside a downloaded overlay
+  - Added overlay support for WebP, QOI and TGA files in Pickles, Wasabi, the menus and external emulators
+  - Added paired Bluetooth devices to the managed list when a scan does not see them
+  - Added PDF, EPUB and CBZ manuals to Pickles and the catalogue
+  - Added Performance levels in place of CPU governors, with Automatic, Powersave, Efficient, Balanced, Responsive, Turbo and Extreme
+  - Added personal theme overrides in MUOS/theme/override as JSON, alongside the INI forms
+  - Added Pickles Hardware Scaler to Advanced settings, drawing the picture with less work for the processor
+  - Added Pickles Override to Content Options, for editing or removing the settings saved for content and folders
+  - Added picture, slanted, house shaped and mascot options to theme layouts, so themes can fill cells with artwork and have a character follow the selection
+  - Added played today, last 7 days and play streak to the Activity Tracker
+  - Added power saving for Wi-Fi while the screen is off
+  - Added random Main Menu styles with Random Style on Boot
+  - Added readability warnings to Custom Colours when colours would be hard to read together
+  - Added reconnecting to Network Play, pausing for everyone until a dropped player returns
+  - Added Renderer to Device Details, showing how the screen is drawn and the SDL version in use
+  - Added Replace, Replace All, Skip and Skip All when Web Dashboard uploads would overwrite existing files
+  - Added Reset Folders to Theme Adjustments, showing how many folders have their own layout or colours before resetting them
+  - Added Reset Main Menu to return every Main Menu setting and saved layout to its default
+  - Added restart, shut down and problem report actions to System Information on the Web Dashboard
+  - Added retries when Bluetooth powers on because it is a spiteful protocol
+  - Added saving your own colour schemes to MUOS/colour
+  - Added scp for graphical file transfer programs
+  - Added Screens and Background to the Blue Screen screensaver
+  - Added Screensaver Options with colour, size and count choices and a preview before saving
+  - Added Share to the Theme Lab, saving your theme as a package with your credit and preview images
+  - Added Shuffle to the Video Wallpaper screensaver
+  - Added Sleep Mode to Power settings, choosing between Kernel and Userspace sleep
+  - Added Sony PlayStation 2 for the RG Vita Pro
+  - Added Start Now to Network Play, beginning with fewer players than there are slots
   - Added stick directions as hotkey buttons in Pickles and Wasabi on devices with sticks
+  - Added Subtitle Size, Subtitle Style, Subtitle Position and Subtitle Delay to Wasabi
+  - Added subtitles to Wasabi from tracks inside videos and from SRT, ASS, SSA and WebVTT files beside them
+  - Added support for a whole system kept in one ZIP or 7Z archive, browsed in Explore like a folder
+  - Added support for Wi-Fi networks with a sign-in page
+  - Added SUSHI, a process monitor for the terminal
+  - Added the 1366x768 and 320x240 theme resolutions
+  - Added the arqATR, arqGBA, arqGEN, arqN64, arqNES, arqPSX, arqSAT and arqSNES cores
+  - Added the cookbook an image was built from, and the features it includes, to Device Details
+  - Added the device address and the last address joined to Network Play
+  - Added the Device Link, so the Theme Lab and the tools on the MustardOS website can open and save files on your device
+  - Added the last connected Wi-Fi channel as the first one tried, for a quicker connection
+  - Added the LibReXRoar core for the Tandy Color Computer, Dragon 32, Dragon 64 and MC-10
+  - Added the MENU_STYLE theme setting, so themes that draw their own Main Menu keep it
+  - Added the Move System to Internal Storage and Restore OpenBOR Configuration tasks
+  - Added the PPSSPP support files to the system, so they are no longer reported as missing
+  - Added the Refresh Core Definitions, Restore Emulator Binaries and Wi-Fi Capture tasks
+  - Added the Theme Lab to the MustardOS website, for building a theme in your browser or live on a connected device
+  - Added Theme Adjustments to Customisation, holding Custom Colours, the Main Menu settings and the content layouts
+  - Added theme language files, so themes can replace individual words and phrases
+  - Added theme.json, so a theme can hold every scheme setting and screen layout in one file
+  - Added threaded drawing for cores that use the graphics processor
+  - Added Track Change Notice to Customisation, showing the new track while music plays in the background
   - Added TrimUI eMMC module and loader for those who like to take risks
-  - Added TrimUI network scan removal for stable connections
+  - Added User Hook Scripts, which run your own scripts from MUOS/hook when the device starts, sleeps, wakes, shuts down, joins or leaves a network, and opens or closes content
+  - Added user videos from MUOS/wallpaper to the video screensaver
+  - Added user wallpapers from the theme override folder
+  - Added Vulkan support for emulators on devices that can use it
   - Added warning prompt before eMMC is enabled with large unforgiving wall of text
-  - Added Web Dashboard upload progress for files and folders
+  - Added Wi-Fi Mode to the advanced network settings, for networks that need protected management frames
+  - Added working without a device to the Theme Lab, opening a theme in the browser and downloading it as a package
+  - Added Y in Search to add a result to a collection
+  - Fixed a memory leak on every theme load
+  - Fixed achievements earned offline being removed before they were sent
+  - Fixed ADB giving up when the computer disconnects
+  - Fixed Alternative Theme not applying after changing pages in Customisation
+  - Fixed archives with accented file names not opening
+  - Fixed audio processing on TrimUI devices
   - Fixed automatic grid glyph sizes not scaling to the grid cell
-  - Fixed BT device info losing the device name after a refresh
+  - Fixed battery charging status taking a few seconds to change after connecting or removing a charger
+  - Fixed battery readings being out of date after waking from sleep
+  - Fixed black fades being skipped, stepping unevenly or stopping short of full black
+  - Fixed Bluetooth and USB controllers that connect but do nothing in the menus, Input Remap or Pickles
+  - Fixed Bluetooth device details losing the device name after a refresh
+  - Fixed Bluetooth starting before its service was ready
+  - Fixed boot logos turning greyscale when they are converted
+  - Fixed boxes and corners drawing badly on devices without full blending support
+  - Fixed button and touch input in games not keeping the device awake
+  - Fixed Cancel discarding changes in Proxy and Network Profile
   - Fixed compressed RetroArch save games and save states being skipped during import
-  - Fixed external controllers triggering Pickles and Wasabi hotkeys
+  - Fixed content kept directly in ROMS missing its box art, history and collections
+  - Fixed content not starting when its assigned core is no longer installed, by using the default core for the system
+  - Fixed content preview video not playing again after switching back from the description
+  - Fixed core button names on extra ports being empty
+  - Fixed core options saved to a folder or core picking up values from the content being played
+  - Fixed CPU and GPU speed ranges in Device Details and on the Web Dashboard
+  - Fixed Customisation returning to the section title instead of the item after leaving a submenu
+  - Fixed D-pad swap failing on devices that have no switch for it
+  - Fixed devices freezing after a kernel crash, by restarting after 10 seconds
+  - Fixed Element Transition still fading the help box backdrop when disabled
+  - Fixed emulator errors being hidden by the clean-up that runs after content closes
+  - Fixed external controllers and other inputs triggering Pickles and Wasabi hotkeys
+  - Fixed folder lists for content spread across more than one storage device
   - Fixed footer glyphs sized from the list item height instead of the footer height
-  - Fixed hotkeys in the video player reacting to controllers other than device controls
-  - Fixed imported save state thumbnails not found when named without proper extension
+  - Fixed frames being mirrored for a moment when content closes on the RG Vita Pro
+  - Fixed glyphs missing from applications that bring their own
+  - Fixed Input Remap missing controllers connected while it is open
+  - Fixed kernel sleep on H700 devices taking up to a minute to start or not starting at all
   - Fixed last collection and history item trying to be selected
-  - Fixed muted preview videos stopping background music
-  - Fixed newly connected BT device missing from paired list
-  - Fixed paired BT devices showing as empty
-  - Fixed paired list being skipped when another list was already running
-  - Fixed preview videos stopping background music instead of resuming it afterwards
+  - Fixed left and right not moving the format choice in the installer
+  - Fixed list row gradients fading to black instead of the theme's background colour
+  - Fixed Mesen and Mesen-S closing as soon as a game starts
+  - Fixed names returning to file names after leaving a content folder
+  - Fixed Network Play freezing or ending after a single mismatch
+  - Fixed Network Play refusing Join by Address while it is searching
+  - Fixed newly connected Bluetooth devices missing from the paired list
+  - Fixed other websites being able to reach the Web Dashboard through your browser
+  - Fixed paired Bluetooth devices showing as empty
+  - Fixed passcode setup filling short codes with zeros instead of refusing them
+  - Fixed Picante8 stopping when a cart passed a non text separator to split, which broke levelling up in some games
+  - Fixed Pickles Anti-Flicker blending the previous scene into the next for a frame or two after a scene change
+  - Fixed Pickles closing when the picture is not scaled evenly
+  - Fixed Pickles delaying sleep and exit while waiting on the display
+  - Fixed Pickles losing its sound after the device wakes from sleep
+  - Fixed Pixel 2 USB staying in host mode when USB function is off
+  - Fixed PlayStation games freezing on their first picture or moving unevenly
+  - Fixed preview videos stopping background music, even when muted
   - Fixed primary input staying on an external controller
-  - Fixed rounded preview videos drawing to the wrong render target
-  - Fixed save states missing random core name and version info
-  - Fixed stick directions missing from controller pressed states
-  - Fixed theme textures being freed after the renderer on exit
+  - Fixed rounded preview videos drawing in the wrong place
+  - Fixed save states missing their core name and version
+  - Fixed save states, especially large PlayStation quick saves, permanently using up SD card space each time they replaced an older save
+  - Fixed saving with This Directory or This Core copying the playing game's own Content settings into that layer
+  - Fixed shader parameters not saving in Pickles
+  - Fixed shift and caps lock staying on from the last use of the on-screen keyboard
+  - Fixed startup waiting forever when a screen closes early or HDMI does not switch
+  - Fixed stick flicker waking H700 devices
+  - Fixed storage staying mounted or stacking mounts when folders could not be prepared
+  - Fixed swap files filling the system partition
+  - Fixed System Diagnostics including the web terminal login, saved Wi-Fi name and hardware addresses in its ZIP file
+  - Fixed Task Toolkit help showing empty for tasks inside folders
+  - Fixed text colours and styles in the terminal
+  - Fixed the boot partition staying marked as not closed cleanly
+  - Fixed the diagnostics tasks changing the performance level while they measure it
+  - Fixed the grid current item label shrinking, cutting to one line or ignoring the theme long text mode
+  - Fixed the main menu showing a black background when video wallpaper is disabled
+  - Fixed the MustardOS theme missing from the Theme Picker when themes live on secondary storage
+  - Fixed the shutdown screen keeping the system partition from closing cleanly
+  - Fixed the volume and brightness indicators staying at their old level when adjusted
+  - Fixed theme gradients and backgrounds not returning when video wallpaper is disabled
+  - Fixed theme PNG images not layering over the generated background when converted
+  - Fixed thumbnails of imported save states not being found
+  - Fixed videos stretching with Theme Scaling on, and video backgrounds missing from some screens
+  - Fixed volume changes being ignored when the device starts
+  - Fixed Wasabi freezing when the sound ends before the video
+  - Fixed Wasabi ignoring the chosen sound rate and period after being idle
+  - Fixed Wasabi losing the resume position when the device shuts down during playback
+  - Fixed Web Dashboard drag and drop uploads
   - Fixed Web Dashboard edits, copies and uploads resetting file permissions
   - Fixed Web Dashboard refusing files and folders that start with a dot
-  - Modified BT info to show the device name when no details are available
-  - Modified network scanner timeout from 30s to 45s
-  - Modified paired BT list loading
-  - Modified RetroArch save state import to convert states to the Pickles format
-  - Modified storage mounting, card mode and transfers to use the eMMC when enabled
-  - Modified theme version checks into single shared function
-  - Modified Web Dashboard uploads to wait a bit longer before timeout
-  - Added Andromeda and Midnight Jacaranda themes to the compatible theme versions
-  - Fixed the main menu showing a black background when video wallpaper is disabled
-  - Added a message to the 'Box Art' screensaver when no box art is found
-  - Added a message to the 'Video' screensaver when no videos are found
-  - Added Blank screensaver that turns the backlight off instead of drawing something cool
-  - Added Blank screensaver to the profile rules and profile schema
-  - Added BT choke start when opening the scan screen if it states unavailability
-  - Added BT power on retries
-  - Added caching of cheevo game lookups for optimised offline play
-  - Added CHD disc image support for cheevo game idents
-  - Added HCI attach retries when starting BT
-  - Added idle states and lower device freqs while sleeping on charge
-  - Added launch splash debug logs when splashes are disabled or not found
-  - Added libchdr to external libraries
-  - Added user video support from MUOS/wallpaper folder to the video screensaver
-  - Added wireless power management tuning for Realtek and other adapters
-  - Fixed BT starting against BT daemon that was not ready
-  - Fixed Pixel 2 USB staying in host mode when USB function is off
-  - Fixed theme gradient not returning when static wallpaper when video wallpaper is disabled
-  - Modified BT start timeout to 7 seconds
-  - Modified cheevo cache to keep entries for 180 day max
-  - Modified launch splash to be enabled by default because why not
-  - Modified screensaver empty messages into one shared helper
-  - Modified screensaver types into one shared list
-  - Modified sleep on charge to also quiesce media, hotkeys and audio services, fun
-  - Removed Community News... huh what? We had that?
-  - Removed h700 only power management workaround from the web keep alive script
-  - Added launch splash for all content, shown before Pickles, Wasabi, RetroArch or any external emulator starts
-  - Added animated GIF, WebP and APNG images and MP4 video as launch splashes, with any button press to skip
-  - Added Launch Splash choices for 1 to 10 seconds, Until Finished and Until Button Press
-  - Added fade in and fade out to launch splashes when Black Fade is enabled
-  - Added power on effect to Pickles and Wasabi when content starts after a launch splash
-  - Added WebP, QOI and TGA overlay support for Pickles, Wasabi, the frontend and external emulators
-  - Added overlay file type checks to Web Dashboard catalogue uploads
-  - Fixed black fade being skipped when launching Pickles and Wasabi content
-  - Fixed frontend fade out not reaching full black before content launches
-  - Fixed frontend black fades stepping unevenly and running longer than set
-  - Modified frontend black fades and power effects to be slightly faster
-  - Modified Power Off Effect to Power Effects
-  - Modified Pickles Startup Messages to Startup Messages
-  - Modified Pickles overlay library to find overlays of any supported image type
-  - Added fuller help descriptions to every Task Toolkit task
-  - Fixed content preview video not playing again after switching back from the description
-  - Fixed Task Toolkit help showing empty for tasks inside folders
-  - Fixed Element Transition still fading the help box backdrop when disabled
-  - Fixed Pickles and Wasabi fading to black on exit when Black Fade is disabled
-  - Fixed grid current item label cutting to one line after moving between items
-  - Fixed grid current item label shrinking to a small square when its width is set to size to content
-  - Fixed grid current item label ignoring the theme long text mode
-  - Modified Direct Link to Device Link, with help that explains it is for joining two devices and not for computer file transfer
-  - Modified Pickles Game Link mode for Device Link to Cable
-  - Added muadb, a MustardOS build of the Android Debug Bridge daemon, for the ADB USB Function
-  - Added mumtp, a MustardOS build of uMTP Responder, for the MTP USB Function
-  - Added Android Debug Bridge and uMTP Responder to the third party list
-  - Added ADB shell environment that loads the MustardOS profile, shared functions and root profile
-  - Fixed battery charging status taking a few seconds to change after connecting or removing a charger
-  - Fixed theme PNG images not layering over the generated background when converted
-  - Modified ADB to reopen its USB connection when the computer disconnects instead of giving up
-  - Modified header glyphs to size automatically up to three quarters of the item height
-  - Modified MTP to show the same folders as Secure File Transfer, with storage that is not mounted left out
-  - Modified the device name shown on computers to MustardOS followed by the device model
-  - Removed the system uMTP Responder configuration in favour of one managed by MustardOS
-  - Added Performance levels in place of CPU governors, with Automatic, Powersave, Efficient, Balanced, Responsive, Turbo and Extreme
-  - Added per device speed ranges for each Performance level, worked out from the speeds the device supports
-  - Added MENU help on each Performance level showing the speeds it uses on the device
-  - Added mucpu tool to apply, list and check Performance levels
-  - Modified content, folder and application governor assignment to Performance
+  - Fixed Web Dashboard showing the web terminal password and Wi-Fi profiles without a code
+  - Fixed Wi-Fi and Bluetooth sometimes staying off after starting H700 devices with the RTL8821CS chip
+  - Fixed Wi-Fi names containing quotes or backslashes, and one such name stopping the scan list
+  - Fixed Wi-Fi passwords being visible in the process list while a network is set up
+  - Fixed Wi-Fi scans dropping networks when the interface was busy
+  - Modified 2048 Plus to version 9
+  - Modified Adjustment to only show the options the chosen layout uses
+  - Modified background music to also play MP3, FLAC, OPUS and WAV files
+  - Modified background music to stay silent while Wasabi plays in the background
+  - Modified Black Fade to be disabled by default
+  - Modified box art, manuals and previews to refresh as soon as a task finishes
+  - Modified cached achievement lookups to be kept for up to 180 days
+  - Modified CPU governor assignments to become Performance levels, with older governor names still accepted
   - Modified Default Governor and Idle Governor to Default Performance and Idle Performance
+  - Modified Direct Link to Device Link, with help that explains it is for joining two devices
+  - Modified disabled transitions to be easier to recognise
+  - Modified Explore Content and Content Explorer to be called Explore everywhere
+  - Modified first setup to run behind the supporter credits
+  - Modified header glyphs to size automatically up to three quarters of the item height
+  - Modified headphone and USB audio detection to use one small service instead of shell loops
+  - Modified installer, screensaver and credits messages to come from one message.json file
+  - Modified Join Network to list sessions by itself while it is open
   - Modified Kiosk Content Governor to Content Performance
-  - Modified Performance screen to open on the level currently in use
-  - Modified idle, sleep and wake to return to the level in use instead of a saved governor
-  - Modified core manifest performance governors to Extreme, with older governor names still accepted
-  - Removed raw governor lists from the frontend menus
+  - Modified labels and notices to use one name for each thing
+  - Modified launch splash to be enabled by default because why not
+  - Modified longer notices to stay on screen for longer
+  - Modified MTP to show the same folders as Secure File Transfer, with storage that is not mounted left out
+  - Modified Mute on Display Timeout to pause background music from Wasabi until you return
+  - Modified Network Play so cores with their own networking can link different games
+  - Modified Network Play to tell others when a player leaves and to adjust its input delay to the connection
+  - Modified network scanner timeout from 30s to 45s
+  - Modified Network Wait to hold back any content resumed at boot and to check the connection without relying on ping
+  - Modified passcodes to be exactly six characters
+  - Modified Picante8 sound filters to follow measured buzz, detune, reverb and dampen behaviour for each waveform
+  - Modified Pickles and Wasabi to stop drawing dialogues and menus over content in slow steps
+  - Modified Pickles Game Link mode for Device Link to Cable
+  - Modified Pickles Startup Messages to Startup Messages
+  - Modified Power LED to offer Menus Only, Always On, In-Game Only and Always Off
+  - Modified Power Off Effect to Power Effects, with power on and power off effects chosen separately
+  - Modified PSP sound in Pickles to shorten its delay in lighter games
+  - Modified release images to use xz compression, making downloads about 22% smaller, and they flash directly with Raspberry Pi Imager, Rufus or USBImager
+  - Modified Reset in Sort Order and Preview in Soundfont to use X
+  - Modified save and settings files to be fully written before replacing the old ones
+  - Modified sleep on charge to also quiesce media, hotkeys and audio services, fun
+  - Modified sleep to use kernel sleep unless Userspace is chosen, trying again while the kernel is busy and falling back to Userspace sleep
+  - Modified Startup Cache to also preload Pickles and the menus, not only RetroArch
+  - Modified the achievement lookup to work from the content's cached details instead of reading it again during play
+  - Modified the bundled themes to use theme.json instead of INI schemes, while INI schemes keep working for every other theme
+  - Modified the compatible theme versions to include Andromeda and Midnight Jacaranda
+  - Modified the controller list to the latest community version, with mappings for about 80 more controllers
+  - Modified the credits to include refreshed names and one combined thank you
+  - Modified the default OpenBOR version to 6412
+  - Modified the device name shown on computers to MustardOS followed by the device model
+  - Modified the display timing of the RG34XX H, RG34XX SP and RG SP
+  - Modified the footer to list its buttons in the same order on every screen
+  - Modified the menus, Pickles, Wasabi and Chutney to use SDL3, keeping SDL2 for older devices
+  - Modified the RG Vita Pro display, sound and power settings for steadier starts
+  - Modified the RG34XX SP, RG35XX SP and RG SP to use Userspace sleep by default so that opening the lid still wakes them
+  - Modified the Theme section of Customisation to start with the Theme Picker
+  - Modified the Theme Validator to check theme.json files
+  - Modified the Web Dashboard to match the MustardOS website and use the full width of the browser
+  - Modified theme installs and random themes to use the theme's own Main Menu Style
+  - Modified updates to replace each file in one step, so an interrupted update cannot leave half a file behind
+  - Modified Video Wallpaper to Animated, Static or Disabled, with Static showing the first frame
+  - Modified Web Dashboard uploads to wait a bit longer before timeout
+  - Optimised achievement checks, box art lookups and content sorting so large folders open sooner
+  - Optimised battery monitoring, hotkeys, lid checks and the USB watchdog to wake far less often while idle
+  - Optimised bsnes 2014 Performance to start about three seconds sooner on the RG35XX H
+  - Optimised Chutney to wait for the next button press while a page is still, instead of checking constantly
+  - Optimised file transfers by keeping the device awake and at full speed until they finish
+  - Optimised first starts of programs and cores by reading less ahead on the SD card
+  - Optimised H700 button polling to 60 times a second in menus, keeping the faster rate for games and apps
+  - Optimised H700 kernels to idle unused threads, and to poll buttons, LEDs and USB far less while asleep
+  - Optimised launching and quitting content, which makes the menu hand over to a game about half a second sooner
+  - Optimised memory use by drawing letters, corners and small pictures from shared textures
+  - Optimised menu drawing with muX, our own display library, which takes about a quarter of the processor time on the RG35XX H
+  - Optimised menus to redraw less often after a second without input, while animations and videos keep their full frame rate
+  - Optimised opening folders in Explore by only checking whether subfolders are empty
+  - Optimised overlays, scaling filters and speed changes in Pickles with faster processor code
+  - Optimised Pickles frame pacing by raising the processor speed only while frames run late, which removes PlayStation judder and audio pops
+  - Optimised Pickles start-up by building the settings menu on first use, opening sound in the background and reading small content ahead while the core loads
+  - Optimised Pickles to stop redrawing still pictures and to settle at the speed a game needs
+  - Optimised Pickles uploads of padded video frames, which are about 30% faster for PlayStation
+  - Optimised shutdown by stopping programs still using a card
+  - Optimised sleep to use less battery, by freezing idle services and switching the display panel off until the device wakes
+  - Optimised startup by no longer waiting for sound, Bluetooth, Wi-Fi and card checks before the menus appear
+  - Optimised startup by only checking the bundled RetroArch, PPSSPP and ScummVM files when a new set ships
+  - Optimised stick reading on H700 devices, which turns off when a game or device does not use it
+  - Optimised the MustardOS theme videos and wallpapers to play with about a quarter less processor time
+  - Optimised the system images by removing unused libraries, firmware, duplicate files and three of the bundled soundfonts
+  - Optimised theme.json loading and folder colour changes, so screens open sooner
+  - Optimised video wallpapers to pause after 30 seconds without input and between screens
+  - Optimised volume steps so the volume bar follows the buttons more closely
+  - Optimised Wasabi playback of VP9, 10-bit and 4:2:2 video, skipping frames in smaller steps when playback falls behind
+  - Optimised Wasabi to play plain video through the hardware scaler
+  - Optimised Web Dashboard loading to take less than half the time, and to gather readings only while it is open
+  - Removed Additional Cores, as Core Assignment now lists every system and core
+  - Removed Colour Filter, Content Shader and Overlay Options from Content Options, with filters, shaders and overlays now chosen in Pickles
+  - Removed Community News... huh what? We had that?
+  - Removed Core Management, as every core now comes with MustardOS
+  - Removed Double Buffering from Advanced settings, as it no longer did anything
+  - Removed mReader, as Chutney now opens its files
+  - Removed rclone from the system
+  - Removed Super Mario War and the Press F core
+  - Removed Syncthing from the system along with its web service, tasks, and backup and storage options, and it is now available as the Syncthing application
+  - Removed the battery, brightness and volume overlay pictures from themes and the catalogue, as nothing uses them any more
+  - Removed the ColecoVision, MSX, Pesadelo, SF-7000 and Spectravideo system ROMs
+  - Removed the DuckStation, Flycast VL, Flycast Xtreme, full MAME, Genesis Plus GX Expanded, Ludicrous N64, MAME 078 Plus, MAME 139, ParaLLel N64, PocketSNES and Snes9x Next cores
+  - Removed the separate Quake II expansion cores
+  - Removed the stage overlay from standalone emulators and its L2 + R2 + Y hotkey
+  - Removed the standalone Mupen64Plus emulators, with the Mupen64Plus Next core remaining the default for Nintendo 64
+  - Removed the standalone XRoar emulator, as the LibReXRoar core now plays the same systems
+  - Removed the standalone YabaSanshiro emulators, with the Yabadabadoo core remaining the default for Sega Saturn

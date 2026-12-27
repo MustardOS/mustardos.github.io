@@ -1,10 +1,9 @@
 description: >
   Play the same game together with someone else, either across your own home network or over the internet.
-  One person hosts and the other joins. Both devices need matching content, core, and emulation options.
+  One person hosts and up to three others join, each on their own device. Every device needs matching content, core
+  and emulation options. Cores that do their own networking can also link different games.
   <br><br>Choose <strong>Host Network</strong> if you are the one setting the game up, or
   <strong>Join Network</strong> if a friend has already started one and is waiting for you.
-
-goback: muxretro
 
 visible:
   - name: Host Network
@@ -19,6 +18,12 @@ visible:
     desc: >
       Connect to a session someone else has already started, either by picking it from a list of nearby
       games or by typing in the address they gave you.
+  - name: Advanced Options
+    icon: settings
+    link: muxretro-netplayadvanced
+    desc: >
+      Host name, port, input delay and how long to wait for a player who has gone quiet. The defaults suit
+      most home networks.
   - name: Status
     icon: network
     desc: >
@@ -29,6 +34,7 @@ visible:
       Leave the session and return both the core and Pickles controls to normal play.
 
 tip:
+  - info: When a connection drops, the game pauses for everyone while the player reconnects. **Reconnect Window** in Advanced Options sets how long to wait.
   - info: Both players need the same game file. If one copy is even slightly different, the two games will drift out of step with each other.
-  - info: Playing across the same home network is always smoother than playing over the internet, so use **Find LAN Sessions** when you are both in the same house.
+  - info: Playing across the same home network is always smoother than playing over the internet, so pick the session from **Join Found Session** when you are both in the same house.
   - info: Achievements in Hardcore mode are paused while you are playing together, because progress is being shared between two people.

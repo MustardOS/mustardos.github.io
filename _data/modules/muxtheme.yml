@@ -4,8 +4,6 @@ description: >
   checks that it is compatible with your device's resolution and firmware version before applying it, and if you
   are connected to the internet you can also browse and download additional themes without leaving this screen.
 
-goback: muxcustom
-
 visible:
   - name: Theme Download
     icon: download

@@ -1,14 +1,9 @@
-{%- comment -%}
-  One level of the Grand Tour map, recursing into child pages.
-  Include as: {% include tour_map.html node=page menu=menu_title %}
-{%- endcomment -%}
-{%- include tour_children.html node=include.node menu=include.menu -%}
-{%- if tour_kids.size > 0 -%}
+{%- if include.kids.size > 0 -%}
 <ul class="tour-map-list">
-    {%- for map_kid in tour_kids -%}
+    {%- for map_kid in include.kids -%}
     <li>
         <a href="{{ map_kid.url }}">{{ map_kid.title }}</a>
-        {%- include tour_map.html node=map_kid menu=include.menu -%}
+        {%- include tour_map.html kids=map_kid.kids -%}
     </li>
     {%- endfor -%}
 </ul>

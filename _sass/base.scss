@@ -1,0 +1,146 @@
+:where(a) {
+    color: var(--accent);
+    text-decoration-color: var(--accent-line);
+    text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+    text-decoration-color: currentColor;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+    margin: 1.75rem 0 0.6rem;
+    color: var(--head);
+    font-weight: 600;
+    line-height: 1.25;
+    scroll-margin-top: 5rem;
+    text-wrap-style: balance;
+}
+
+:where(h1) {
+    margin-top: 0;
+    font-size: 2.1rem;
+    font-weight: 700;
+}
+
+:where(h1, h2, h3, h4, h5, h6) strong {
+    font-weight: inherit;
+}
+
+:where(h2) {
+    font-size: 1.45rem;
+}
+
+:where(h3) {
+    font-size: 1.15rem;
+}
+
+:where(h4, h5, h6) {
+    font-size: 1rem;
+}
+
+:where(p, ul, ol, dl, blockquote, pre, figure) {
+    margin: 0.85rem 0;
+}
+
+:where(ul, ol) {
+    padding-left: 1.4rem;
+}
+
+:where(li) {
+    margin: 0.3rem 0;
+}
+
+:where(li)::marker {
+    color: var(--accent);
+}
+
+:where(dt) {
+    color: var(--head);
+    font-weight: 600;
+}
+
+:where(dd) {
+    margin: 0 0 0.6rem;
+}
+
+:where(hr) {
+    height: 1px;
+    margin: 2rem 0;
+    border: 0;
+    background: var(--line);
+}
+
+:where(img) {
+    max-width: 100%;
+    height: auto;
+}
+
+:where(button, input, select, textarea) {
+    font: inherit;
+}
+
+:where(summary) {
+    cursor: pointer;
+}
+
+:where(code, kbd, samp, pre) {
+    font-family: var(--mono);
+    font-size: 0.875em;
+    text-wrap-style: auto;
+}
+
+:where(code, kbd) {
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+    background: var(--box-alt);
+    color: var(--head);
+}
+
+:where(pre) {
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow-x: auto;
+    line-height: 1.45;
+    scrollbar-color: var(--box-alt) transparent;
+
+    code {
+        display: block;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: 1em;
+    }
+}
+
+.table-wrapper {
+    margin: 1rem 0 1.5rem;
+    border-radius: var(--radius);
+    background: var(--tile);
+    overflow-x: auto;
+    scrollbar-color: var(--box-alt) transparent;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th, td {
+    min-width: 6rem;
+    padding: 0.55rem 0.85rem;
+    border-top: 1px solid var(--line);
+    text-align: start;
+    vertical-align: top;
+}
+
+th {
+    color: var(--head);
+    font-weight: 600;
+}
+
+thead th {
+    border-top: 0;
+}

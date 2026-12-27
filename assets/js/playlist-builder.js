@@ -1,17 +1,13 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
+  const {naturalOrder, saveFile, statusLine} = window.MUPage;
+  const setStatus = statusLine("playlist-status");
   let entries = [];
-
-  function setStatus(text, kind = "") {
-    $("#playlist-status").textContent = text;
-    $("#playlist-status").className = `status ${kind}`.trim();
-  }
 
   const channels = () => $("#playlist-kind").value === "channels";
   const discs = () => $("#playlist-kind").value === "discs";
   const discPattern = /\.(cue|chd|iso|bin|img|ccd|mds|cdi|gdi|pbp|cso|rvz|wbfs|m3u8?|adf|ipf|dsk|st|msa|d64|t64|tap|fds)$/i;
-  const naturalOrder = (a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: "base"});
 
   function discLabel(file) {
     const match = file.match(/\b(dis[ck]|cd|side)\s*([0-9]+|[a-d])\b/i);
@@ -80,7 +76,7 @@
     holder.replaceChildren();
     entries.forEach((entry, index) => {
       const row = document.createElement("div");
-      row.className = "panel playlist-entry";
+      row.className = "entry-block";
       const grid = document.createElement("div");
       grid.className = "form-grid";
       if (discs()) {
@@ -103,9 +99,9 @@
       }
       const actions = document.createElement("div");
       actions.className = "row-actions";
-      const up = button("Move up", () => move(index, -1));
+      const up = button("Move Up", () => move(index, -1));
       up.disabled = index === 0;
-      const down = button("Move down", () => move(index, 1));
+      const down = button("Move Down", () => move(index, 1));
       down.disabled = index === entries.length - 1;
       actions.append(up, down, button("Remove", () => { entries.splice(index, 1); render(); }, "danger"));
       row.append(grid, actions);
@@ -120,7 +116,7 @@
     $("#playlist-folder-field").hidden = !discs();
     $("#playlist-folder-help").hidden = !discs();
     $("#playlist-hide-help").hidden = !discs();
-    $("#playlist-add").textContent = discs() ? "Add disc" : "Add entry";
+    $("#playlist-add").textContent = discs() ? "Add Disc" : "Add Entry";
     $("#playlist-count").textContent = `(${entries.length})`;
     $("#playlist-empty").hidden = entries.length > 0;
     $("#playlist-text").value = text();
@@ -270,15 +266,9 @@
       setStatus("Add at least one entry with a path or address first.", "bad");
       return;
     }
-    const blob = new Blob([text()], {type: "audio/x-mpegurl"});
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = $("#playlist-name").value.trim() || defaultName();
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-    setStatus(`Downloaded ${link.download} with ${usable} ${usable === 1 ? "entry" : "entries"}.`, "good");
+    const name = $("#playlist-name").value.trim() || defaultName();
+    saveFile(name, text(), "audio/x-mpegurl");
+    setStatus(`Downloaded ${name} with ${usable} ${usable === 1 ? "entry" : "entries"}.`, "good");
   });
 
   const device = window.MUTool;

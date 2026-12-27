@@ -42,11 +42,11 @@ hidden:
     desc: >
       Press <strong>SELECT</strong> to bring up the keyboard and cycle where it sits: along the bottom, along the
       top, each in a solid or see-through style, then hidden again. Move between keys with the
-      <strong>D-Pad</strong> and press <strong>A</strong> to type one. <strong>L1</strong> and
+      <strong>D-pad</strong> and press <strong>A</strong> to type one. <strong>L1</strong> and
       <strong>R1</strong> flip between the lower case, upper case, and control key layers.
   - name: Terminal Controls
     desc: >
-      With the keyboard hidden, the <strong>D-Pad</strong> sends arrow keys, <strong>B</strong> is Backspace,
+      With the keyboard hidden, the <strong>D-pad</strong> sends arrow keys, <strong>B</strong> is Backspace,
       <strong>Y</strong> is Space, and <strong>START</strong> is Enter. <strong>L2</strong> and
       <strong>R2</strong> scroll back through earlier output.
   - name: Reset Settings
@@ -61,5 +61,5 @@ hidden:
 
 tip:
   - info: Settings are saved as soon as you close the menu with **B** or **MENU**, and apply straight away.
-  - info: Earlier output is remembered between visits, but it lives with other temporary files, so a restart clears it.
+  - info: Earlier output is remembered between visits, but it lives with other temporary files, so a reboot clears it.
   - info: As with any command line, it is very easy to change things you did not mean to. If you are following a guide, type carefully.

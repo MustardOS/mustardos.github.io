@@ -1,45 +1,43 @@
 description: >
-  Assign a specific CPU governor to individual content. A CPU governor controls how the processor adjusts its 
-  frequency in response to workload, balancing performance, power consumption, and heat output. The selected governor
-  is applied when the content is launched, and the system default is restored once it exits.<br><br>These options are 
-  derived from the standard Linux CPU frequency scaling subsystem and availability may vary depending on your device.
-  <br><br>For more information please see the <a href="https://community.muos.dev/t/cpu-governors-and-how-do-they-work/262">CPU Governors and How Do They Work</a> FAQ page.
-
-goback: muxoption
+  Choose how hard the processor works while a piece of content, a folder or an application is running. Each level is
+  worked out from the speeds your own device supports, so the same name suits every device without any numbers to
+  learn.<br><br>The level is applied when the content starts, and your <strong>Default Performance</strong> returns
+  once it exits. The level marked with the default glyph is the one the core suggests. Press <strong>MENU</strong>
+  on a level to read what it does and the speeds it uses on this device.<br><br>Levels never go beyond what the
+  device allows, and the device still slows down if it gets too hot.
 
 visible:
-  - name: Ondemand
-    icon: ondemand
+  - name: Automatic
+    icon: automatic
     desc: >
-      Dynamically scales CPU speed based on system load. Provides a strong balance between performance and efficiency.
-      Ideal for most games and applications.
-  - name: Performance
-    icon: performance
-    desc: >
-      Locks the CPU to its highest possible frequency. Ensures maximum performance at the cost of higher power 
-      draw and increased heat.
+      Lets the device decide, using its full speed range and slowing down whenever it can. This suits nearly
+      everything and is how MustardOS has always behaved.
   - name: Powersave
     icon: powersave
     desc: >
-      Keeps the CPU fixed at its lowest possible frequency. Great for conserving battery life or reducing heat 
-      during light workloads.
-  - name: Conservative
-    icon: conservative
+      Holds the processor at its lowest speed. This saves the most battery and keeps the device cool, and suits
+      menus, music and very light content.
+  - name: Efficient
+    icon: efficient
     desc: >
-      Similar to <strong>Ondemand</strong> but changes frequency more gradually, avoiding sudden spikes or drops. Provides 
-      smoother performance transitions at slightly lower responsiveness.
-  - name: Interactive
-    icon: interactive
+      Keeps to the lowest few speeds and moves between them as needed. A good fit for older handheld and 8-bit
+      systems where battery life matters more than headroom.
+  - name: Balanced
+    icon: balanced
     desc: >
-      Ramps CPU frequency up quickly when activity is detected. Favourable for input heavy applications but can 
-      cause sudden power spikes on slower hardware.
-  - name: Schedutil
-    icon: schedutil
+      Works within the lower middle speeds. Enough for most 16-bit systems and lighter 32-bit content while still
+      saving battery.
+  - name: Responsive
+    icon: responsive
     desc: >
-      Integrates with the Linux scheduler to make real time frequency decisions based on task priority. Offers the 
-      best overall balance on newer multi core devices.
-  - name: Userspace
-    icon: userspace
+      Works within the upper middle speeds for content that needs more headroom, such as many 32-bit systems.
+  - name: Turbo
+    icon: turbo
     desc: >
-      Enables manual control of CPU speed through system tools like SSH or ADB. Intended for advanced users who want 
-      precise frequency tuning.
+      Works within the highest speeds and rarely slows down. Meant for demanding systems that struggle on lower
+      levels, and uses more battery and runs warmer.
+  - name: Extreme
+    icon: extreme
+    desc: >
+      Holds the processor at its highest permitted speed. The device still slows down if it gets too hot. This uses
+      the most battery.

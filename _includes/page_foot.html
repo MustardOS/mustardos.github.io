@@ -1,0 +1,17 @@
+<footer class="page-foot">
+    {%- if page.previous or page.next %}
+    <nav class="page-steps" aria-label="Previous and next page">
+        {%- if page.previous %}
+        <a class="step-back" href="{{ page.previous.url | relative_url }}"><span>Previous</span>{{ page.previous.title }}</a>
+        {%- endif %}
+        {%- if page.next %}
+        <a class="step-on" href="{{ page.next.url | relative_url }}"><span>Next</span>{{ page.next.title }}</a>
+        {%- endif %}
+    </nav>
+    {%- endif %}
+    <p>
+        {%- if page.last_modified_date %}Last changed {{ page.last_modified_date | date: "%-d %B %Y" }}. {% endif -%}
+        <a href="{{ site.edit_url }}{{ page.path }}">Edit this page on GitHub</a></p>
+    <p>Unless noted otherwise, everything here is licensed under
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a>.</p>
+</footer>

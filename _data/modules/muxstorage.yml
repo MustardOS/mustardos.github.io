@@ -6,8 +6,6 @@ description: >
   <a href="/tour/modules/muxbackup">Backup</a>. Content assignments, MustardOS settings and RetroArch data always
   stay on the device itself, so they only appear there.
 
-goback: muxconfig
-
 sections:
   - name: Saves and Activity
     desc: >
@@ -26,6 +24,10 @@ sections:
         icon: wasabi
         desc: >
           Everything Wasabi keeps for you, including resume points, history, bookmarks and equaliser profiles.
+      - name: Chutney Data
+        icon: chutney
+        desc: >
+          Everything Chutney keeps for you, including where you are up to in each document and your reading settings.
       - name: Screenshots
         icon: screenshot
         desc: >
@@ -55,7 +57,12 @@ sections:
         icon: launch
         desc: >
           The file chosen to launch for each folder you have set up with
-          <a href="/installation/launch-files">Set Launch File</a> in Explore Content.
+          <a href="/installation/launch-files">Set Launch File</a> in Explore.
+      - name: Content Layouts
+        icon: layout
+        desc: >
+          The Explore, Collections and History layouts, and each folder's own layout and colours from Customise in
+          Explore.
       - name: Friendly Name Configs
         icon: name
         desc: >
@@ -81,14 +88,10 @@ sections:
         icon: network
         desc: >
           Your saved Wi-Fi networks and their details.
-      - name: Syncthing Configs
-        icon: syncthing
-        desc: >
-          Syncthing's settings and the devices you have paired it with.
-      - name: User Init Scripts
+      - name: User Hook Scripts
         icon: init
         desc: >
-          Anything you have placed in the <code>MUOS/init</code> folder to run at startup.
+          Anything you have placed in the <code>MUOS/hook</code> folders to run at set moments.
       - name: Core Manifests
         icon: manifest
         desc: >
@@ -111,6 +114,14 @@ sections:
         desc: >
           Installed themes and everything that comes with them. Do bear in mind that future updates may not get on
           with older themes.
+      - name: Colour Presets
+        icon: colour
+        desc: >
+          Your own colour presets saved in Custom Colours.
+      - name: Theme Lab Files
+        icon: lab
+        desc: >
+          Pictures, glyphs, fonts, sounds and theme packages for the <a href="/lab">Theme Lab</a>.
       - name: Background Music
         icon: music
         desc: >

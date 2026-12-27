@@ -4,27 +4,21 @@ title: ScummVM
 permalink: /systems/misc/scummvm
 parent: Miscellaneous
 grand_parent: Systems
-nav_enabled: true
-has_children: false
-has_toc: false
+manifest: "ScummVM"
 ---
+
+# **ScummVM**
 
 ![](../assets/images/scummvm__modern_remastered__logo.png)
 
-| Version       | Core                | Build    |
-|:--------------|:--------------------|:---------|
-| Libretro Core | scummvm_libretro.so | 2.9.0    |
-| Standalone    | ext-scummvm         | 2026.1.0 |
+{% include emulator_table.html system=page.manifest %}
 
-{: .new}
-> Starting with MustardOS Banana ScummVM Standalone is the default.
-
-## ScummVM (Standalone) Keys
+## ScummVM (standalone) keys
 
 | Button                        | Action             |
 |:------------------------------|:-------------------|
 | Left Stick                    | Move virtual mouse |
-| DPAD (Stickless devices only) | Move virtual mouse |
+| D-pad (Stickless devices only) | Move virtual mouse |
 | R1                            | Slow Virtual Mouse |
 | A                             | Interact           |
 | Y                             | Skip Cutscene      |
@@ -33,14 +27,14 @@ has_toc: false
 
 ## Where should I put my games?
 
-ScummVM game files should all exist in a sub-directory of your main ScummVM folder inside your MustardOS `ROMS`
+ScummVM game files should all be in their own folder inside your main ScummVM folder inside your MustardOS `ROMS`
 folder.  
 For example:
 ```roms/ScummVM/.Day of the Tentacle```
 
 ## Creation of files to run ScummVM content
 
-ScummVM determines which game it is launching by using a special text file named after the directory the game files
+ScummVM determines which game it is launching by using a special text file named after the folder the game files
 exist in.  
 Assume you have your game files for **Day of the Tentacle** in the following folder.
 
@@ -53,19 +47,19 @@ Assume you have your game files for **Day of the Tentacle** in the following fol
 
 You would now need to create a file named `Day of the Tentacle.scummvm`  
 From MustardOS Pixie onwards this file should be an empty file.  
-Modern MustardOS versions utilise the ScummVM built-in autodetect functionaility to determine the game folder content.  
+ScummVM works out which game is in the folder by itself.  
 
 For MustardOS versions prior to Pixie this text file needs to contain the **Full Game ID** for the game you are trying to add.  
 In our example the file would contain `scumm:tentacle`  
 For a list of all possible Game IDs please see [ScummVM Game IDs](https://www.scummvm.org/compatibility)
 
-## How can I hide the game files directory?
+## How can I hide the game files folder?
 
 OK, so now that you have set that up, you no longer want to see the Day of the Tentacle folder in the games list. That is
-easy. MustardOS will hide any directory that has a prepended `.` or `_` character. So simply rename that folder
+easy. MustardOS hides any folder with a name starting with `.` or `_`. So simply rename that folder
 to `.Day of the Tentacle` or `_Day of the Tentacle`.
 
-## Example Layout of ScummVM Game
+## Example layout of a ScummVM game
 
 ```
 .
@@ -76,9 +70,9 @@ to `.Day of the Tentacle` or `_Day of the Tentacle`.
        └── Day of the Tentacle.scummvm
 ```
 
-## Known Issues with ScummVM Standalone
+## Known issues with standalone ScummVM
 
-- Native mouse movement for the DPAD is not working. For now we are leveraging MustardOS stick<>dpad swap functionality
-  for stickless devices.
+- Native mouse movement for the D-pad is not working. On devices without sticks, MustardOS swaps the
+  D-pad and stick instead.
 - Menu cursor in games that require OpenGL (Grim Fandango, Thimbleweed Park) is invisible. This can be fixed by forcing
   the Software renderer, but performance is much worse.

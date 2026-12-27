@@ -1,0 +1,23 @@
+<nav class="menu" id="site-menu" aria-label="Pages">
+    {%- for group in site.data.menu.groups %}
+    <h2>{{ group.name }}</h2>
+    {% include menu_items.html items=group.items %}
+    {%- endfor %}
+    {% include scheme_button.html class="in-menu" %}
+    {% include fun_button.html class="in-menu" %}
+</nav>
+<script>
+    (function (menu) {
+        var current = menu.querySelector("[aria-current]");
+        var last = null;
+        try { last = JSON.parse(sessionStorage.getItem("menu")); } catch (error) {}
+        if (last) menu.scrollTop = last.top;
+        if (!current) return;
+        if (last && last.link === current.getAttribute("href")) {
+            menu.scrollTop = current.offsetTop - last.height;
+            return;
+        }
+        var height = current.offsetTop - menu.scrollTop;
+        if (height < 0 || height + current.offsetHeight > menu.clientHeight) menu.scrollTop = current.offsetTop - menu.clientHeight / 3;
+    })(document.getElementById("site-menu"));
+</script>

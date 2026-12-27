@@ -2,8 +2,6 @@ description: >
   Shaders apply a visual effect to video content. Each choice is previewed immediately, and supported parameters can
   be adjusted before the setting is saved.
 
-goback: muxmedia-settings
-
 visible:
   - name: Downloads
     icon: download
@@ -25,9 +23,9 @@ visible:
   - name: Reset Parameters
     icon: viewportreset
     desc: Restore every adjustable parameter for the current shader.
-  - name: Collect, Remove, or Delete
+  - name: Collect or Remove
     icon: collection
-    desc: Use <strong>Y</strong> for Collection actions and user-installed shader deletion.
+    desc: Press <strong>Y</strong> to collect a shader, or to remove one from Collection or your storage.
 
 tip:
   - info: Wasabi shaders are kept separately from Pickles shaders.

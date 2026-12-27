@@ -4,8 +4,6 @@ description: >
   sequence, which plays through to completion on its own - it does not matter whether the button is still held or
   released partway through.
 
-goback: muxretro-inputport
-
 visible:
   - name: Create Macro
     icon: macro
@@ -18,10 +16,10 @@ visible:
       Highlight a macro and press <strong>A</strong> to choose <strong>Edit</strong>, which opens its step
       editor, or <strong>Bind</strong>, which captures the next physical button you press on this port and
       assigns the macro to it.
-  - name: Delete Macro
+  - name: Remove Macro
     icon: macro
     desc: >
-      Highlight a macro and press <strong>X</strong> to delete it, with a confirmation prompt first. Any
+      Highlight a macro and press <strong>X</strong> to remove it, with a confirmation prompt first. Any
       button it was bound to reverts to unbound.
   - name: Add / Remove Step
     icon: macro
@@ -76,6 +74,6 @@ visible:
 
 tip:
   - info: A macro fires once per press and plays through on its own - releasing the trigger button early does not stop it. Without a Goto or Loop step it simply finishes and sits idle; add a Goto back to an earlier row (row 1, for example) to make part or all of it repeat indefinitely instead.
-  - info: Deleting a step automatically re-points any Goto/Loop steps that referenced it, or rows after it, so existing jumps keep landing on the same logical row.
+  - info: Removing a step automatically re-points any Goto/Loop steps that referenced it, or rows after it, so existing jumps keep landing on the same logical row.
   - info: Binding a macro to a button is mutually exclusive with that button's normal RetroPad target and turbo setting on the Button Mapping screen. Assigning one clears the other.
   - info: Backing out of a macro's editor with unsaved changes offers the usual Save or Discard prompt before it lets you leave.

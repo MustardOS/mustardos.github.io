@@ -407,7 +407,7 @@ changes:
   - Adjusted device specific startup scripts
   - Adjusted existing drastic-trngaje device configurations
   - Adjusted help handler with fixed info box sound
-  - Adjusted LVGL colour mixing and gradient settings
+  - Adjusted colour mixing and gradient settings
   - Adjusted random selection function to use <code>ui_count</code> on selected index
   - Adjusted SSID scan log message
   - Adjusted startup to bypass charging module when in Console Mode
@@ -485,7 +485,7 @@ changes:
   - Moved junk file cleanup to first init only
   - Moved kiosk language from enable/disable to allowed/restricted
   - Moved LED RGB control to global function
-  - Moved LVGL element hide and float flags to single define
+  - Moved element hide and float flags to single define
   - Moved manual Syncthing scan to a dedicated script
   - Moved <code>muxplore</code> to central list move function
   - Moved <code>muxstart</code> to <code>muxmessage</code>

@@ -2,8 +2,6 @@ description: >
   Fine controls for frame pacing, latency, state thumbnails, and performance capture. These appear in the Advanced
   section of Settings.
 
-goback: muxretro-settings
-
 visible:
   - name: FPS Limit
     icon: fpslimit
@@ -27,6 +25,12 @@ visible:
     desc: >
       Makes each frame wait until the previous one is completely finished, which evens out the pacing at the
       cost of a little speed.
+  - name: Content Startup Advance
+    icon: fastforward
+    desc: >
+      Skips this many frames of picture and sound each time content starts fresh, which gets you past logos
+      and intros sooner. Most content runs at 50 or 60 frames a second. It is not used when a save state is
+      resumed or in Network Play.
   - name: State Thumbnail Size
     icon: state
     desc: >

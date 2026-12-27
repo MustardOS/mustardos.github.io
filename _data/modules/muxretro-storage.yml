@@ -2,8 +2,6 @@ description: >
   How often MustardOS saves your progress for you in the background, without you ever pressing Quick Save,
   and how carefully the game's own save file is looked after.
 
-goback: muxretro-settings
-
 visible:
   - name: Timeline Saves
     icon: timeline
@@ -24,7 +22,7 @@ visible:
   - name: Save State Trash
     icon: state
     desc: >
-      How many deleted states to keep on storage. Items can be restored from the Trash section of Game State until
+      How many removed states to keep on storage. Items can be restored from the Trash section of Game State until
       they are permanently removed.
   - name: SRAM Flush
     icon: sram
@@ -41,4 +39,4 @@ visible:
 tip:
   - info: Tap **MENU** on any row for a short explanation of what it does, and hold **MENU** instead to slide the menu out of the way and watch the game behind it.
   - info: Saves are always written safely in the background, and these settings only decide how often.
-  - info: The most recent background save can never be deleted from the Game State screen, so there is always at least one to fall back on.
+  - info: The most recent background save can never be removed from the Game State screen, so there is always at least one to fall back on.

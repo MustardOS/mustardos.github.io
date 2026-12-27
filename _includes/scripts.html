@@ -1,0 +1,4 @@
+{%- assign names = include.names | split: " " -%}
+{%- for name in names %}
+<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}"></script>
+{%- endfor %}

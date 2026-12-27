@@ -6,5 +6,4 @@ glyph: muxnetproxy
 permalink: /tour/modules/muxnetproxy
 parent: Connectivity
 nav_order: 3
-has_toc: false
 ---

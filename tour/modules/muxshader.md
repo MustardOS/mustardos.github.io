@@ -1,10 +1,9 @@
 ---
-layout: module
-title: Shader
-module: muxshader
-glyph: muxshader
+layout: redirect
+title: Shaders
 permalink: /tour/modules/muxshader
-parent: Content Option
-nav_order: 6
-has_toc: false
+redirect_to: /tour/modules/muxretro-shaders
+nav_exclude: true
+sitemap: false
+search_exclude: true
 ---

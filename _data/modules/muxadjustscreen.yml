@@ -1,0 +1,103 @@
+description: >
+  The layout editor for one content screen, opened from Explore, Collections or History in Theme Adjustments. Each of
+  those screens keeps its own layout.<br><br>The options sit in a panel over a sample screen filled with example
+  folders and games, so you can see each change as you make it without touching your real content. The sample uses
+  the active theme and the glyphs of the screen you are editing. Grid and Carousel work on every theme. When the theme
+  has no grid of its own, the cells take their colours from the theme's list, and items without grid artwork show
+  their list glyph instead of an empty cell.
+
+visible:
+  - name: Layout Style
+    icon: style
+    desc: >
+      How items are laid out on this screen. <strong>Theme Default</strong> keeps the theme's own layout.
+      <strong>List</strong>, <strong>Grid</strong>, <strong>Carousel</strong> and <strong>Vertical Carousel</strong>
+      replace it, using the theme's colours. Vertical Carousel runs down the screen and moves with <strong>Up</strong>
+      and <strong>Down</strong>. Choosing Grid or either carousel turns grid mode on for this screen even when Grid Mode
+      Content is off in Customisation.<br><br>In Grid and both carousels each game fills its cell with its box art, or
+      with the picture from its latest save in Collections and History when Save Screenshot is on for that screen.
+      Games without either show their grid artwork from the theme, and then their list glyph.<br><br><strong>Grid + List</strong> and <strong>Carousel + List</strong> are
+      offered for Explore and Collections. In a folder that holds both folders and content, the folders sit in a row
+      across the top as a grid or a carousel, and everything else is listed underneath. Press <strong>Up</strong> on the
+      first item in the list to move into the row of folders, <strong>Left</strong> and <strong>Right</strong> to move
+      along it, <strong>A</strong> to open a folder and <strong>Down</strong> to return to the list. A folder that holds
+      only folders, or only content, is shown as a normal list.
+  - name: Columns
+    icon: columns
+    desc: >
+      How many items sit across the screen in Grid, Carousel and the row of folders, or down the screen in Vertical
+      Carousel, from 2 to 8. Both carousels always use an odd number from 3 to 7 so the selected item stays in the
+      centre.
+  - name: Rows
+    icon: rows
+    desc: >
+      How many rows of items are shown at once in Grid, from 1 to 5. One row behaves like a carousel.
+  - name: Cell Size
+    icon: cellsize
+    desc: >
+      How much of each grid space the item fills, from 50% to 100%. Smaller values leave more room between items.
+  - name: Item Names
+    icon: names
+    desc: >
+      Where item names appear in Grid and Carousel. <strong>Name Bar</strong> shows the selected item's name in a bar
+      below the grid, <strong>In Cell</strong> shows every name inside its item on a single line, trimmed with an
+      ellipsis when it is too long, and <strong>Hidden</strong> shows images only.
+  - name: Grid Position
+    icon: side
+    desc: >
+      Where the grid sits in Grid and both carousels. <strong>Full Width</strong> uses the whole screen.
+      <strong>Left</strong> or <strong>Right</strong> keeps the grid to that side and shows the box art of the selected
+      item on the other side, even when Grid Mode Box Art is off in Customisation.
+  - name: Grid X Offset
+    icon: offsetx
+    desc: >
+      Moves the grid left or right from its position in Grid and both carousels, from -200 to 200 pixels.
+  - name: Grid Y Offset
+    icon: offsety
+    desc: >
+      Moves the grid up or down from its position in Grid and both carousels, from -200 to 200 pixels, such as putting
+      a carousel right at the top of the screen.
+  - name: Folder Columns
+    icon: columns
+    desc: >
+      How many folders sit across the row at the top in Grid + List and Carousel + List, from 2 to 8. Carousel + List
+      always uses an odd number so the selected folder stays in the centre. Not shown for History.
+  - name: Folder Size
+    icon: cellsize
+    desc: >
+      How much of each space in the row of folders the folder fills, from 50% to 100%. The row never takes more than
+      about half of the content area. Not shown for History.
+  - name: List Item Count
+    icon: itemcount
+    desc: >
+      How many items are shown at once in List, from 3 to 30. <strong>Default</strong> uses the theme value, or the
+      Item Count set in Customisation.
+  - name: List Item Spacing
+    icon: itemspacing
+    desc: >
+      The gap in pixels between items in List on this screen, from 0 to 32. <strong>Default</strong> uses the gap
+      the theme sets with <code>CONTENT_ITEM_SPACING</code>, which is 2 when the theme does not set one.
+  - name: Counter Position
+    icon: counteralign
+    desc: >
+      Where the item counter, such as <code>3 / 24</code>, sits along the top of this screen: <strong>Left</strong>,
+      <strong>Centre</strong> or <strong>Right</strong>. <strong>Default</strong> uses the position the theme sets.
+      In Grid + List and Carousel + List the counter moves below the row of folders on its own.
+  - name: Counter X Offset
+    icon: counterx
+    desc: >
+      Moves the item counter left or right from its position on this screen, from -200 to 200 pixels.
+  - name: Counter Y Offset
+    icon: countery
+    desc: >
+      Moves the item counter up or down from its position on this screen, from -200 to 200 pixels.
+
+tip:
+  - info: Press **Left** or **Right** to change the selected option, and the sample updates straight away.
+  - info: Press **X** to put the selected option back to its default.
+  - info: >
+      Press **Y** to hide the panel and look at the whole sample. Move around it with the D-pad, then press **Y** or
+      **B** to bring the options back. The sample is only a picture of the layout, so nothing in it can be opened,
+      launched, added to a collection or changed.
+  - info: Press **B** to save and leave, or **Start** to leave without saving.
+  - info: Press **MENU** for a short explanation of the selected option.

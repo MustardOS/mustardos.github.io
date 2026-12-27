@@ -3,9 +3,7 @@ layout: default
 title: Current
 permalink: /release/current
 parent: Releases
-has_children: true
 nav_order: 1
-has_toc: false
 ---
 
 # **Current Releases**

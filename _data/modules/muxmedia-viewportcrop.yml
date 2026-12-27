@@ -1,8 +1,6 @@
 description: >
   Trim the visible edges of video content.
 
-goback: muxmedia-settings
-
 visible:
   - name: Crop Top
     icon: croptop

@@ -4,20 +4,9 @@ title: Atari ST-STE-TT-Falcon
 parent: Computer
 grand_parent: Systems
 permalink: /systems/computer/atarist
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Atari ST-STE-TT-Falcon"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Atari ST-STE-TT-Falcon**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

@@ -1,8 +1,6 @@
 description: >
   Trim the overlay without changing the video underneath it.
 
-goback: muxmedia-settings
-
 visible:
   - name: Crop Top
     icon: croptop

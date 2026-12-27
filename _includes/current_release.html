@@ -1,0 +1,8 @@
+{%- assign current = nil -%}
+{%- for item in site.data.releases -%}
+{%- if item[1].type == "current" -%}{%- assign current = item[1] -%}{%- endif -%}
+{%- endfor -%}
+{%- if current -%}
+{%- assign current_url = current.ver | replace: ".", "_" | prepend: "/release/current/" -%}
+{%- assign current_tag = current.code | upcase | prepend: "_" | prepend: current.ver -%}
+{%- endif -%}

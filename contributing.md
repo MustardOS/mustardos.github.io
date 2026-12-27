@@ -3,7 +3,6 @@ layout: default
 title: Contributing
 permalink: /contributing
 nav_order: 6
-has_toc: false
 ---
 
 # **Contributing**
@@ -44,8 +43,8 @@ whether you write code, translate, make themes, test new releases or simply repo
     </a>
     <a class="guide-card" href="#working-on-the-code">
         <span class="guide-title">Work on the code</span>
-        <span class="guide-text">Fix bugs and add features in the frontend, the system scripts or the core
-            builder.</span>
+        <span class="guide-text">Fix bugs and add features in the frontend, the system scripts or Roux, which
+            builds the images.</span>
         <span class="guide-go">Get the code</span>
     </a>
 </div>
@@ -78,8 +77,9 @@ Bring problems to the [Discord server](https://discord.gg/mustardos-115202249200
     <div><code>What happened</code><span>What you expected, what happened instead, and any message on the
         screen.</span></div>
     <div><code>How to repeat it</code><span>The steps that cause it, starting from the Main Menu.</span></div>
-    <div><code>Diagnostics</code><span>Run <b>System Diagnostics</b> in the <a href="/tasks">Task Toolkit</a>, or the
-        Diagnostics report for the area that is misbehaving, and attach the file it saves to SD1.</span></div>
+    <div><code>Diagnostics</code><span>Press <b>Problem Report</b> on the System Information page of the
+        <a href="/web/dashboard">Web Dashboard</a>, or run <b>System Diagnostics</b> in the
+        <a href="/tasks">Task Toolkit</a>, and attach the file.</span></div>
 </div>
 
 {: .note }
@@ -113,6 +113,12 @@ Open `http://localhost:4000` to see your changes as you make them, then send a p
 ## Working on the code
 
 <div class="guide-list" markdown="0">
+    <a class="guide-list-row" href="https://github.com/MustardOS/roux">
+        <img src="/tour/assets/glyphs/muxstorage/package.svg" alt="" width="28" height="28">
+        <span class="guide-list-text"><strong>roux</strong>Builds every package, core and image from source, and holds the
+            hardware settings for each device.</span>
+        <span class="guide-list-meta"><span class="guide-badge">Builder</span></span>
+    </a>
     <a class="guide-list-row" href="https://github.com/MustardOS/frontend">
         <img src="/tour/assets/glyphs/muxlaunch/config.svg" alt="" width="28" height="28">
         <span class="guide-list-text"><strong>frontend</strong>The menus, Pickles, Wasabi, the Web Dashboard server and
@@ -121,15 +127,15 @@ Open `http://localhost:4000` to see your changes as you make them, then send a p
     </a>
     <a class="guide-list-row" href="https://github.com/MustardOS/internal">
         <img src="/tour/assets/glyphs/muxapp/terminal.svg" alt="" width="28" height="28">
-        <span class="guide-list-text"><strong>internal</strong>The system scripts, device settings, Task Toolkit,
-            applications and shared files that make up the rest of MustardOS.</span>
+        <span class="guide-list-text"><strong>internal</strong>The system scripts, controller layouts, Task
+            Toolkit, applications and shared files that make up the rest of MustardOS.</span>
         <span class="guide-list-meta"><span class="guide-badge">Shell</span></span>
     </a>
     <a class="guide-list-row" href="https://github.com/MustardOS/extra">
-        <img src="/tour/assets/glyphs/muxapp/retroarch.svg" alt="" width="28" height="28">
-        <span class="guide-list-text"><strong>extra</strong>Builds and packages the Libretro cores offered for
-            download.</span>
-        <span class="guide-list-meta"><span class="guide-badge">Builder</span></span>
+        <img src="/tour/assets/glyphs/muxretro/shader.svg" alt="" width="28" height="28">
+        <span class="guide-list-text"><strong>extra</strong>The shaders, overlays and filters offered in Pickles
+            and Wasabi, plus the optimised game profiles.</span>
+        <span class="guide-list-meta"><span class="guide-badge">Presets</span></span>
     </a>
     <a class="guide-list-row" href="https://github.com/MustardOS/theme">
         <img src="/tour/assets/glyphs/muxtheme/theme.svg" alt="" width="28" height="28">
@@ -147,6 +153,11 @@ Open `http://localhost:4000` to see your changes as you make them, then send a p
         <span class="guide-list-meta"><span class="guide-badge">Jekyll</span></span>
     </a>
 </div>
+
+### Building an image
+
+[Roux]({{site.baseurl}}/docs/roux) builds every package from source, then puts together a complete image for the device
+you choose. Its page covers what you need, your first build and how to change what goes in.
 
 ### Building the frontend
 
@@ -203,7 +214,7 @@ layout of the source tree.
 
 ## Licences
 
-The frontend, internal scripts, core builder, themes and translations are released under the
+The frontend, internal scripts, Roux, themes and translations are released under the
 [GNU General Public License version 3](https://www.gnu.org/licenses/gpl-3.0.html). Except where otherwise noted, the
 content of this website is licensed under
 [CC Attribution-Noncommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/deed.en). By contributing,

@@ -1,0 +1,48 @@
+# Seasonal effects and hidden extras, all switched by the button beside light and dark.
+# Dates are month-day and include both ends. Effects are drawn in assets/js/fun.js.
+
+seasons:
+  - play: bats
+    from: "10-25"
+    to: "10-31"
+  - play: snow
+    from: "12-01"
+    to: "12-30"
+  - play: fireworks
+    from: "12-31"
+    to: "01-01"
+
+# Typed into the search box
+words:
+  - word: snow
+    play: snow
+    note: It is the middle of summer here, but go on then.
+  - word: bats
+    play: bats
+  - word: happy new year
+    play: fireworks
+    note: You too!
+  - word: mustard
+    play: mustard
+    note: Extra mustard, coming right up.
+  - word: pickles
+    play: pickles
+  - word: barrel roll
+    play: roll
+  - word: do a barrel roll
+    play: roll
+  - word: pocket
+    play: pocket
+    note: Type it again to leave, or use the light and dark button.
+
+# The keys to press on any page
+code:
+  keys: [ArrowUp, ArrowUp, ArrowDown, ArrowDown, ArrowLeft, ArrowRight, ArrowLeft, ArrowRight, b, a]
+  play: pocket
+  note: 30 lives added. Enter the code again to leave, or use the light and dark button.
+
+# Shown to anyone who opens the browser console
+hello:
+  - Having a poke around? So do we, that is how this project started.
+  - "Come and help: https://muos.dev/contributing"
+  - There is also a code worth trying on any page. You know the one.

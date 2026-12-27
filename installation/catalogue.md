@@ -4,13 +4,12 @@ title: Catalogue
 permalink: /installation/catalogue
 nav_order: 9
 parent: Installation
-has_children: false
 ---
 
 # **Catalogue**
 
 The Catalogue holds the artwork and information shown beside your content. The content itself can live anywhere
-under a mounted `ROMS` directory. Core Assignment tells MustardOS which catalogue folder belongs to it.
+inside a `ROMS` folder. Core Assignment tells MustardOS which catalogue folder belongs to it.
 
 ## What the folders contain
 
@@ -22,11 +21,8 @@ under a mounted `ROMS` directory. Core Assignment tells MustardOS which catalogu
 | `text` | Plain-text descriptions. |
 | `manual` | Plain-text manuals available from Pickles. |
 | `overlay/base` | Per-content Pickles overlays. |
-| `overlay/battery` | Ten-step battery gauge images. |
-| `overlay/bright` | Ten-step brightness gauge images. |
-| `overlay/volume` | Ten-step volume gauge images. |
 
-System folders and these subfolders are generated from `core.json`. MustardOS also creates
+System folders and these subfolders are generated from the system files in `info/manifest/core`. MustardOS also creates
 special catalogue areas for Application, Archive, Collection, Folder, Root, Task and Theme items.
 
 ## Basic structure
@@ -79,12 +75,12 @@ checked before a supplied fallback such as `default`.
 
 ## Catalogue name and assignment
 
-Each system manifest contains a `catalogue` value. Core Assignment writes that value into the content or directory
-assignment. Explore Content, History, Collections, Pickles and the Web Dashboard use it to find the same media.
+Each system manifest contains a `catalogue` value. Core Assignment writes that value into the content or folder
+assignment. Explore, History, Collections, Pickles and the Web Dashboard use it to find the same media.
 
 If artwork is missing:
 
-1. Confirm the content or its directory has the expected system and core assignment.
+1. Confirm the content or its folder has the expected system and core assignment.
 2. Confirm the system's catalogue name matches the folder under `MUOS/info/catalogue`.
 3. Confirm the artwork name matches the content name without its extension.
 4. Keep system artwork directly inside `box`, `preview`, `text`, `manual` or the required overlay folder.
@@ -199,7 +195,7 @@ Preparing artwork at its display size reduces decode and scaling work while scro
 A `.muxcat` archive holds the folders found inside `MUOS/info/catalogue`, with no `catalogue` folder around them. Place the
 archive in `MUOS/package/catalogue`, then open **Configuration > Customisation > Catalogue Sets** to install it.
 
-Installing a set replaces the current catalogue contents and regenerates the required directories. Press **Y** in
+Installing a set replaces the current catalogue contents and creates the folders it needs again. Press **Y** in
 the Catalogue Sets picker to package the current catalogue with a timestamped filename. Keep a separate backup of
 hand-edited media before installing another set.
 

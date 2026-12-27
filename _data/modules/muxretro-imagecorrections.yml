@@ -2,8 +2,6 @@ description: >
   Image Corrections contains two targeted fixes for effects that can become unstable when a low-resolution game is
   shown on a modern display. Leave them disabled unless the content needs them.
 
-goback: muxretro-settings
-
 visible:
   - name: Shimmer Fix
     icon: shimmerfix

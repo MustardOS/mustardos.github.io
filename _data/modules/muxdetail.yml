@@ -3,8 +3,6 @@ description: >
   will do something useful if you press <strong>A</strong> on them. Everything refreshes as you watch, so it is a
   good place to keep an eye on things.
 
-goback: muxinfo
-
 sections:
   - name: System
     desc: >
@@ -13,8 +11,7 @@ sections:
       - name: Version
         icon: version
         desc: >
-          The MustardOS release installed on this device. Head to the Modifications section to see whether anything
-          has been altered since it was installed.
+          The MustardOS release installed on this device.
       - name: Build
         icon: build
         desc: >
@@ -42,6 +39,51 @@ sections:
         icon: display
         desc: >
           The resolution the interface is being drawn at.
+      - name: Renderer
+        icon: renderer
+        desc: >
+          What draws the interface, followed by the SDL version in use. <strong>OpenGL ES</strong> uses
+          the graphics chip, while <strong>Software</strong> falls back to the processor and can feel
+          slower.
+
+  - name: Cookbook
+    desc: >
+      What went into the image your device is running. A group of features shows <strong>Available</strong> when all of
+      them are included, <strong>Off</strong> when none are, or how many were left out.
+    items:
+      - name: Cookbook
+        icon: cookbook
+        desc: >
+          The cookbook this system was built from, which picks the emulators, applications and features
+          that go into the image.
+      - name: Libretro Cores
+        icon: corecount
+        desc: >
+          How many Libretro cores are installed. Each one runs content for one or more systems.
+      - name: Connectivity
+        icon: connectivity
+        desc: >
+          Whether Wi-Fi, Bluetooth and HDMI output are included.
+      - name: Content
+        icon: contentfeatures
+        desc: >
+          Whether applications, third party programs, PortMaster, RetroArch and catalogue sets are
+          included.
+      - name: Visuals
+        icon: visualfeatures
+        desc: >
+          Whether themes, layout changes, custom colours, video wallpapers, colour filters, shaders,
+          overlays and extra processing are included.
+      - name: Interface
+        icon: interfacefeatures
+        desc: >
+          Whether on-screen messages, notifications, level bars, loading screens, power effects and the
+          startup chime are included.
+      - name: Services
+        icon: servicefeatures
+        desc: >
+          Whether device options, user scripts, background play, PipeWire audio and hardware detection are
+          included.
 
   - name: Runtime
     desc: >
@@ -75,6 +117,11 @@ sections:
         icon: temp
         desc: >
           How warm the processor is at the moment.
+      - name: Fan Speed
+        icon: fan
+        desc: >
+          How fast the cooling fan is spinning, as a share of its top speed. Only shown on devices with a
+          fan.
 
   - name: Processor
     desc: >
@@ -197,7 +244,7 @@ sections:
       - name: Network Name
         icon: ssid
         desc: >
-          The wireless network you are currently joined to.
+          The Wi-Fi network you are currently joined to.
       - name: Gateway
         icon: gateway
         desc: >
@@ -209,7 +256,7 @@ sections:
       - name: Signal
         icon: signal
         desc: >
-          How strong the wireless signal is where you are sitting.
+          How strong the Wi-Fi signal is where you are sitting.
 
   - name: Traffic
     desc: >
@@ -218,7 +265,7 @@ sections:
       - name: Channel
         icon: channel
         desc: >
-          The wireless channel and band in use, handy when neighbouring networks are getting in the way.
+          The Wi-Fi channel and band in use, handy when neighbouring networks are getting in the way.
       - name: Active Traffic
         icon: actraffic
         desc: >
@@ -227,46 +274,6 @@ sections:
         icon: tptraffic
         desc: >
           How much has been sent and received all told.
-
-  - name: Modifications
-    desc: >
-      Checks the parts of MustardOS that should never change against the signed release they came from. Each entry
-      shows <strong>Clean</strong> when it matches, or <strong>Modified</strong> when it does not. The checks run in
-      the background when you open this screen, so you may briefly see them still checking.
-    items:
-      - name: Release Signature
-        icon: integritysignature
-        desc: >
-          Whether the list of files being checked carries a valid MustardOS release signature. If this one is not
-          clean, the rest cannot be trusted either.
-      - name: Release Metadata
-        icon: provenance
-        desc: >
-          Whether the signed details about this release are unchanged.
-      - name: System Scripts
-        icon: systemscripts
-        desc: >
-          Whether the scripts that run MustardOS behind the scenes are exactly as they were shipped.
-      - name: Kernel
-        icon: kernelintegrity
-        desc: >
-          Whether the kernel matches the one in the signed release.
-      - name: Device Tree
-        icon: devicetree
-        desc: >
-          Whether the hardware description your device starts with matches the signed release.
-      - name: Initial Ramdisk
-        icon: initialramdisk
-        desc: >
-          Whether the small starter system loaded before MustardOS itself matches the signed release.
-      - name: Bootloader
-        icon: bootloader
-        desc: >
-          Whether the very first thing your device runs when switched on matches the signed release.
-      - name: Boot Resources
-        icon: bootresources
-        desc: >
-          Whether the remaining protected files needed to start your device match the signed release.
 
 hidden:
   - name: Export Device Details
@@ -283,5 +290,4 @@ hidden:
 tip:
   - info: Press **Left** or **Right** to move between sections, or use the shoulder buttons for the same thing.
   - info: The Network and Traffic sections only turn up on devices that have networking.
-  - info: A Modified result is not always bad news. If you have deliberately customised your system it is expected, but if you have not, it is worth asking for help.
   - info: There may be something hiding behind one of these entries for the truly persistent. We are saying no more than that.

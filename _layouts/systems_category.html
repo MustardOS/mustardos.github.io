@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<h1><strong>{{ page.title }}</strong></h1>
+<h1>{{ page.title }}</h1>
 
 {% if page.description %}
 <p>{{ page.description }}</p>
@@ -10,10 +10,9 @@ layout: default
 
 {{ content }}
 
-{% assign children = site.html_pages | where: "parent", page.title | sort: "title" %}
 
 <div class="systems-grid">
-    {% for child in children %}
+    {% for child in page.kids %}
     <a class="systems-grid-card" href="{{ child.url | relative_url }}">
         <span class="systems-grid-name">{{ child.title }}</span>
     </a>

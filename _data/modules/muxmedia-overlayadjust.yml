@@ -2,8 +2,6 @@ description: >
   Move and resize the overlay while leaving the media viewport unchanged. Every adjustment is shown over the
   current video.
 
-goback: muxmedia-settings
-
 visible:
   - name: X Offset
     icon: viewportx

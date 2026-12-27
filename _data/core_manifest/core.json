@@ -1,7 +1,5 @@
 {
     "2048": {
-        "name": "2048",
-        "namespace": "Game Engine",
         "catalogue": "2048",
         "lookup": 0,
         "default": "2048",
@@ -9,18 +7,38 @@
             "2048"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "2048": {
                 "name": "2048",
                 "core": "2048_libretro.so",
+                "config": "2048",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
+    },
+    "Adobe Flash": {
+        "catalogue": "Adobe Flash",
+        "lookup": 0,
+        "default": "feather",
+        "friendly": [
+            "adobeflash",
+            "flash",
+            "swf"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "feather": {
+                "name": "Feather",
+                "core": "feather_libretro.so",
+                "config": "Feather"
+            }
+        },
+        "namespace": "Game Engine"
     },
     "Amstrad": {
-        "name": "Amstrad",
-        "namespace": "Computer",
         "catalogue": "Amstrad",
         "lookup": 0,
         "default": "cpc gx4000 caprice",
@@ -30,22 +48,24 @@
             "cpc"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "cpc crocods": {
                 "name": "CPC CrocoDS",
                 "core": "crocods_libretro.so",
+                "config": "crocods",
                 "bios_required": 0
             },
             "cpc gx4000 caprice": {
                 "name": "CPC GX4000 Caprice",
                 "core": "cap32_libretro.so",
+                "config": "cap32",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Computer"
     },
     "Apple Macintosh": {
-        "name": "Apple Macintosh",
-        "namespace": "Computer",
         "catalogue": "Apple Macintosh",
         "lookup": 0,
         "default": "minivmac",
@@ -60,18 +80,18 @@
                 "hash": "66223be1497460f1e60885eeb35e03cc"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "minivmac": {
                 "name": "Mini vMac",
                 "core": "minivmac_libretro.so",
-                "bios_required": 0
+                "config": "Mini vMac",
+                "bios_required": 1
             }
         },
-        "extra": 1
+        "namespace": "Computer"
     },
     "Arcade": {
-        "name": "Arcade",
-        "namespace": "Arcade",
         "catalogue": "Arcade",
         "lookup": 1,
         "default": "finalburn neo amped",
@@ -96,100 +116,148 @@
             "fbneo",
             "mame"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "fbneo/neogeo.zip",
+                "hash": "00dad01abdbf8ea9e79ad2fe11bdb182"
+            },
+            {
+                "file": "fbneo/pgm.zip",
+                "hash": "87cc944eef4c671aa2629a8ba48a08e0"
+            },
+            {
+                "file": "fbneo/skns.zip",
+                "hash": "3f956c4e7008804cb47cbde49bd5b908"
+            },
+            {
+                "file": "fbneo/decocass.zip",
+                "hash": "b7e1189b341bf6a8e270017c096d21b0"
+            },
+            {
+                "file": "fbneo/isgsm.zip",
+                "hash": "4a56d56e2219c5e2b006b66a4263c01c"
+            },
+            {
+                "file": "fbneo/midssio.zip",
+                "hash": "5904b0de768d1d506e766aa7e18994c1"
+            },
+            {
+                "file": "fbneo/nmk004.zip",
+                "hash": "bfacf1a68792d5348f93cf724d2f1dda"
+            },
+            {
+                "file": "fbneo/ym2608.zip",
+                "hash": "79ae0d2bb1901b7e606b6dc339b79a97"
+            },
+            {
+                "file": "fbneo/cchip.zip",
+                "hash": "df6f8a3d83c028a5cb9f2f2be60773f3"
+            },
+            {
+                "file": "fbneo/bubsys.zip",
+                "hash": "f81298afd68a1a24a49a1a2d9f087964"
+            },
+            {
+                "file": "fbneo/namcoc69.zip",
+                "hash": "ad9af7a9560cad74f1644328213748f6"
+            },
+            {
+                "file": "fbneo/namcoc70.zip",
+                "hash": "aa569a303793510b2b4173480148de4b"
+            },
+            {
+                "file": "fbneo/namcoc75.zip",
+                "hash": "17516c33298e52424ffb58afc2ad208c"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "daphne": {
                 "name": "Daphne",
                 "core": "daphne_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "Daphne",
+                "bios_required": 0
             },
             "dirksimple": {
                 "name": "DirkSimple",
                 "core": "dirksimple_libretro.so",
-                "extra": 1
+                "config": "dirksimple"
             },
             "fb alpha": {
                 "name": "FB Alpha",
                 "core": "fbalpha_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "FB Alpha",
+                "bios_required": 0
             },
             "fb alpha 2012": {
                 "name": "FB Alpha 2012",
                 "core": "fbalpha2012_libretro.so",
-                "extra": 1
+                "config": "FB Alpha 2012"
             },
             "fb alpha 2012 cps-1": {
                 "name": "FB Alpha 2012 CPS-1",
-                "core": "fbalpha2012_cps1_libretro.so"
+                "core": "fbalpha2012_cps1_libretro.so",
+                "config": "FB Alpha 2012 CPS-1"
             },
             "fb alpha 2012 cps-2": {
                 "name": "FB Alpha 2012 CPS-2",
-                "core": "fbalpha2012_cps2_libretro.so"
+                "core": "fbalpha2012_cps2_libretro.so",
+                "config": "FB Alpha 2012 CPS-2"
             },
             "fb alpha 2012 cps-3": {
                 "name": "FB Alpha 2012 CPS-3",
-                "core": "fbalpha2012_cps3_libretro.so"
+                "core": "fbalpha2012_cps3_libretro.so",
+                "config": "FB Alpha 2012 CPS-3"
             },
             "fb alpha 2012 neo geo": {
                 "name": "FB Alpha 2012 Neo Geo",
                 "core": "fbalpha2012_neogeo_libretro.so",
-                "extra": 1
+                "config": "FB Alpha 2012 Neo Geo"
             },
             "finalburn neo": {
                 "name": "FinalBurn Neo",
-                "core": "fbneo_libretro.so"
+                "core": "fbneo_libretro.so",
+                "config": "FinalBurn Neo"
             },
             "finalburn neo amped": {
                 "name": "FinalBurn Neo Amped",
-                "core": "km_fbneo_xtreme_amped_libretro.so"
-            },
-            "mame": {
-                "name": "MAME",
-                "core": "mame_libretro.so",
-                "extra": 1
-            },
-            "mame 078 plus": {
-                "name": "MAME 078 Plus",
-                "core": "mame078plus_libretro.so"
-            },
-            "mame 139": {
-                "name": "MAME 139",
-                "core": "mame0139_libretro.so"
+                "core": "km_fbneo_xtreme_amped_libretro.so",
+                "config": "FinalBurn Neo"
             },
             "mame 2000": {
                 "name": "MAME 2000",
                 "core": "mame2000_libretro.so",
-                "extra": 1
+                "config": "MAME 2000"
             },
             "mame 2003": {
                 "name": "MAME 2003",
                 "core": "mame2003_libretro.so",
-                "extra": 1
+                "config": "MAME 2003 (0.78)"
             },
             "mame 2003-midway": {
                 "name": "MAME 2003-Midway",
-                "core": "mame2003_midway_libretro.so"
+                "core": "mame2003_midway_libretro.so",
+                "config": "MAME 2003 Midway"
             },
             "mame 2003-plus": {
                 "name": "MAME 2003-Plus",
-                "core": "mame2003_plus_libretro.so"
+                "core": "mame2003_plus_libretro.so",
+                "config": "MAME 2003-Plus"
             },
             "mame 2003-xtreme": {
                 "name": "MAME 2003-Xtreme",
-                "core": "km_mame2003_xtreme_amped_libretro.so"
+                "core": "km_mame2003_xtreme_amped_libretro.so",
+                "config": "MAME 2003-Xtreme"
             },
             "mame 2010": {
                 "name": "MAME 2010",
                 "core": "mame2010_libretro.so",
-                "extra": 1
+                "config": "MAME 2010"
             }
-        }
+        },
+        "namespace": "Arcade"
     },
     "Arduboy": {
-        "name": "Arduboy",
-        "namespace": "Fantasy Console",
         "catalogue": "Arduboy",
         "lookup": 0,
         "default": "ardens",
@@ -197,22 +265,24 @@
             "arduboy"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "ardens": {
                 "name": "Ardens",
                 "core": "ardens_libretro.so",
+                "config": "Ardens",
                 "bios_required": 0
             },
             "arduous": {
                 "name": "Arduous",
                 "core": "arduous_libretro.so",
+                "config": "arduous",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Fantasy Console"
     },
     "Atari 2600": {
-        "name": "Atari 2600",
-        "namespace": "Atari",
         "catalogue": "Atari 2600",
         "lookup": 0,
         "default": "stella 2014",
@@ -224,22 +294,35 @@
             "2600"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
+            "arqatr": {
+                "name": "arqATR",
+                "core": "arq_atr_libretro.so",
+                "config": "arqATR",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "stella": {
                 "name": "Stella",
                 "core": "stella_libretro.so",
+                "config": "Stella 2023",
                 "bios_required": 0
             },
             "stella 2014": {
                 "name": "Stella 2014",
                 "core": "stella2014_libretro.so",
+                "config": "Stella 2014",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Atari"
     },
     "Atari 5200": {
-        "name": "Atari 5200",
-        "namespace": "Atari",
         "catalogue": "Atari 5200",
         "lookup": 0,
         "default": "a5200",
@@ -271,22 +354,35 @@
                 "hash": "a3e8d617c95d08031fe1b20d541434b2"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "a5200": {
                 "name": "a5200",
                 "core": "a5200_libretro.so",
+                "config": "a5200",
                 "bios_required": 0
+            },
+            "arqatr": {
+                "name": "arqATR",
+                "core": "arq_atr_libretro.so",
+                "config": "arqATR",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
             },
             "atari 800": {
                 "name": "Atari 800",
                 "core": "atari800_libretro.so",
+                "config": "Atari800",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Atari"
     },
     "Atari 7800": {
-        "name": "Atari 7800",
-        "namespace": "Atari",
         "catalogue": "Atari 7800",
         "lookup": 0,
         "default": "prosystem",
@@ -302,17 +398,29 @@
                 "hash": "0763f1ffb006ddbe32e52d497ee848ae"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
+            "arqatr": {
+                "name": "arqATR",
+                "core": "arq_atr_libretro.so",
+                "config": "arqATR",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "prosystem": {
                 "name": "ProSystem",
                 "core": "prosystem_libretro.so",
+                "config": "ProSystem",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Atari"
     },
     "Atari 800": {
-        "name": "Atari 800",
-        "namespace": "Atari",
         "catalogue": "Atari 800",
         "lookup": 0,
         "default": "atari 800",
@@ -344,38 +452,49 @@
                 "hash": "a3e8d617c95d08031fe1b20d541434b2"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
+            "arqatr": {
+                "name": "arqATR",
+                "core": "arq_atr_libretro.so",
+                "config": "arqATR",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "atari 800": {
                 "name": "Atari 800",
                 "core": "atari800_libretro.so",
+                "config": "Atari800",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Atari"
     },
     "Atari Jaguar": {
-        "name": "Atari Jaguar",
-        "namespace": "Atari",
         "catalogue": "Atari Jaguar",
         "lookup": 0,
         "default": "virtual jaguar",
-        "governor": "performance",
         "friendly": [
             "atarijaguar",
             "jaguar"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "virtual jaguar": {
                 "name": "Virtual Jaguar",
                 "core": "virtualjaguar_libretro.so",
+                "config": "Virtual Jaguar",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Atari"
     },
     "Atari Lynx": {
-        "name": "Atari Lynx",
-        "namespace": "Atari",
         "catalogue": "Atari Lynx",
         "lookup": 0,
         "default": "handy",
@@ -389,22 +508,35 @@
                 "hash": "fcd403db69f54290b51035d82f835e7b"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
+            "arqatr": {
+                "name": "arqATR",
+                "core": "arq_atr_libretro.so",
+                "config": "arqATR",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "beetle lynx": {
                 "name": "Beetle Lynx",
                 "core": "mednafen_lynx_libretro.so",
+                "config": "Beetle Lynx",
                 "bios_required": 1
             },
             "handy": {
                 "name": "Handy",
                 "core": "handy_libretro.so",
+                "config": "Handy",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Atari"
     },
     "Atari ST-STE-TT-Falcon": {
-        "name": "Atari ST-STE-TT-Falcon",
-        "namespace": "Atari",
         "catalogue": "Atari ST-STE-TT-Falcon",
         "lookup": 0,
         "default": "hatari",
@@ -426,22 +558,24 @@
                 "hash": "c1c57ce48e8ee4135885cee9e63a68a2"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "hatari": {
                 "name": "Hatari",
                 "core": "hatari_libretro.so",
+                "config": "Hatari",
                 "bios_required": 1
             },
             "hatarib": {
                 "name": "HatariB",
                 "core": "hatarib_libretro.so",
+                "config": "hatarib",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Atari"
     },
     "Bandai WonderSwan Color": {
-        "name": "Bandai WonderSwan Color",
-        "namespace": "Portable Consoles",
         "catalogue": "Bandai WonderSwan Color",
         "lookup": 0,
         "default": "beetle cygne",
@@ -456,17 +590,18 @@
             "bandaiwonderswan"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "beetle cygne": {
                 "name": "Beetle Cygne",
                 "core": "mednafen_wswan_libretro.so",
+                "config": "Beetle WonderSwan",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Portable Consoles"
     },
     "BennuGD": {
-        "name": "BennuGD",
-        "namespace": "Game Engine",
         "catalogue": "BennuGD",
         "lookup": 0,
         "default": "bennugd",
@@ -475,42 +610,69 @@
             "BennuGD"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "bennugd": {
                 "name": "BennuGD",
-                "core": "bennugd_libretro.so"
+                "core": "bennugd_libretro.so",
+                "config": "BennuGD"
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "Book Reader": {
-        "name": "Book Reader",
-        "namespace": "Media",
         "catalogue": "Book Reader",
         "lookup": 0,
-        "default": "mreader landscape",
-        "runtime": "external",
+        "default": "chutney",
         "friendly": [
             "books",
-            "book"
+            "book",
+            "comics",
+            "comic",
+            "manuals",
+            "manual",
+            "documents"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
-            "mreader landscape": {
-                "name": "mReader Landscape",
-                "core": "ext-mreader-landscape",
-                "launcher": "mreader.sh"
-            },
-            "mreader portrait": {
-                "name": "mReader Portrait",
-                "core": "ext-mreader-portrait",
-                "launcher": "mreader.sh"
+            "chutney": {
+                "name": "Chutney",
+                "core": "ext-reader",
+                "launcher": "reader.sh"
             }
-        }
+        },
+        "namespace": "Media"
+    },
+    "CHIP-8": {
+        "catalogue": "CHIP-8",
+        "lookup": 0,
+        "default": "jaxe",
+        "friendly": [
+            "superchip",
+            "megachip8",
+            "chipeight",
+            "chip8"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "emux chip8": {
+                "name": "Emux CHIP-8",
+                "core": "emux_chip8_libretro.so",
+                "config": "emux (chip8)",
+                "bios_required": 0
+            },
+            "jaxe": {
+                "name": "JAXE",
+                "core": "jaxe_libretro.so",
+                "config": "JAXE",
+                "bios_required": 0
+            }
+        },
+        "namespace": "Fantasy Console"
     },
     "Cannonball": {
-        "name": "Cannonball",
-        "namespace": "Game Engine",
         "catalogue": "Cannonball",
         "lookup": 0,
         "default": "cannonball",
@@ -519,18 +681,18 @@
             "outrun"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "cannonball": {
                 "name": "Cannonball",
                 "core": "cannonball_libretro.so",
+                "config": "Cannonball",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "Cave Story": {
-        "name": "Cave Story",
-        "namespace": "Game Engine",
         "catalogue": "Cave Story",
         "lookup": 0,
         "default": "nxengine",
@@ -543,18 +705,19 @@
                 "hash": ""
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "nxengine": {
                 "name": "NXEngine",
                 "core": "nxengine_libretro.so",
+                "config": "NXEngine",
                 "launcher": "nxengine.sh",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Game Engine"
     },
     "ChaiLove": {
-        "name": "ChaiLove",
-        "namespace": "Game Engine",
         "catalogue": "ChaiLove",
         "lookup": 0,
         "default": "chailove",
@@ -562,44 +725,18 @@
             "chailove"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "chailove": {
                 "name": "ChaiLove",
                 "core": "chailove_libretro.so",
-                "bios_required": 0
-            }
-        }
-    },
-    "CHIP-8": {
-        "name": "CHIP-8",
-        "namespace": "Fantasy Console",
-        "catalogue": "CHIP-8",
-        "lookup": 0,
-        "default": "jaxe",
-        "friendly": [
-            "superchip",
-            "megachip8",
-            "chipeight",
-            "chip8"
-        ],
-        "bios": [],
-        "libretro": {
-            "emux chip8": {
-                "name": "Emux CHIP-8",
-                "core": "emux_chip8_libretro.so",
-                "bios_required": 0
-            },
-            "jaxe": {
-                "name": "JAXE",
-                "core": "jaxe_libretro.so",
+                "config": "ChaiLove",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "ColecoVision": {
-        "name": "ColecoVision",
-        "namespace": "Early Consoles",
         "catalogue": "ColecoVision",
         "lookup": 0,
         "default": "gearcoleco",
@@ -613,22 +750,24 @@
                 "hash": "2c66f5911e5b42b8ebe113403548eee7"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "bluemsx": {
                 "name": "blueMSX",
                 "core": "bluemsx_libretro.so",
+                "config": "blueMSX",
                 "bios_required": 1
             },
             "gearcoleco": {
                 "name": "Gearcoleco",
                 "core": "gearcoleco_libretro.so",
+                "config": "Gearcoleco",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Early Consoles"
     },
     "Commodore Amiga": {
-        "name": "Commodore Amiga",
-        "namespace": "Commodore",
         "catalogue": "Commodore Amiga",
         "lookup": 0,
         "default": "puae 2021",
@@ -685,38 +824,38 @@
             {
                 "file": "kick40060.CD32.ext",
                 "hash": "bb72565701b1b6faece07d68ea5da639"
-            },
-            {
-                "file": "kick40060.CD32",
-                "hash": "f2f241bf094168cfb9e7805dc2856433"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "puae": {
                 "name": "PUAE",
                 "core": "puae_libretro.so",
+                "config": "PUAE",
                 "bios_required": 1
             },
             "puae 2021": {
                 "name": "PUAE 2021",
                 "core": "puae2021_libretro.so",
+                "config": "PUAE 2021",
                 "bios_required": 1
             },
             "puae xtreme": {
                 "name": "PUAE Xtreme",
                 "core": "km_puae_xtreme_amped_2k24_libretro.so",
+                "config": "P-UAE Xtreme Amped 2K24",
                 "bios_required": 1
             },
             "uae4arm": {
                 "name": "UAE4ARM",
                 "core": "uae4arm_libretro.so",
+                "config": "uae4arm",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Commodore"
     },
     "Commodore C128": {
-        "name": "Commodore C128",
-        "namespace": "Commodore",
         "catalogue": "Commodore C128",
         "lookup": 0,
         "default": "vice x128",
@@ -725,18 +864,39 @@
             "commodore128",
             "c128"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "vice/JiffyDOS_C128.bin",
+                "hash": "cbbd1bbcb5e4fd8046b6030ab71fc021"
+            },
+            {
+                "file": "vice/JiffyDOS_C64.bin",
+                "hash": "be09394f0576cf81fa8bacf634daf9a2"
+            },
+            {
+                "file": "vice/JiffyDOS_1541-II.bin",
+                "hash": "1b1e985ea5325a1f46eb7fd9681707bf"
+            },
+            {
+                "file": "vice/JiffyDOS_1571_repl310654.bin",
+                "hash": "41c6cc528e9515ffd0ed9b180f8467c0"
+            },
+            {
+                "file": "vice/JiffyDOS_1581.bin",
+                "hash": "20b6885c6dc2d42c38754a365b043d71"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "vice x128": {
                 "name": "VICE x128",
-                "core": "vice_x128_libretro.so"
+                "core": "vice_x128_libretro.so",
+                "config": "VICE x128"
             }
         },
-        "extra": 1
+        "namespace": "Commodore"
     },
     "Commodore C64": {
-        "name": "Commodore C64",
-        "namespace": "Commodore",
         "catalogue": "Commodore C64",
         "lookup": 0,
         "default": "vice x64 fast",
@@ -746,35 +906,57 @@
             "commodore",
             "c64"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "vice/JiffyDOS_C64.bin",
+                "hash": "be09394f0576cf81fa8bacf634daf9a2"
+            },
+            {
+                "file": "vice/JiffyDOS_1541-II.bin",
+                "hash": "1b1e985ea5325a1f46eb7fd9681707bf"
+            },
+            {
+                "file": "vice/JiffyDOS_1571_repl310654.bin",
+                "hash": "41c6cc528e9515ffd0ed9b180f8467c0"
+            },
+            {
+                "file": "vice/JiffyDOS_1581.bin",
+                "hash": "20b6885c6dc2d42c38754a365b043d71"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "frodo": {
                 "name": "Frodo",
                 "core": "frodo_libretro.so",
+                "config": "Frodo",
                 "bios_required": 0
-            },
-            "vice x64 fast": {
-                "name": "VICE x64 fast",
-                "core": "vice_x64_libretro.so"
             },
             "vice x64dtv": {
                 "name": "VICE x64 DTV",
                 "core": "vice_x64dtv_libretro.so",
+                "config": "VICE x64dtv",
                 "bios_required": 0
+            },
+            "vice x64 fast": {
+                "name": "VICE x64 fast",
+                "core": "vice_x64_libretro.so",
+                "config": "VICE x64"
             },
             "vice x64sc accurate": {
                 "name": "VICE x64sc accurate",
-                "core": "vice_x64sc_libretro.so"
+                "core": "vice_x64sc_libretro.so",
+                "config": "VICE x64sc"
             },
             "vice xscpu64": {
                 "name": "VICE xscpu64",
-                "core": "vice_xscpu64_libretro.so"
+                "core": "vice_xscpu64_libretro.so",
+                "config": "VICE xscpu64"
             }
-        }
+        },
+        "namespace": "Commodore"
     },
     "Commodore CBM-II": {
-        "name": "Commodore CBM-II",
-        "namespace": "Commodore",
         "catalogue": "Commodore CBM-II",
         "lookup": 0,
         "default": "vice xcbm2",
@@ -783,21 +965,22 @@
             "cbmii"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vice xcbm2": {
                 "name": "VICE xcbm2",
-                "core": "vice_xcbm2_libretro.so"
+                "core": "vice_xcbm2_libretro.so",
+                "config": "VICE xcbm2"
             },
             "vice xcmb5x0": {
                 "name": "VICE xcmb5x0",
-                "core": "vice_xcbm5x0_libretro.so"
+                "core": "vice_xcbm5x0_libretro.so",
+                "config": "VICE xcbm5x0"
             }
         },
-        "extra": 1
+        "namespace": "Commodore"
     },
     "Commodore PET": {
-        "name": "Commodore PET",
-        "namespace": "Commodore",
         "catalogue": "Commodore PET",
         "lookup": 0,
         "default": "vice xpet",
@@ -806,17 +989,17 @@
             "commodorepet"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vice xpet": {
                 "name": "VICE xpet",
-                "core": "vice_xpet_libretro.so"
+                "core": "vice_xpet_libretro.so",
+                "config": "VICE xpet"
             }
         },
-        "extra": 1
+        "namespace": "Commodore"
     },
     "Commodore Plus-4": {
-        "name": "Commodore Plus-4",
-        "namespace": "Commodore",
         "catalogue": "Commodore Plus-4",
         "lookup": 0,
         "default": "vice xplus4",
@@ -825,18 +1008,18 @@
             "plus4"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vice xplus4": {
                 "name": "VICE xplus4",
                 "core": "vice_xplus4_libretro.so",
+                "config": "VICE xplus4",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Commodore"
     },
     "Commodore VIC-20": {
-        "name": "Commodore VIC-20",
-        "namespace": "Commodore",
         "catalogue": "Commodore VIC-20",
         "lookup": 0,
         "default": "vice xvic",
@@ -845,26 +1028,26 @@
             "commodorevic20"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vice xvic": {
                 "name": "VICE xvic",
-                "core": "vice_xvic_libretro.so"
+                "core": "vice_xvic_libretro.so",
+                "config": "VICE xvic"
             }
         },
-        "extra": 1
+        "namespace": "Commodore"
     },
     "Crisp Game Lib": {
-        "name": "Crisp Game Lib",
-        "namespace": "Game Engine",
         "catalogue": "Crisp Game Lib Portable",
         "lookup": 0,
         "default": "crisp game lib",
-        "runtime": "external",
         "friendly": [
             "cglpsdl2",
             "crisp"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
             "crisp game lib": {
                 "name": "Crisp Game Lib",
@@ -872,11 +1055,9 @@
                 "launcher": "crisp.sh"
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "Discrete Integrated Circuit Emulator": {
-        "name": "Discrete Integrated Circuit Emulator",
-        "namespace": "Arcade",
         "catalogue": "Discrete Integrated Circuit Emulator",
         "lookup": 0,
         "default": "dice",
@@ -884,17 +1065,17 @@
             "dice"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "dice": {
                 "name": "Dice",
-                "core": "dice_libretro.so"
+                "core": "dice_libretro.so",
+                "config": "dice"
             }
         },
-        "extra": 1
+        "namespace": "Arcade"
     },
     "Doom": {
-        "name": "Doom",
-        "namespace": "Game Engine",
         "catalogue": "Doom",
         "lookup": 0,
         "default": "prboom",
@@ -903,58 +1084,18 @@
             "doom"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "prboom": {
                 "name": "PrBoom",
                 "core": "prboom_libretro.so",
+                "config": "PrBoom",
                 "launcher": "prboom.sh"
             }
-        }
-    },
-    "Dragon and Tandy": {
-        "name": "Dragon and Tandy 8-bit",
-        "namespace": "Computer",
-        "catalogue": "Dragon and Tandy",
-        "lookup": 0,
-        "default": "xroar",
-        "runtime": "external",
-        "friendly": [
-            "coco",
-            "dragon",
-            "dragon32",
-            "dragon64"
-        ],
-        "bios": [],
-        "external": {
-            "coco 3": {
-                "name": "CoCo 3",
-                "core": "coco3",
-                "launcher": "xroar.sh",
-                "bios_required": 1
-            },
-            "dragon 32": {
-                "name": "Dragon 32",
-                "core": "dragon32",
-                "launcher": "xroar.sh",
-                "bios_required": 1
-            },
-            "dragon 64": {
-                "name": "Dragon 64",
-                "core": "dragon64",
-                "launcher": "xroar.sh",
-                "bios_required": 1
-            },
-            "xroar": {
-                "name": "XRoar",
-                "core": "xroar",
-                "launcher": "xroar.sh",
-                "bios_required": 1
-            }
-        }
+        },
+        "namespace": "Game Engine"
     },
     "Elektronika BK": {
-        "name": "Elektronika BK",
-        "namespace": "Computer",
         "catalogue": "Elektronika BK",
         "lookup": 0,
         "default": "bk",
@@ -963,19 +1104,52 @@
             "elektronika",
             "bk"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "bk/B11M_BOS.ROM",
+                "hash": "fe4627d1e3a1535874085050733263e7"
+            },
+            {
+                "file": "bk/B11M_EXT.ROM",
+                "hash": "dc52f365d56fa1951f5d35b1101b9e3f"
+            },
+            {
+                "file": "bk/BAS11M_0.ROM",
+                "hash": "946f6f23ded03c0e26187f0b3ca75993"
+            },
+            {
+                "file": "bk/BAS11M_1.ROM",
+                "hash": "1e6637f32aa7d1de03510030cac40bcf"
+            },
+            {
+                "file": "bk/DISK_327.ROM",
+                "hash": "5015228eeeb238e65da8edcd1b6dfac7"
+            },
+            {
+                "file": "bk/BASIC10.ROM",
+                "hash": "3fa774326d75410a065659aea80252f0"
+            },
+            {
+                "file": "bk/FOCAL10.ROM",
+                "hash": "5737f972e8638831ab71e9139abae052"
+            },
+            {
+                "file": "bk/MONIT10.ROM",
+                "hash": "95f8c41c6abf7640e35a6a03cecebd01"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "bk": {
                 "name": "BK",
                 "core": "bk_libretro.so",
+                "config": "bk",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Computer"
     },
     "Enterprise 128": {
-        "name": "Enterprise 128",
-        "namespace": "Computer",
         "catalogue": "Enterprise 128",
         "lookup": 0,
         "default": "ep128emu",
@@ -984,19 +1158,68 @@
             "enterprise",
             "ep128"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "ep128emu/roms/exos21.rom",
+                "hash": "f36f24cbb87745fbd2714e4df881db09"
+            },
+            {
+                "file": "ep128emu/roms/basic21.rom",
+                "hash": "e972fe42b398c9ff1d93ff014786aec6"
+            },
+            {
+                "file": "ep128emu/roms/exdos13.rom",
+                "hash": "ddff70c014d1958dc75378b6c9aab6f8"
+            },
+            {
+                "file": "ep128emu/roms/exos20.rom",
+                "hash": "5ad3baaad3b5156d6b60b34229a676fb"
+            },
+            {
+                "file": "ep128emu/roms/basic20.rom",
+                "hash": "8e18edce4a7acb2c33cc0ab18f988482"
+            },
+            {
+                "file": "ep128emu/roms/epfileio.rom",
+                "hash": "a68ebcbc73a4d2178d755b7755bf18fe"
+            },
+            {
+                "file": "ep128emu/roms/exos24uk.rom",
+                "hash": "55af78f877a21ca45eb2df68a74fcc60"
+            },
+            {
+                "file": "ep128emu/roms/hun.rom",
+                "hash": "22167938f142c222f40992839aa21a06"
+            },
+            {
+                "file": "ep128emu/roms/epd19hft.rom",
+                "hash": "12cfc9c7e48c8a16c2e09edbd926d467"
+            },
+            {
+                "file": "ep128emu/roms/zt19hfnt.rom",
+                "hash": "653daaf7b9b29c2c4e577f489580f247"
+            },
+            {
+                "file": "ep128emu/roms/brd.rom",
+                "hash": "6af0402906944fd134004b85097c8524"
+            },
+            {
+                "file": "ep128emu/roms/zt19uk.rom",
+                "hash": "228540b6be83ae2acd7569c8ff0f91d0"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "ep128emu": {
                 "name": "ep128emu",
                 "core": "ep128emu_core_libretro.so",
+                "config": "ep128emu",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Computer"
     },
     "Epoch Super Cassette Vision": {
-        "name": "Epoch Super Cassette Vision",
-        "namespace": "Early Consoles",
         "catalogue": "Epoch Super Cassette Vision",
         "lookup": 0,
         "default": "emuscv",
@@ -1011,22 +1234,21 @@
                 "hash": "635a978fd40db9a18ee44eff449fc126"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "emuscv": {
                 "name": "EmuSCV",
                 "core": "emuscv_libretro.so",
+                "config": "Libretro-EmuSCV",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Early Consoles"
     },
     "External - Ports": {
-        "name": "External - Ports",
-        "namespace": "Ports",
         "catalogue": "External - Ports",
         "lookup": 0,
         "default": "external",
-        "runtime": "external",
         "friendly": [
             "scripts",
             "script",
@@ -1039,16 +1261,17 @@
             "app"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
-            "external": {
-                "name": "External",
-                "core": "external",
-                "launcher": "general.sh"
-            },
             "frotz": {
                 "name": "Frotz",
                 "core": "ext-frotz",
                 "launcher": "frotz.sh"
+            },
+            "external": {
+                "name": "PortMaster",
+                "core": "external",
+                "launcher": "general.sh"
             },
             "portoverlay": {
                 "name": "PortOverlay",
@@ -1060,11 +1283,10 @@
                 "core": "ext-terminal",
                 "launcher": "terminal.sh"
             }
-        }
+        },
+        "namespace": "Ports"
     },
     "Fairchild Channel F": {
-        "name": "Fairchild Channel F",
-        "namespace": "Early Consoles",
         "catalogue": "Fairchild Channel F",
         "lookup": 0,
         "default": "freechaf",
@@ -1087,82 +1309,18 @@
                 "hash": "95d339631d867c8f1d15a5f2ec26069d"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "freechaf": {
                 "name": "FreeChaF",
-                "core": "freechaf_libretro.so"
-            },
-            "press f": {
-                "name": "Press F",
-                "core": "press_f_libretro.so",
-                "bios_required": 0
+                "core": "freechaf_libretro.so",
+                "config": "FreeChaF",
+                "bios_required": 1
             }
         },
-        "extra": 1
-    },
-    "Galaksija Retro Computer": {
-        "name": "Galaksija Retro Computer",
-        "namespace": "Computer",
-        "catalogue": "Galaksija Retro Computer",
-        "lookup": 0,
-        "default": "galaksija",
-        "friendly": [
-            "galaksija",
-            "galretro",
-            "retcom"
-        ],
-        "bios": [],
-        "libretro": {
-            "galaksija": {
-                "name": "Galaksija",
-                "core": "galaksija_libretro.so"
-            }
-        },
-        "extra": 1
-    },
-    "Game Music": {
-        "name": "Game Music",
-        "namespace": "Media",
-        "catalogue": "Game Music",
-        "lookup": 0,
-        "default": "gme",
-        "friendly": [
-            "gamemusic",
-            "gme",
-            "chiptune"
-        ],
-        "bios": [],
-        "libretro": {
-            "gme": {
-                "name": "Game Music Emu",
-                "core": "gme_libretro.so",
-                "bios_required": 0
-            }
-        },
-        "extra": 1
-    },
-    "Game Tank": {
-        "name": "Game Tank",
-        "namespace": "Fantasy Console",
-        "catalogue": "Game Tank",
-        "lookup": 0,
-        "default": "game tank",
-        "friendly": [
-            "libgametank",
-            "gametank"
-        ],
-        "bios": [],
-        "libretro": {
-            "game tank": {
-                "name": "Game Tank",
-                "core": "libgametank_libretro.so"
-            }
-        },
-        "extra": 1
+        "namespace": "Early Consoles"
     },
     "GCE Vectrex": {
-        "name": "GCE Vectrex",
-        "namespace": "Early Consoles",
         "catalogue": "GCE Vectrex",
         "lookup": 0,
         "default": "vecx",
@@ -1172,20 +1330,93 @@
             "gce"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vecx": {
                 "name": "vecx",
-                "core": "vecx_libretro.so"
+                "core": "vecx_libretro.so",
+                "config": "VecX"
             }
         },
-        "extra": 1
+        "namespace": "Early Consoles"
+    },
+    "Galaksija Retro Computer": {
+        "catalogue": "Galaksija Retro Computer",
+        "lookup": 0,
+        "default": "galaksija",
+        "friendly": [
+            "galaksija",
+            "galretro",
+            "retcom"
+        ],
+        "bios": [
+            {
+                "file": "galaksija/CHRGEN.BIN",
+                "hash": "ecae5c55d75a2fe0871d0ebd95663628"
+            },
+            {
+                "file": "galaksija/ROM1.BIN",
+                "hash": "c7ce14d6a81062db862f3ce5afedcfb6"
+            },
+            {
+                "file": "galaksija/ROM2.BIN",
+                "hash": "b406d05922dac2eaf3c2e68157b1b468"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "galaksija": {
+                "name": "Galaksija",
+                "core": "galaksija_libretro.so",
+                "config": "galaksija"
+            }
+        },
+        "namespace": "Computer"
+    },
+    "Game Music": {
+        "catalogue": "Game Music",
+        "lookup": 0,
+        "default": "gme",
+        "friendly": [
+            "gamemusic",
+            "gme",
+            "chiptune"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "gme": {
+                "name": "Game Music Emu",
+                "core": "gme_libretro.so",
+                "config": "Game Music Emulator",
+                "bios_required": 0
+            }
+        },
+        "namespace": "Media"
+    },
+    "Game Tank": {
+        "catalogue": "Game Tank",
+        "lookup": 0,
+        "default": "game tank",
+        "friendly": [
+            "libgametank",
+            "gametank"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "game tank": {
+                "name": "Game Tank",
+                "core": "gametank_libretro.so",
+                "config": "GameTank Rust!"
+            }
+        },
+        "namespace": "Fantasy Console"
     },
     "Handheld Electronic - Game and Watch": {
-        "name": "Handheld Electronic - Game and Watch",
-        "namespace": "Nintendo",
         "catalogue": "Handheld Electronic - Game and Watch",
         "lookup": 0,
-        "default": "handheld electronic",
+        "default": "lcd lab",
         "friendly": [
             "nintendogw",
             "nintendogameandwatch",
@@ -1196,16 +1427,22 @@
             "gw"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "handheld electronic": {
                 "name": "Handheld Electronic",
-                "core": "gw_libretro.so"
+                "core": "gw_libretro.so",
+                "config": "Game & Watch"
+            },
+            "lcd lab": {
+                "name": "LCD Lab",
+                "core": "lcd_libretro.so",
+                "config": "LCD Lab"
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Java J2ME": {
-        "name": "Java J2ME",
-        "namespace": "Mobile",
         "catalogue": "Java J2ME",
         "lookup": 0,
         "default": "freej2me",
@@ -1214,23 +1451,18 @@
             "mobile",
             "j2me"
         ],
-        "bios": [
-            {
-                "file": "freej2me-lr.jar",
-                "hash": ""
-            }
-        ],
+        "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "freej2me": {
                 "name": "FreeJ2ME",
-                "core": "freej2me_libretro.so"
+                "core": "freej2me_libretro.so",
+                "config": "FreeJ2ME-Plus"
             }
         },
-        "extra": 0
+        "namespace": "Mobile"
     },
     "Karaoke": {
-        "name": "Karaoke",
-        "namespace": "Media",
         "catalogue": "Karaoke",
         "lookup": 0,
         "default": "pocketcdg",
@@ -1239,17 +1471,17 @@
             "pocketcdg"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "pocketcdg": {
                 "name": "PocketCDG",
-                "core": "pocketcdg_libretro.so"
+                "core": "pocketcdg_libretro.so",
+                "config": "pocketcdg"
             }
         },
-        "extra": 1
+        "namespace": "Media"
     },
     "LowRes NX": {
-        "name": "LowRes NX",
-        "namespace": "Fantasy Console",
         "catalogue": "LowRes NX",
         "lookup": 0,
         "default": "lowres nx",
@@ -1257,17 +1489,17 @@
             "lowresnx"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "lowres nx": {
                 "name": "LowRes NX",
-                "core": "lowresnx_libretro.so"
+                "core": "lowresnx_libretro.so",
+                "config": "LowRes NX"
             }
         },
-        "extra": 1
+        "namespace": "Fantasy Console"
     },
     "Lua Engine": {
-        "name": "Lua Engine",
-        "namespace": "Game Engine",
         "catalogue": "Lua Engine",
         "lookup": 0,
         "default": "lutro",
@@ -1276,17 +1508,17 @@
             "lua"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "lutro": {
                 "name": "Lutro",
-                "core": "lutro_libretro.so"
+                "core": "lutro_libretro.so",
+                "config": "lutro"
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "Magnavox Odyssey - VideoPac": {
-        "name": "Magnavox Odyssey - VideoPac",
-        "namespace": "Early Consoles",
         "catalogue": "Magnavox Odyssey - VideoPac",
         "lookup": 0,
         "default": "odyssey2",
@@ -1317,18 +1549,18 @@
                 "hash": ""
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "odyssey2": {
                 "name": "Odyssey2",
                 "core": "o2em_libretro.so",
+                "config": "O2EM",
                 "bios_required": 1
             }
         },
-        "extra": 1
+        "namespace": "Early Consoles"
     },
     "Mattel Intellivision": {
-        "name": "Mattel Intellivision",
-        "namespace": "Early Consoles",
         "catalogue": "Mattel Intellivision",
         "lookup": 0,
         "default": "freeintv",
@@ -1347,22 +1579,21 @@
                 "hash": "0cd5946c6473e42e8e4c2137785e427f"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "freeintv": {
                 "name": "FreeIntv",
                 "core": "freeintv_libretro.so",
+                "config": "FreeIntv",
                 "bios_required": 1
             }
         },
-        "extra": 1
+        "namespace": "Early Consoles"
     },
     "Media Player": {
-        "name": "Media Player",
-        "namespace": "Media",
         "catalogue": "Media Player",
         "lookup": 0,
         "default": "wasabi",
-        "runtime": "external",
         "friendly": [
             "video",
             "videos",
@@ -1375,29 +1606,27 @@
             "iptv"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
-            "wasabi": {
-                "name": "Wasabi",
-                "core": "ext-video",
-                "launcher": "video.sh"
-            },
             "ffplay": {
                 "name": "FFPlay",
                 "core": "ext-ffplay",
-                "launcher": "ffplay.sh",
-                "extra": 1
+                "launcher": "ffplay.sh"
             },
             "mpv": {
                 "name": "MPV",
                 "core": "ext-mpv-general",
-                "launcher": "mpv.sh",
-                "extra": 1
+                "launcher": "mpv.sh"
+            },
+            "wasabi": {
+                "name": "Wasabi",
+                "core": "ext-video",
+                "launcher": "video.sh"
             }
-        }
+        },
+        "namespace": "Media"
     },
     "Mega Duck - Cougar Boy": {
-        "name": "Mega Duck - Cougar Boy",
-        "namespace": "Portable Consoles",
         "catalogue": "Mega Duck - Cougar Boy",
         "lookup": 0,
         "default": "sameduck",
@@ -1406,18 +1635,38 @@
             "cougarboy"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "sameduck": {
                 "name": "SameDuck",
                 "core": "sameduck_libretro.so",
+                "config": "SameDuck",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Portable Consoles"
+    },
+    "MicroW8": {
+        "catalogue": "MicroW8",
+        "lookup": 0,
+        "default": "uw8",
+        "friendly": [
+            "microw8",
+            "uw8"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "uw8": {
+                "name": "MicroW8",
+                "core": "uw8_libretro.so",
+                "config": "uw8",
+                "bios_required": 0
+            }
+        },
+        "namespace": "Fantasy Console"
     },
     "Microsoft MSX": {
-        "name": "Microsoft MSX",
-        "namespace": "Computer",
         "catalogue": "Microsoft MSX",
         "lookup": 0,
         "default": "bluemsx",
@@ -1447,42 +1696,48 @@
             {
                 "file": "MSX2PEXT.ROM",
                 "hash": "7c8243c71d8f143b2531f01afa6a05dc"
+            },
+            {
+                "file": "Machines/Shared Roms/MSX.rom",
+                "hash": "364a1a579fe5cb8dba54519bcfcdac0d"
+            },
+            {
+                "file": "DISK.ROM",
+                "hash": "80dcd1ad1a4cf65d64b7ba10504e8190"
+            },
+            {
+                "file": "FMPAC.ROM",
+                "hash": "6f69cc8b5ed761b03afd78000dfb0e19"
+            },
+            {
+                "file": "MSXDOS2.ROM",
+                "hash": "6418d091cd6907bbcf940324339e43bb"
+            },
+            {
+                "file": "PAINTER.ROM",
+                "hash": "403cdea1cbd2bb24fae506941f8f655e"
+            },
+            {
+                "file": "KANJI.ROM",
+                "hash": "febe8782b466d7c3b16de6d104826b34"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "bluemsx": {
                 "name": "blueMSX",
-                "core": "bluemsx_libretro.so"
+                "core": "bluemsx_libretro.so",
+                "config": "blueMSX"
             },
             "fmsx": {
                 "name": "fMSX",
-                "core": "fmsx_libretro.so"
-            }
-        }
-    },
-    "MicroW8": {
-        "name": "MicroW8",
-        "namespace": "Fantasy Console",
-        "catalogue": "MicroW8",
-        "lookup": 0,
-        "default": "uw8",
-        "friendly": [
-            "microw8",
-            "uw8"
-        ],
-        "bios": [],
-        "libretro": {
-            "uw8": {
-                "name": "MicroW8",
-                "core": "uw8_libretro.so",
-                "bios_required": 0
+                "core": "fmsx_libretro.so",
+                "config": "fMSX"
             }
         },
-        "extra": 1
+        "namespace": "Computer"
     },
     "NEC PC Engine": {
-        "name": "NEC PC Engine",
-        "namespace": "NEC",
         "catalogue": "NEC PC Engine",
         "lookup": 0,
         "default": "beetle pce fast",
@@ -1503,23 +1758,42 @@
             "necpcengine",
             "necpce"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "syscard3.pce",
+                "hash": "38179df8f4ac870017db21ebcbf53114"
+            },
+            {
+                "file": "syscard2.pce",
+                "hash": "3cdd6614a918616bfc41c862e889dd79"
+            },
+            {
+                "file": "syscard1.pce",
+                "hash": "2b7ccb3d86baa18f6402c176f3065082"
+            },
+            {
+                "file": "gexpress.pce",
+                "hash": "6d2cb14fc3e1f65ceb135633d1694122"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "beetle pce": {
                 "name": "Beetle PCE",
                 "core": "mednafen_pce_libretro.so",
+                "config": "Beetle PCE",
                 "bios_required": 0
             },
             "beetle pce fast": {
                 "name": "Beetle PCE Fast",
                 "core": "mednafen_pce_fast_libretro.so",
+                "config": "Beetle PCE Fast",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "NEC"
     },
     "NEC PC Engine CD": {
-        "name": "NEC PC Engine CD",
-        "namespace": "NEC",
         "catalogue": "NEC PC Engine CD",
         "lookup": 0,
         "default": "beetle pce fast",
@@ -1537,24 +1811,38 @@
             {
                 "file": "syscard3.pce",
                 "hash": "38179df8f4ac870017db21ebcbf53114"
+            },
+            {
+                "file": "syscard2.pce",
+                "hash": "3cdd6614a918616bfc41c862e889dd79"
+            },
+            {
+                "file": "syscard1.pce",
+                "hash": "2b7ccb3d86baa18f6402c176f3065082"
+            },
+            {
+                "file": "gexpress.pce",
+                "hash": "6d2cb14fc3e1f65ceb135633d1694122"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "beetle pce": {
                 "name": "Beetle PCE",
                 "core": "mednafen_pce_libretro.so",
+                "config": "Beetle PCE",
                 "bios_required": 1
             },
             "beetle pce fast": {
                 "name": "Beetle PCE Fast",
                 "core": "mednafen_pce_fast_libretro.so",
+                "config": "Beetle PCE Fast",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "NEC"
     },
     "NEC PC Engine SuperGrafx": {
-        "name": "NEC PC Engine SuperGrafx",
-        "namespace": "NEC",
         "catalogue": "NEC PC Engine SuperGrafx",
         "lookup": 0,
         "default": "beetle supergrafx",
@@ -1564,25 +1852,45 @@
             "necsupergrafx",
             "necsgfx"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "syscard3.pce",
+                "hash": "38179df8f4ac870017db21ebcbf53114"
+            },
+            {
+                "file": "syscard2.pce",
+                "hash": "3cdd6614a918616bfc41c862e889dd79"
+            },
+            {
+                "file": "syscard1.pce",
+                "hash": "2b7ccb3d86baa18f6402c176f3065082"
+            },
+            {
+                "file": "gexpress.pce",
+                "hash": "6d2cb14fc3e1f65ceb135633d1694122"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "beetle pce": {
                 "name": "Beetle PCE",
-                "core": "mednafen_pce_libretro.so"
+                "core": "mednafen_pce_libretro.so",
+                "config": "Beetle PCE"
             },
             "beetle supergrafx": {
                 "name": "Beetle SuperGrafx",
-                "core": "mednafen_supergrafx_libretro.so"
+                "core": "mednafen_supergrafx_libretro.so",
+                "config": "Beetle SuperGrafx"
             },
             "geargrafx": {
                 "name": "Geargrafx",
-                "core": "geargrafx_libretro.so"
+                "core": "geargrafx_libretro.so",
+                "config": "Geargrafx"
             }
-        }
+        },
+        "namespace": "NEC"
     },
     "NEC PC-8000 - PC-8800 Series": {
-        "name": "NEC PC-8000 - PC-8800 Series",
-        "namespace": "NEC",
         "catalogue": "NEC PC-8000 - PC-8800 Series",
         "lookup": 0,
         "default": "quasi8800",
@@ -1614,18 +1922,35 @@
             {
                 "file": "quasi88/disk.rom",
                 "hash": ""
+            },
+            {
+                "file": "quasi88/n88n.rom",
+                "hash": "2ff07b8769367321128e03924af668a0"
+            },
+            {
+                "file": "quasi88/n88knj1.rom",
+                "hash": "d81c6d5d7ad1a4bbbd6ae22a01257603"
+            },
+            {
+                "file": "quasi88/n88knj2.rom",
+                "hash": "898a3b7b6c3326e8b2069765bca2b944"
+            },
+            {
+                "file": "quasi88/n88jisho.rom",
+                "hash": "2e548679423370262f36cbde38a22789"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "quasi8800": {
                 "name": "Quasi 8800",
-                "core": "quasi88_libretro.so"
+                "core": "quasi88_libretro.so",
+                "config": "QUASI88"
             }
-        }
+        },
+        "namespace": "NEC"
     },
     "NEC PC-FX": {
-        "name": "NEC PC-FX",
-        "namespace": "NEC",
         "catalogue": "NEC PC-FX",
         "lookup": 0,
         "default": "beetle pc-fx",
@@ -1639,21 +1964,18 @@
                 "hash": "08e36edbea28a017f79f8d4f7ff9b6d7"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "beetle pc-fx": {
                 "name": "Beetle PC-FX",
-                "core": "mednafen_pcfx_libretro.so"
-            },
-            "pcfx": {
-                "name": "PC-FX",
-                "core": "pcfx_libretro.so",
-                "bios_required": 0
+                "core": "mednafen_pcfx_libretro.so",
+                "config": "Beetle PC-FX",
+                "bios_required": 1
             }
-        }
+        },
+        "namespace": "NEC"
     },
     "NEC PC98": {
-        "name": "NEC PC98",
-        "namespace": "NEC",
         "catalogue": "NEC PC98",
         "lookup": 0,
         "default": "neko project ii kai",
@@ -1677,33 +1999,62 @@
             {
                 "file": "np2kai/sound.rom",
                 "hash": ""
+            },
+            {
+                "file": "np2kai/font.bmp",
+                "hash": "7da1e5b7c482d4108d22a5b09631d967"
+            },
+            {
+                "file": "np2kai/2608_BD.WAV",
+                "hash": "d94546e70f17fd899be8df3544ab6cbb"
+            },
+            {
+                "file": "np2kai/2608_SD.WAV",
+                "hash": "d71004351c8bbfdad53b18222c061d49"
+            },
+            {
+                "file": "np2kai/2608_TOP.WAV",
+                "hash": "593cff6597ab9380d822b8f824fd2c28"
+            },
+            {
+                "file": "np2kai/2608_HH.WAV",
+                "hash": "08c54a0c1f774a5538a848a6665a34b4"
+            },
+            {
+                "file": "np2kai/2608_TOM.WAV",
+                "hash": "96a4ead13f364734f79b0c58af2f0e1f"
+            },
+            {
+                "file": "np2kai/2608_RIM.WAV",
+                "hash": "465ea0768b27da404aec45dfc501404b"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "neko project ii": {
                 "name": "Neko Project II",
-                "core": "nekop2_libretro.so"
+                "core": "nekop2_libretro.so",
+                "config": "Neko Project II"
             },
             "neko project ii kai": {
                 "name": "Neko Project II Kai",
-                "core": "np2kai_libretro.so"
+                "core": "np2kai_libretro.so",
+                "config": "Neko Project II kai"
             }
-        }
+        },
+        "namespace": "NEC"
     },
     "Nintendo 3DS": {
-        "name": "Nintendo 3DS",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo 3DS",
         "lookup": 0,
         "default": "azahar - standalone",
-        "runtime": "external",
-        "governor": "performance",
         "friendly": [
             "nintendo3ds",
             "n3ds",
             "3ds"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
             "azahar - standalone": {
                 "name": "Azahar - Standalone",
@@ -1715,16 +2066,13 @@
                     ]
                 }
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo DS": {
-        "name": "Nintendo DS",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo DS",
         "lookup": 0,
         "default": "drastic - standalone",
-        "runtime": "external",
-        "governor": "performance",
         "friendly": [
             "nintendonintendodsi",
             "nintendodsi",
@@ -1746,23 +2094,40 @@
             {
                 "file": "firmware.bin",
                 "hash": ""
+            },
+            {
+                "file": "dsi_bios7.bin",
+                "hash": "559dae4ea78eb9d67702c56c1d791e81"
+            },
+            {
+                "file": "dsi_bios9.bin",
+                "hash": "87b665fce118f76251271c3732532777"
+            },
+            {
+                "file": "dsi_firmware.bin",
+                "hash": ""
+            },
+            {
+                "file": "dsi_nand.bin",
+                "hash": ""
             }
         ],
+        "runtime": "external",
         "libretro": {
             "desmume 2015": {
                 "name": "DeSmuME 2015",
                 "core": "desmume2015_libretro.so",
-                "extra": 1
+                "config": "DeSmuME 2015"
             },
             "melonds": {
                 "name": "melonDS",
                 "core": "melonds_libretro.so",
-                "extra": 1
+                "config": "melonDS"
             },
             "melonds-ds": {
                 "name": "melonDS-DS",
                 "core": "melondsds_libretro.so",
-                "extra": 1
+                "config": "melonDS DS"
             }
         },
         "external": {
@@ -1774,14 +2139,12 @@
             "drastic legacy - standalone": {
                 "name": "Drastic Legacy - Standalone",
                 "core": "ext-drastic-legacy",
-                "launcher": "drastic-legacy.sh",
-                "extra": 1
+                "launcher": "drastic-legacy.sh"
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo Famicom Disk System": {
-        "name": "Nintendo Famicom Disk System",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo Famicom Disk System",
         "lookup": 0,
         "default": "fceumm",
@@ -1798,28 +2161,30 @@
                 "hash": "ca30b50f880eb660a320674ed365ef7a"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "fceumm": {
                 "name": "FCEUmm",
                 "core": "fceumm_libretro.so",
+                "config": "FCEUmm",
                 "bios_required": 1
             },
             "mesen": {
                 "name": "Mesen",
                 "core": "mesen_libretro.so",
-                "bios_required": 1,
-                "extra": 1
+                "config": "Mesen",
+                "bios_required": 1
             },
             "nestopia": {
                 "name": "Nestopia",
                 "core": "nestopia_libretro.so",
+                "config": "Nestopia",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo Game Boy": {
-        "name": "Nintendo Game Boy",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo Game Boy",
         "lookup": 0,
         "default": "gambatte",
@@ -1834,55 +2199,72 @@
             "gameboy",
             "dmg"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "gb_bios.bin",
+                "hash": "32fbbd84168d3482956eb3c5051637f5"
+            },
+            {
+                "file": "dmg_boot.bin",
+                "hash": "32fbbd84168d3482956eb3c5051637f5"
+            },
+            {
+                "file": "sgb_bios.bin",
+                "hash": "d574d4f9c12f305074798f54c091a8b4"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "doublecherrygb": {
                 "name": "DoubleCherryGB",
                 "core": "DoubleCherryGB_libretro.so",
-                "extra": 1
+                "config": "DoubleCherryGB"
             },
             "emux gb": {
                 "name": "Emux GB",
                 "core": "emux_gb_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "emux (gb)",
+                "bios_required": 0
             },
             "fixgb": {
                 "name": "FixGB",
                 "core": "fixgb_libretro.so",
-                "extra": 1
+                "config": "fixGB"
             },
             "gambatte": {
                 "name": "Gambatte",
-                "core": "gambatte_libretro.so"
+                "core": "gambatte_libretro.so",
+                "config": "Gambatte"
             },
             "gearboy": {
                 "name": "Gearboy",
-                "core": "gearboy_libretro.so"
+                "core": "gearboy_libretro.so",
+                "config": "Gearboy"
             },
             "mgba": {
                 "name": "mGBA",
-                "core": "mgba_libretro.so"
+                "core": "mgba_libretro.so",
+                "config": "mGBA"
             },
             "sameboy": {
                 "name": "SameBoy",
-                "core": "sameboy_libretro.so"
+                "core": "sameboy_libretro.so",
+                "config": "SameBoy"
             },
             "tgb dual": {
                 "name": "TGB Dual",
                 "core": "tgbdual_libretro.so",
-                "extra": 1
+                "config": "TGB Dual"
             },
             "vba-m": {
                 "name": "VBA-M",
                 "core": "vbam_libretro.so",
-                "extra": 1
+                "config": "VBA-M"
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo Game Boy Advance": {
-        "name": "Nintendo Game Boy Advance",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo Game Boy Advance",
         "lookup": 0,
         "default": "mgba",
@@ -1904,47 +2286,53 @@
                 "hash": "a860e8c0b6d573d191e4ec7db1b1e4f6"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
+            "arqgba": {
+                "name": "arqGBA",
+                "core": "arq_gba_libretro.so",
+                "config": "arqGBA",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "beetle gba": {
                 "name": "Beetle GBA",
                 "core": "mednafen_gba_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "Beetle GBA",
+                "bios_required": 0
             },
             "gpsp": {
                 "name": "gpSP",
                 "core": "gpsp_libretro.so",
+                "config": "gpSP",
                 "bios_required": 0
             },
             "mgba": {
                 "name": "mGBA",
                 "core": "mgba_libretro.so",
-                "bios_required": 0,
-                "governor": "performance"
-            },
-            "mgba rumble": {
-                "name": "mGBA Rumble",
-                "core": "mgba_rumble_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "mGBA",
+                "bios_required": 0
             },
             "vba-m": {
                 "name": "VBA-M",
                 "core": "vbam_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "VBA-M",
+                "bios_required": 0
             },
             "vba-next": {
                 "name": "VBA-Next",
                 "core": "vba_next_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "VBA Next",
+                "bios_required": 0
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo Game Boy Color": {
-        "name": "Nintendo Game Boy Color",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo Game Boy Color",
         "lookup": 0,
         "default": "gambatte",
@@ -1959,54 +2347,65 @@
             "bgb",
             "gameboycolor"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "gbc_bios.bin",
+                "hash": "dbfce9db9deaa2567f6a84fde55f9680"
+            },
+            {
+                "file": "cgb_boot.bin",
+                "hash": "dbfce9db9deaa2567f6a84fde55f9680"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
             "doublecherrygb": {
                 "name": "DoubleCherryGB",
                 "core": "DoubleCherryGB_libretro.so",
-                "extra": 1
+                "config": "DoubleCherryGB"
             },
             "fixgb": {
                 "name": "FixGB",
                 "core": "fixgb_libretro.so",
-                "extra": 1
+                "config": "fixGB"
             },
             "gambatte": {
                 "name": "Gambatte",
-                "core": "gambatte_libretro.so"
+                "core": "gambatte_libretro.so",
+                "config": "Gambatte"
             },
             "gearboy": {
                 "name": "Gearboy",
-                "core": "gearboy_libretro.so"
+                "core": "gearboy_libretro.so",
+                "config": "Gearboy"
             },
             "mgba": {
                 "name": "mGBA",
-                "core": "mgba_libretro.so"
+                "core": "mgba_libretro.so",
+                "config": "mGBA"
             },
             "sameboy": {
                 "name": "SameBoy",
-                "core": "sameboy_libretro.so"
+                "core": "sameboy_libretro.so",
+                "config": "SameBoy"
             },
             "tgb dual": {
                 "name": "TGB Dual",
                 "core": "tgbdual_libretro.so",
-                "extra": 1
+                "config": "TGB Dual"
             },
             "vba-m": {
                 "name": "VBA-M",
                 "core": "vbam_libretro.so",
-                "extra": 1
+                "config": "VBA-M"
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo N64": {
-        "name": "Nintendo N64",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo N64",
         "lookup": 0,
         "default": "mupen64plus next",
-        "runtime": "pickles",
-        "governor": "performance",
         "friendly": [
             "nintendonintendo64dd",
             "nintendonintendo64",
@@ -2018,63 +2417,39 @@
             "64dd",
             "64"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "64DD_IPL.bin",
+                "hash": "8d3d9f294b6e174bc7b1d2fd1c727530"
+            }
+        ],
+        "runtime": "pickles",
         "libretro": {
-            "ludicrous n64 2k22 xtreme amped": {
-                "name": "Ludicrous N64 2k22 Xtreme Amped",
-                "core": "km_ludicrousn64_2k22_xtreme_amped_libretro.so"
+            "arqn64": {
+                "name": "arqN64",
+                "core": "arq_n64_libretro.so",
+                "config": "arqN64",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
             },
             "mupen64plus": {
                 "name": "Mupen64Plus",
                 "core": "mupen64plus_libretro.so",
-                "extra": 1
+                "config": "Mupen64Plus GLES2"
             },
             "mupen64plus next": {
                 "name": "Mupen64Plus Next",
-                "core": "mupen64plus_next_libretro.so"
-            },
-            "parallel n64": {
-                "name": "ParaLLel N64",
-                "core": "parallel_n64_libretro.so",
-                "extra": 1
+                "core": "mupen64plus_next_libretro.so",
+                "config": "Mupen64Plus-Next"
             }
         },
-        "external": {
-            "mupen64plus - standalone - glide": {
-                "name": "Mupen64Plus - Standalone - Glide",
-                "core": "ext-mupen64plus-gliden64",
-                "launcher": "mupen64plus.sh"
-            },
-            "mupen64plus - standalone - glide - full": {
-                "name": "Mupen64Plus - Standalone - Glide - Full",
-                "core": "ext-mupen64plus-gliden64-full",
-                "launcher": "mupen64plus.sh"
-            },
-            "mupen64plus - standalone - glidemk2": {
-                "name": "Mupen64Plus - Standalone - GlideMk2",
-                "core": "ext-mupen64plus-glidemk2",
-                "launcher": "mupen64plus.sh"
-            },
-            "mupen64plus - standalone - glidemk2 - full": {
-                "name": "Mupen64Plus - Standalone - GlideMk2 - Full",
-                "core": "ext-mupen64plus-glidemk2-full",
-                "launcher": "mupen64plus.sh"
-            },
-            "mupen64plus - standalone - rice": {
-                "name": "Mupen64Plus - Standalone - Rice",
-                "core": "ext-mupen64plus-rice",
-                "launcher": "mupen64plus.sh"
-            },
-            "mupen64plus - standalone - rice - full": {
-                "name": "Mupen64Plus - Standalone - Rice - Full",
-                "core": "ext-mupen64plus-rice-full",
-                "launcher": "mupen64plus.sh"
-            }
-        }
+        "namespace": "Nintendo"
     },
     "Nintendo NES - Famicom": {
-        "name": "Nintendo NES - Famicom",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo NES - Famicom",
         "lookup": 0,
         "default": "fceumm",
@@ -2094,45 +2469,71 @@
             "famicom"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
+            "arqnes": {
+                "name": "arqNES",
+                "core": "arq_nes_libretro.so",
+                "config": "arqNES",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "arqnes arcade": {
+                "name": "arqNES Arcade",
+                "core": "arq_nes_arcade_libretro.so",
+                "config": "arqNES Arcade",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "bnes": {
                 "name": "BNES",
                 "core": "bnes_libretro.so",
-                "extra": 1
+                "config": "bnes"
             },
             "emux nes": {
                 "name": "Emux NES",
                 "core": "emux_nes_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "emux (nes)",
+                "bios_required": 0
             },
             "fceumm": {
                 "name": "FCEUmm",
-                "core": "fceumm_libretro.so"
+                "core": "fceumm_libretro.so",
+                "config": "FCEUmm"
             },
             "fceunext": {
                 "name": "FCEUNext",
                 "core": "fceunext_libretro.so",
+                "config": "FCEUmm",
                 "bios_required": 0
             },
             "mesen": {
                 "name": "Mesen",
                 "core": "mesen_libretro.so",
-                "extra": 1
+                "config": "Mesen"
             },
             "nestopia": {
                 "name": "Nestopia",
-                "core": "nestopia_libretro.so"
+                "core": "nestopia_libretro.so",
+                "config": "Nestopia"
             },
             "quicknes": {
                 "name": "QuickNES",
-                "core": "quicknes_libretro.so"
+                "core": "quicknes_libretro.so",
+                "config": "QuickNES"
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo Pokemon Mini": {
-        "name": "Nintendo Pokemon Mini",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo Pokemon Mini",
         "lookup": 0,
         "default": "pokemini",
@@ -2149,17 +2550,18 @@
                 "hash": "1e4fb124a3a886865acb574f388c803d"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "pokemini": {
                 "name": "PokeMini",
                 "core": "pokemini_libretro.so",
+                "config": "PokeMini",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo SNES - SFC": {
-        "name": "Nintendo SNES - SFC",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo SNES - SFC",
         "lookup": 0,
         "default": "snes9x",
@@ -2197,98 +2599,170 @@
             {
                 "file": "STBIOS.bin",
                 "hash": "d3a44ba7d42a74d3ac58cb9c14c6a5ca"
+            },
+            {
+                "file": "dsp1.data.rom",
+                "hash": "3d81b45fa0c2aa8b852dfb1ece7c0971"
+            },
+            {
+                "file": "dsp1.program.rom",
+                "hash": "ae209fbe789fbf11a48aea5ab1197321"
+            },
+            {
+                "file": "dsp1b.data.rom",
+                "hash": "1e3f568634a7d8284020dddc0ae905bc"
+            },
+            {
+                "file": "dsp1b.program.rom",
+                "hash": "d10f446888e097cbf500f3f663cf4f6d"
+            },
+            {
+                "file": "dsp2.data.rom",
+                "hash": "e9417e29223b139c3c4b635a2a3b8744"
+            },
+            {
+                "file": "dsp2.program.rom",
+                "hash": "aa6e5922a3ed5ded54f24247c11143c5"
+            },
+            {
+                "file": "dsp3.data.rom",
+                "hash": "0a81210c0a940b997dd9843281008ee6"
+            },
+            {
+                "file": "dsp3.program.rom",
+                "hash": "d99ca4562818d49cee1f242705bba6f8"
+            },
+            {
+                "file": "dsp4.data.rom",
+                "hash": "ee4990879eb68e3cbca239c5bc20303d"
+            },
+            {
+                "file": "dsp4.program.rom",
+                "hash": "a151023b948b90ffc23a5b594bb6fef2"
+            },
+            {
+                "file": "st010.data.rom",
+                "hash": "254d70762b6f59f99c27c395aba7d07d"
+            },
+            {
+                "file": "st010.program.rom",
+                "hash": "1d70019179a59a566a0bb5d3f2845544"
+            },
+            {
+                "file": "st011.data.rom",
+                "hash": "10bd3f4aa949737ab9836512c35bcc29"
+            },
+            {
+                "file": "st011.program.rom",
+                "hash": "95222ebf1c0c2990bcf25db43743f032"
+            },
+            {
+                "file": "st018.data.rom",
+                "hash": "49c898b60d0f15e90d0ba780dd12f366"
+            },
+            {
+                "file": "st018.program.rom",
+                "hash": "dda40ccd57390c96e49d30a041f9a9e7"
+            },
+            {
+                "file": "cx4.data.rom",
+                "hash": "037ac4296b6b6a5c47c440188d3c72e3"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
+            "arqsnes": {
+                "name": "arqSNES",
+                "core": "arq_snes_libretro.so",
+                "config": "arqSNES",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "beetle supafaust": {
                 "name": "Beetle Supafaust",
                 "core": "mednafen_supafaust_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "Supafaust",
+                "bios_required": 0
             },
             "bsnes": {
                 "name": "BSNES",
                 "core": "bsnes_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "bsnes",
+                "bios_required": 0
             },
             "bsnes 2014 performance": {
                 "name": "BSNES 2014 Performance",
                 "core": "bsnes2014_performance_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "bsnes2014",
+                "bios_required": 0
             },
             "bsnes c++98": {
                 "name": "BSNES C++98",
                 "core": "bsnes_cplusplus98_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "bSNES",
+                "bios_required": 0
             },
             "bsnes mercury": {
                 "name": "BSNES Mercury",
                 "core": "bsnes_mercury_performance_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "bsnes-mercury",
+                "bios_required": 0
             },
             "bsnes-jg": {
                 "name": "bsnes-jg",
                 "core": "bsnes-jg_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "bsnes-jg",
+                "bios_required": 0
             },
             "chimerasnes": {
                 "name": "ChimeraSNES",
                 "core": "chimerasnes_libretro.so",
-                "bios_required": 0,
-                "governor": "performance"
+                "config": "ChimeraSNES",
+                "bios_required": 0
             },
             "mesen-s": {
                 "name": "Mesen-S",
                 "core": "mesen-s_libretro.so",
-                "extra": 1
-            },
-            "pocketsnes": {
-                "name": "PocketSNES",
-                "core": "pocketsnes_libretro.so",
-                "bios_required": 0
+                "config": "Mesen-S"
             },
             "snes9x": {
                 "name": "Snes9x",
                 "core": "snes9x_libretro.so",
+                "config": "Snes9x",
                 "bios_required": 0
             },
             "snes9x 2002": {
                 "name": "Snes9x 2002",
                 "core": "snes9x2002_libretro.so",
+                "config": "Snes9x 2002",
                 "bios_required": 0
             },
             "snes9x 2005": {
                 "name": "Snes9x 2005",
                 "core": "snes9x2005_libretro.so",
-                "bios_required": 0,
-                "extra": 1
+                "config": "Snes9x 2005",
+                "bios_required": 0
             },
             "snes9x 2005 plus": {
                 "name": "Snes9x 2005 Plus",
                 "core": "snes9x2005_plus_libretro.so",
+                "config": "Snes9x 2005 Plus",
                 "bios_required": 0
             },
             "snes9x 2010": {
                 "name": "Snes9x 2010",
                 "core": "snes9x2010_libretro.so",
+                "config": "Snes9x 2010",
                 "bios_required": 0
-            },
-            "snes9x next": {
-                "name": "Snes9x Next",
-                "core": "snes9x_next_libretro.so",
-                "bios_required": 0,
-                "extra": 1
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Nintendo Virtual Boy": {
-        "name": "Nintendo Virtual Boy",
-        "namespace": "Nintendo",
         "catalogue": "Nintendo Virtual Boy",
         "lookup": 0,
         "default": "beetle vb",
@@ -2302,21 +2776,17 @@
             "nintendovb"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "beetle vb": {
                 "name": "Beetle VB",
-                "core": "mednafen_vb_libretro.so"
-            },
-            "vb": {
-                "name": "VB",
-                "core": "vb_libretro.so",
-                "bios_required": 0
+                "core": "mednafen_vb_libretro.so",
+                "config": "Beetle VB"
             }
-        }
+        },
+        "namespace": "Nintendo"
     },
     "Onscripter": {
-        "name": "Onscripter",
-        "namespace": "Game Engine",
         "catalogue": "Onscripter",
         "lookup": 0,
         "default": "onscripter",
@@ -2325,30 +2795,31 @@
             "visualstory"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "onscripter": {
                 "name": "Onscripter",
-                "core": "onscripter_libretro.so"
+                "core": "onscripter_libretro.so",
+                "config": "onscripter"
             },
             "onscripter yuri": {
                 "name": "Onscripter Yuri",
-                "core": "onsyuri_libretro.so"
+                "core": "onsyuri_libretro.so",
+                "config": "onsyuri"
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "OpenBOR": {
-        "name": "OpenBOR",
-        "namespace": "Game Engine",
         "catalogue": "OpenBOR",
         "lookup": 0,
-        "default": "openbor v7530 - standalone",
-        "runtime": "external",
+        "default": "openbor v6412 - standalone",
         "friendly": [
             "openbeatsofrage",
             "openbor"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
             "openbor v4432 - standalone": {
                 "name": "OpenBOR v4432 - Standalone",
@@ -2370,11 +2841,10 @@
                 "core": "ext-openbor7530",
                 "launcher": "openbor.sh"
             }
-        }
+        },
+        "namespace": "Game Engine"
     },
     "OpenLara": {
-        "name": "OpenLara",
-        "namespace": "Game Engine",
         "catalogue": "OpenLara",
         "lookup": 0,
         "default": "openlara",
@@ -2383,18 +2853,105 @@
             "tombraider"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "openlara": {
                 "name": "OpenLara",
                 "core": "openlara_libretro.so",
+                "config": "OpenLara",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Game Engine"
+    },
+    "PC DOS": {
+        "catalogue": "PC DOS",
+        "lookup": 0,
+        "default": "dosbox-pure",
+        "friendly": [
+            "pc",
+            "msdos",
+            "microsoftdos",
+            "dosbox",
+            "dos"
+        ],
+        "bios": [
+            {
+                "file": "MT32_CONTROL.ROM",
+                "hash": "5626206284b22c2734f3e9efefcd2675"
+            },
+            {
+                "file": "MT32_PCM.ROM",
+                "hash": "89e42e386e82e0cacb4a2704a03706ca"
+            },
+            {
+                "file": "CM32L_CONTROL.ROM",
+                "hash": "bfff32b6144c1d706109accb6e6b1113"
+            },
+            {
+                "file": "CM32L_PCM.ROM",
+                "hash": "08cdcfa0ed93e9cb16afa76e6ac5f0a4"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "dosbox-core": {
+                "name": "DOSBox-core",
+                "core": "dosbox_core_libretro.so",
+                "config": "DOSBox-core"
+            },
+            "dosbox-pure": {
+                "name": "DOSBox-Pure",
+                "core": "dosbox_pure_libretro.so",
+                "config": "DOSBox-pure"
+            },
+            "dosbox-svn": {
+                "name": "DOSBox-SVN",
+                "core": "dosbox_svn_libretro.so",
+                "config": "DOSBox-SVN"
+            }
+        },
+        "namespace": "Computer"
+    },
+    "PICO-8": {
+        "catalogue": "PICO-8",
+        "lookup": 0,
+        "default": "picante8",
+        "friendly": [
+            "pico8",
+            "pico"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "fake-08": {
+                "name": "FAKE-08",
+                "core": "fake08_libretro.so",
+                "config": "fake-08"
+            },
+            "picante8": {
+                "name": "Picante8",
+                "core": "picante8_libretro.so",
+                "config": "Picante8"
+            }
+        },
+        "external": {
+            "pico-8 - pixel-perfect - standalone": {
+                "name": "PICO-8 - Pixel-Perfect - Standalone",
+                "core": "ext-pico8-pixel",
+                "launcher": "pico8.sh",
+                "control": "modern"
+            },
+            "pico-8 - standalone": {
+                "name": "PICO-8 - Standalone",
+                "core": "ext-pico8-scale",
+                "launcher": "pico8.sh",
+                "control": "modern"
+            }
+        },
+        "namespace": "Fantasy Console"
     },
     "Palm OS": {
-        "name": "Palm OS",
-        "namespace": "Mobile",
         "catalogue": "Palm OS",
         "lookup": 0,
         "default": "mu",
@@ -2406,55 +2963,39 @@
             {
                 "file": "palmos41-en-m515.rom",
                 "hash": ""
+            },
+            {
+                "file": "palmos40-en-m500.rom",
+                "hash": "abed11421f47bbf3f654af618e0c6a8a"
+            },
+            {
+                "file": "palmos52-en-t3.rom",
+                "hash": "a46861541c63b20aba7bf172b0d853e1"
+            },
+            {
+                "file": "palmos60-en-t3.rom",
+                "hash": "c2fae3ff41cc4f94be0fdaed1523ea99"
+            },
+            {
+                "file": "bootloader-dbvz.rom",
+                "hash": "9da101cd2317830649a31f8fa46debec"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "mu": {
                 "name": "Mu",
                 "core": "mu_libretro.so",
-                "bios_required": 0
+                "config": "Mu",
+                "bios_required": 1
             }
         },
-        "extra": 1
-    },
-    "PC DOS": {
-        "name": "PC DOS",
-        "namespace": "Computer",
-        "catalogue": "PC DOS",
-        "lookup": 0,
-        "default": "dosbox-pure",
-        "friendly": [
-            "pc",
-            "msdos",
-            "microsoftdos",
-            "dosbox",
-            "dos"
-        ],
-        "bios": [],
-        "libretro": {
-            "dosbox-core": {
-                "name": "DOSBox-core",
-                "core": "dosbox_core_libretro.so",
-                "extra": 1
-            },
-            "dosbox-pure": {
-                "name": "DOSBox-Pure",
-                "core": "dosbox_pure_libretro.so"
-            },
-            "dosbox-svn": {
-                "name": "DOSBox-SVN",
-                "core": "dosbox_svn_libretro.so",
-                "extra": 1
-            }
-        }
+        "namespace": "Mobile"
     },
     "Philips CDi": {
-        "name": "Philips CDi",
-        "namespace": "CD Consoles",
         "catalogue": "Philips CDi",
         "lookup": 0,
         "default": "same cdi",
-        "governor": "performance",
         "friendly": [
             "philipscdi",
             "cdi"
@@ -2473,54 +3014,18 @@
                 "hash": ""
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "same cdi": {
                 "name": "SAME CDi",
                 "core": "same_cdi_libretro.so",
+                "config": "SAME_CDI",
                 "bios_required": 1
             }
         },
-        "extra": 1
-    },
-    "PICO-8": {
-        "name": "PICO-8",
-        "namespace": "Fantasy Console",
-        "catalogue": "PICO-8",
-        "lookup": 0,
-        "default": "picante8",
-        "friendly": [
-            "pico8",
-            "pico"
-        ],
-        "bios": [],
-        "libretro": {
-            "fake-08": {
-                "name": "FAKE-08",
-                "core": "fake08_libretro.so"
-            },
-            "picante8": {
-                "name": "Picante8",
-                "core": "picante8_libretro.so"
-            }
-        },
-        "external": {
-            "pico-8 - pixel-perfect - standalone": {
-                "name": "PICO-8 - Pixel-Perfect - Standalone",
-                "core": "ext-pico8-pixel",
-                "launcher": "pico8.sh",
-                "control": "modern"
-            },
-            "pico-8 - standalone": {
-                "name": "PICO-8 - Standalone",
-                "core": "ext-pico8-scale",
-                "launcher": "pico8.sh",
-                "control": "modern"
-            }
-        }
+        "namespace": "CD Consoles"
     },
     "PuzzleScript": {
-        "name": "PuzzleScript",
-        "namespace": "Fantasy Console",
         "catalogue": "PuzzleScript",
         "lookup": 0,
         "default": "puzzlescript",
@@ -2528,26 +3033,26 @@
             "puzzlescript"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "puzzlescript": {
                 "name": "PuzzleScript",
                 "core": "puzzlescript_libretro.so",
+                "config": "PuzzleScript",
                 "bios_required": 0
             }
         },
-        "extra": 1
+        "namespace": "Fantasy Console"
     },
     "Pyxel": {
-        "name": "Pyxel",
-        "namespace": "Fantasy Console",
         "catalogue": "Pyxel",
         "lookup": 0,
         "default": "pyxel",
-        "runtime": "external",
         "friendly": [
             "pyxel"
         ],
         "bios": [],
+        "runtime": "external",
         "external": {
             "pyxel": {
                 "name": "Pyxel",
@@ -2555,11 +3060,9 @@
                 "launcher": "pyxel.sh"
             }
         },
-        "extra": 1
+        "namespace": "Fantasy Console"
     },
     "Quake": {
-        "name": "Quake",
-        "namespace": "Game Engine",
         "catalogue": "Quake",
         "lookup": 0,
         "default": "tyrquake",
@@ -2568,16 +3071,17 @@
             "idquake"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "tyrquake": {
                 "name": "TyrQuake",
-                "core": "tyrquake_libretro.so"
+                "core": "tyrquake_libretro.so",
+                "config": "TyrQuake"
             }
-        }
+        },
+        "namespace": "Game Engine"
     },
     "Quake II": {
-        "name": "Quake II",
-        "namespace": "Game Engine",
         "catalogue": "Quake II",
         "lookup": 0,
         "default": "vitaquake2",
@@ -2586,28 +3090,17 @@
             "idquake2"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vitaquake2": {
                 "name": "VitaQuake2",
-                "core": "vitaquake2_libretro.so"
-            },
-            "vitaquake2 - rogue": {
-                "name": "VitaQuake2 - Rogue Mission Pack",
-                "core": "vitaquake2-rogue_libretro.so"
-            },
-            "vitaquake2 - xatrix": {
-                "name": "VitaQuake2 - Xatrix Mission Pack",
-                "core": "vitaquake2-xatrix_libretro.so"
-            },
-            "vitaquake2 - zaero": {
-                "name": "VitaQuake2 - Zaero Mission Pack",
-                "core": "vitaquake2-zaero_libretro.so"
+                "core": "vitaquake2_libretro.so",
+                "config": "vitaQuakeII"
             }
-        }
+        },
+        "namespace": "Game Engine"
     },
     "RPG Maker 2000 - 2003": {
-        "name": "RPG Maker 2000 - 2003",
-        "namespace": "Game Engine",
         "catalogue": "RPG Maker 2000 - 2003",
         "lookup": 0,
         "default": "easyrpg",
@@ -2616,583 +3109,18 @@
             "easyrpg"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "easyrpg": {
                 "name": "EasyRPG",
                 "core": "easyrpg_libretro.so",
+                "config": "EasyRPG Player",
                 "launcher": "easyrpg.sh"
             }
-        }
-    },
-    "ScummVM": {
-        "name": "ScummVM",
-        "namespace": "Game Engine",
-        "catalogue": "ScummVM",
-        "lookup": 0,
-        "default": "scummvm",
-        "runtime": "external",
-        "friendly": [
-            "lucasart",
-            "lucasarts",
-            "scummvm",
-            "scumm"
-        ],
-        "bios": [],
-        "libretro": {
-            "scummvm": {
-                "name": "ScummVM",
-                "core": "scummvm_libretro.so",
-                "launcher": "scummvm.sh",
-                "extra": 1
-            }
         },
-        "external": {
-            "scummvm": {
-                "name": "ScummVM",
-                "core": "ext-scummvm",
-                "launcher": "scummvm.sh"
-            }
-        }
-    },
-    "Sega 32X": {
-        "name": "Sega 32X",
-        "namespace": "Sega",
-        "catalogue": "Sega 32X",
-        "lookup": 0,
-        "default": "picodrive",
-        "friendly": [
-            "thirtytwox",
-            "sega32x",
-            "sega32",
-            "s32x",
-            "md32x",
-            "gen32x",
-            "32x"
-        ],
-        "bios": [],
-        "libretro": {
-            "picodrive": {
-                "name": "PicoDrive",
-                "core": "picodrive_libretro.so"
-            }
-        }
-    },
-    "Sega Atomiswave Naomi": {
-        "name": "Sega Atomiswave Naomi",
-        "namespace": "Sega",
-        "catalogue": "Sega Atomiswave Naomi",
-        "lookup": 1,
-        "default": "flycast vl",
-        "governor": "performance",
-        "friendly": [
-            "seganaomi",
-            "segaatomiswave",
-            "naomi",
-            "aw",
-            "atomiswave",
-            "arcseganaomi",
-            "arcsegaatomiswave",
-            "arcnaomi",
-            "arcatomiswave",
-            "arcadeseganaomi",
-            "arcadesegaatomiswave",
-            "arcadenaomi",
-            "arcadeatomiswave"
-        ],
-        "bios": [
-            {
-                "file": "dc/naomi.zip",
-                "hash": ""
-            },
-            {
-                "file": "dc/naomi2.zip",
-                "hash": ""
-            },
-            {
-                "file": "dc/awbios.zip",
-                "hash": ""
-            }
-        ],
-        "libretro": {
-            "flycast": {
-                "name": "Flycast",
-                "core": "flycast_libretro.so"
-            },
-            "flycast vl": {
-                "name": "Flycast VL",
-                "core": "flycastvl_libretro.so"
-            },
-            "flycast xtreme": {
-                "name": "Flycast Xtreme",
-                "core": "flycast-xtreme_libretro.so"
-            },
-            "morpheuscast": {
-                "name": "Morpheuscast",
-                "core": "morpheuscast_libretro.so"
-            },
-            "morpheuscast xtreme": {
-                "name": "MorpheusCast Xtreme",
-                "core": "km_morpheuscast_xtreme_libretro.so",
-                "bios_required": 0
-            }
-        },
-        "external": {
-            "flycast": {
-                "name": "Flycast",
-                "core": "ext-flycast",
-                "launcher": "flycast.sh"
-            }
-        }
-    },
-    "Sega Dreamcast": {
-        "name": "Sega Dreamcast",
-        "namespace": "Sega",
-        "catalogue": "Sega Dreamcast",
-        "lookup": 0,
-        "default": "flycast vl",
-        "governor": "performance",
-        "friendly": [
-            "segadreamcast",
-            "segadc",
-            "sdc",
-            "redream",
-            "flycast",
-            "dreamcast",
-            "dc"
-        ],
-        "bios": [
-            {
-                "file": "dc/dc_boot.bin",
-                "hash": "e10c53c2f8b90bab96ead2d368858623"
-            },
-            {
-                "file": "dc/dc_flash.bin",
-                "hash": "0a93f7940c455905bea6e392dfde92a4"
-            }
-        ],
-        "libretro": {
-            "flycast": {
-                "name": "Flycast",
-                "core": "flycast_libretro.so"
-            },
-            "flycast vl": {
-                "name": "Flycast VL",
-                "core": "flycastvl_libretro.so"
-            },
-            "flycast xtreme": {
-                "name": "Flycast Xtreme",
-                "core": "flycast-xtreme_libretro.so"
-            },
-            "morpheuscast": {
-                "name": "Morpheuscast",
-                "core": "morpheuscast_libretro.so"
-            },
-            "morpheuscast xtreme": {
-                "name": "MorpheusCast Xtreme",
-                "core": "km_morpheuscast_xtreme_libretro.so",
-                "bios_required": 0
-            }
-        },
-        "external": {
-            "flycast": {
-                "name": "Flycast",
-                "core": "ext-flycast",
-                "launcher": "flycast.sh"
-            }
-        }
-    },
-    "Sega Game Gear": {
-        "name": "Sega Game Gear",
-        "namespace": "Sega",
-        "catalogue": "Sega Game Gear",
-        "lookup": 0,
-        "default": "picodrive",
-        "friendly": [
-            "sgg",
-            "seggg",
-            "segagg",
-            "segagamegear",
-            "gg",
-            "gamegearhacks",
-            "gamegear"
-        ],
-        "bios": [],
-        "libretro": {
-            "gearsystem": {
-                "name": "Gearsystem",
-                "core": "gearsystem_libretro.so"
-            },
-            "genesis plus gx": {
-                "name": "Genesis Plus GX",
-                "core": "genesis_plus_gx_libretro.so"
-            },
-            "picodrive": {
-                "name": "PicoDrive",
-                "core": "picodrive_libretro.so"
-            },
-            "sms plus gx": {
-                "name": "SMS Plus GX",
-                "core": "smsplus_libretro.so"
-            }
-        }
-    },
-    "Sega Master System": {
-        "name": "Sega Master System",
-        "namespace": "Sega",
-        "catalogue": "Sega Master System",
-        "lookup": 0,
-        "default": "sms plus gx",
-        "friendly": [
-            "smsgg",
-            "sms",
-            "segms",
-            "segasms",
-            "segams",
-            "segamastersystem",
-            "ms",
-            "mastersystemhacks",
-            "mastersystem",
-            "ggsms"
-        ],
-        "bios": [],
-        "libretro": {
-            "emux sms": {
-                "name": "Emux SMS",
-                "core": "emux_sms_libretro.so",
-                "bios_required": 0,
-                "extra": 1
-            },
-            "gearsystem": {
-                "name": "Gearsystem",
-                "core": "gearsystem_libretro.so"
-            },
-            "genesis plus gx": {
-                "name": "Genesis Plus GX",
-                "core": "genesis_plus_gx_libretro.so"
-            },
-            "picodrive": {
-                "name": "PicoDrive",
-                "core": "picodrive_libretro.so"
-            },
-            "sms plus gx": {
-                "name": "SMS Plus GX",
-                "core": "smsplus_libretro.so"
-            }
-        }
-    },
-    "Sega Mega CD - Sega CD": {
-        "name": "Sega Mega CD - Sega CD",
-        "namespace": "Sega",
-        "catalogue": "Sega Mega CD - Sega CD",
-        "lookup": 0,
-        "default": "genesis plus gx",
-        "friendly": [
-            "segasegacd",
-            "segascd",
-            "segamegacd",
-            "segamcd",
-            "segacd",
-            "scd",
-            "megadrivecd",
-            "megacd",
-            "mdsegacd",
-            "mdcd",
-            "gensegacd",
-            "genesiscd",
-            "gencd"
-        ],
-        "bios": [
-            {
-                "file": "bios_CD_E.bin",
-                "hash": "e66fa1dc5820d254611fdcdba0662372"
-            },
-            {
-                "file": "bios_CD_U.bin",
-                "hash": "854b9150240a198070150e4566ae1290"
-            },
-            {
-                "file": "bios_CD_J.bin",
-                "hash": "278a9397d192149e84e820ac621a8edd"
-            }
-        ],
-        "libretro": {
-            "genesis plus gx": {
-                "name": "Genesis Plus GX",
-                "core": "genesis_plus_gx_libretro.so",
-                "bios_required": 1
-            },
-            "genesis plus gx wide": {
-                "name": "Genesis Plus GX Wide",
-                "core": "genesis_plus_gx_wide_libretro.so",
-                "bios_required": 1
-            },
-            "picodrive": {
-                "name": "PicoDrive",
-                "core": "picodrive_libretro.so",
-                "bios_required": 1
-            }
-        }
-    },
-    "Sega Mega Drive - Genesis": {
-        "name": "Sega Mega Drive - Genesis",
-        "namespace": "Sega",
-        "catalogue": "Sega Mega Drive - Genesis",
-        "lookup": 0,
-        "default": "genesis plus gx",
-        "friendly": [
-            "segamegadrive",
-            "segamdmsu",
-            "segagenesismsu",
-            "segagenesis",
-            "megadrivehacks",
-            "megadrive",
-            "mdmsu1",
-            "mdmsu",
-            "mdgen",
-            "md",
-            "kega",
-            "gens",
-            "genmd",
-            "genesishacks",
-            "genesis",
-            "gen",
-            "nomad"
-        ],
-        "bios": [],
-        "libretro": {
-            "genesis plus gx": {
-                "name": "Genesis Plus GX",
-                "core": "genesis_plus_gx_libretro.so"
-            },
-            "genesis plus gx expanded": {
-                "name": "Genesis Plus GX Expanded",
-                "core": "genesis_plus_gx_expanded_libretro.so"
-            },
-            "genesis plus gx wide": {
-                "name": "Genesis Plus GX Wide",
-                "core": "genesis_plus_gx_wide_libretro.so"
-            },
-            "picodrive": {
-                "name": "PicoDrive",
-                "core": "picodrive_libretro.so"
-            }
-        }
-    },
-    "Sega Pico": {
-        "name": "Sega Pico",
-        "namespace": "Sega",
-        "catalogue": "Sega Pico",
-        "lookup": 0,
-        "default": "picodrive",
-        "friendly": [
-            "segapico"
-        ],
-        "bios": [],
-        "libretro": {
-            "genesis plus gx": {
-                "name": "Genesis Plus GX",
-                "core": "genesis_plus_gx_libretro.so"
-            },
-            "genesis plus gx wide": {
-                "name": "Genesis Plus GX Wide",
-                "core": "genesis_plus_gx_wide_libretro.so"
-            },
-            "picodrive": {
-                "name": "PicoDrive",
-                "core": "picodrive_libretro.so"
-            }
-        }
-    },
-    "Sega Saturn": {
-        "name": "Sega Saturn",
-        "namespace": "Sega",
-        "catalogue": "Sega Saturn",
-        "lookup": 0,
-        "default": "yabadabadoo",
-        "governor": "performance",
-        "friendly": [
-            "ss",
-            "segasaturn",
-            "segasat",
-            "saturn",
-            "satourne",
-            "sat"
-        ],
-        "bios": [
-            {
-                "file": "saturn_bios.bin",
-                "hash": "af5828fdff51384f99b3c4926be27762"
-            },
-            {
-                "file": "sega_101.bin",
-                "hash": "85ec9ca47d8f6807718151cbcca8b964"
-            },
-            {
-                "file": "mpr-17933.bin",
-                "hash": "3240872c70984b6cbfda1586cab68dbe"
-            }
-        ],
-        "libretro": {
-            "beetle saturn": {
-                "name": "Beetle Saturn",
-                "core": "mednafen_saturn_libretro.so",
-                "extra": 1
-            },
-            "yabadabadoo": {
-                "name": "Yabadabadoo",
-                "core": "yabadabadoo_libretro.so",
-                "extra": 0,
-                "governor": "performance"
-            },
-            "yabasanshiro": {
-                "name": "YabaSanshiro",
-                "core": "yabasanshiro_libretro.so",
-                "extra": 1
-            },
-            "yabause": {
-                "name": "Yabause",
-                "core": "yabause_libretro.so",
-                "extra": 1
-            }
-        },
-        "external": {
-            "yabasanshiro": {
-                "name": "YabaSanshiro",
-                "core": "ext-yabasanshiro-bios",
-                "launcher": "yabasanshiro.sh"
-            },
-            "yabasanshiro - standalone - hle": {
-                "name": "YabaSanshiro - Standalone - HLE",
-                "core": "ext-yabasanshiro-hle",
-                "launcher": "yabasanshiro.sh"
-            }
-        }
-    },
-    "Sega SG-1000": {
-        "name": "Sega SG-1000",
-        "namespace": "Sega",
-        "catalogue": "Sega SG-1000",
-        "lookup": 0,
-        "default": "genesis plus gx",
-        "friendly": [
-            "sg1000",
-            "segasgone",
-            "segasg1000"
-        ],
-        "bios": [],
-        "libretro": {
-            "bluemsx": {
-                "name": "blueMSX",
-                "core": "bluemsx_libretro.so"
-            },
-            "gearsystem": {
-                "name": "Gearsystem",
-                "core": "gearsystem_libretro.so"
-            },
-            "genesis plus gx": {
-                "name": "Genesis Plus GX",
-                "core": "genesis_plus_gx_libretro.so"
-            }
-        }
-    },
-    "Sharp X1": {
-        "name": "Sharp X1",
-        "namespace": "Computer",
-        "catalogue": "Sharp X1",
-        "lookup": 0,
-        "default": "x millennium",
-        "friendly": [
-            "x1",
-            "sharpx1"
-        ],
-        "bios": [
-            {
-                "file": "xmil/IPLROM.X1",
-                "hash": "eeeea1cd29c6e0e8b094790ae969bfa7"
-            },
-            {
-                "file": "xmil/IPLROM.X1T",
-                "hash": "851e4a5936f17d13f8c39a980cf00d77"
-            }
-        ],
-        "libretro": {
-            "x millennium": {
-                "name": "X Millennium",
-                "core": "x1_libretro.so"
-            }
-        },
-        "extra": 1
-    },
-    "Sharp X68000": {
-        "name": "Sharp X68000",
-        "namespace": "Computer",
-        "catalogue": "Sharp X68000",
-        "lookup": 0,
-        "default": "px68k",
-        "friendly": [
-            "x68000",
-            "sharpx68000",
-            "x68k"
-        ],
-        "bios": [
-            {
-                "file": "keropi/iplrom.dat",
-                "hash": ""
-            },
-            {
-                "file": "keropi/cgrom.dat",
-                "hash": ""
-            }
-        ],
-        "libretro": {
-            "px68k": {
-                "name": "PX68k",
-                "core": "px68k_libretro.so"
-            }
-        },
-        "extra": 1
-    },
-    "Sinclair ZX 81": {
-        "name": "Sinclair ZX 81",
-        "namespace": "Computer",
-        "catalogue": "Sinclair ZX 81",
-        "lookup": 0,
-        "default": "eightyone",
-        "friendly": [
-            "zx81",
-            "sinclairzx81"
-        ],
-        "bios": [],
-        "libretro": {
-            "eightyone": {
-                "name": "EightyOne",
-                "core": "81_libretro.so"
-            }
-        },
-        "extra": 1
-    },
-    "Sinclair ZX Spectrum": {
-        "name": "Sinclair ZX Spectrum",
-        "namespace": "Computer",
-        "catalogue": "Sinclair ZX Spectrum",
-        "lookup": 0,
-        "default": "fuse",
-        "friendly": [
-            "zxs",
-            "spectrum"
-        ],
-        "bios": [],
-        "libretro": {
-            "fuse": {
-                "name": "Fuse",
-                "core": "fuse_libretro.so"
-            }
-        },
-        "extra": 1
+        "namespace": "Game Engine"
     },
     "SNK Neo Geo": {
-        "name": "SNK Neo Geo",
-        "namespace": "SNK",
         "catalogue": "SNK Neo Geo",
         "lookup": 1,
         "default": "finalburn neo",
@@ -3211,27 +3139,34 @@
             {
                 "file": "neogeo.zip",
                 "hash": ""
+            },
+            {
+                "file": "aes.zip",
+                "hash": "9d2ff2333e23910cf56f7f785609d36a"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "fb alpha 2012 neo geo": {
                 "name": "FB Alpha 2012 Neo Geo",
-                "core": "fbalpha2012_neogeo_libretro.so"
+                "core": "fbalpha2012_neogeo_libretro.so",
+                "config": "FB Alpha 2012 Neo Geo"
             },
             "finalburn neo": {
                 "name": "FinalBurn Neo",
-                "core": "fbneo_libretro.so"
+                "core": "fbneo_libretro.so",
+                "config": "FinalBurn Neo"
             },
             "geolith": {
                 "name": "Geolith",
                 "core": "geolith_libretro.so",
-                "extra": 1
+                "config": "Geolith",
+                "bios_required": 1
             }
-        }
+        },
+        "namespace": "SNK"
     },
     "SNK Neo Geo CD": {
-        "name": "SNK Neo Geo CD",
-        "namespace": "SNK",
         "catalogue": "SNK Neo Geo CD",
         "lookup": 0,
         "default": "neocd",
@@ -3295,16 +3230,18 @@
                 "hash": ""
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "neocd": {
                 "name": "NeoCD",
-                "core": "neocd_libretro.so"
+                "core": "neocd_libretro.so",
+                "config": "NeoCD",
+                "bios_required": 1
             }
-        }
+        },
+        "namespace": "SNK"
     },
     "SNK Neo Geo Pocket - Color": {
-        "name": "SNK Neo Geo Pocket - Color",
-        "namespace": "SNK",
         "catalogue": "SNK Neo Geo Pocket - Color",
         "lookup": 0,
         "default": "beetle neopop",
@@ -3321,20 +3258,778 @@
             "neogeopocket"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "beetle neopop": {
                 "name": "Beetle NeoPop",
-                "core": "mednafen_ngp_libretro.so"
+                "core": "mednafen_ngp_libretro.so",
+                "config": "Beetle NeoPop"
             },
             "race": {
                 "name": "RACE",
-                "core": "race_libretro.so"
+                "core": "race_libretro.so",
+                "config": "RACE"
             }
-        }
+        },
+        "namespace": "SNK"
+    },
+    "SVI - ColecoVision - SG1000": {
+        "catalogue": "SVI - ColecoVision - SG1000",
+        "lookup": 0,
+        "default": "bluemsx",
+        "friendly": [
+            "svi",
+            "svicoleco",
+            "svicolecovision"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "bluemsx": {
+                "name": "blueMSX",
+                "core": "bluemsx_libretro.so",
+                "config": "blueMSX"
+            }
+        },
+        "namespace": "Computer"
+    },
+    "ScummVM": {
+        "catalogue": "ScummVM",
+        "lookup": 0,
+        "default": "scummvm",
+        "friendly": [
+            "lucasart",
+            "lucasarts",
+            "scummvm",
+            "scumm"
+        ],
+        "bios": [],
+        "runtime": "external",
+        "libretro": {
+            "scummvm": {
+                "name": "ScummVM",
+                "core": "scummvm_libretro.so",
+                "config": "ScummVM",
+                "launcher": "scummvm.sh"
+            }
+        },
+        "external": {
+            "scummvm": {
+                "name": "ScummVM",
+                "core": "ext-scummvm",
+                "launcher": "scummvm.sh"
+            }
+        },
+        "namespace": "Game Engine"
+    },
+    "Sega 32X": {
+        "catalogue": "Sega 32X",
+        "lookup": 0,
+        "default": "karashi",
+        "friendly": [
+            "thirtytwox",
+            "sega32x",
+            "sega32",
+            "s32x",
+            "md32x",
+            "gen32x",
+            "32x"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "arqgen": {
+                "name": "arqGEN",
+                "core": "arq_gen_libretro.so",
+                "config": "arqGEN",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "karashi": {
+                "name": "Karashi",
+                "core": "karashi_libretro.so",
+                "config": "Karashi"
+            },
+            "picodrive": {
+                "name": "PicoDrive",
+                "core": "picodrive_libretro.so",
+                "config": "PicoDrive"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Atomiswave Naomi": {
+        "catalogue": "Sega Atomiswave Naomi",
+        "lookup": 1,
+        "default": "flycast",
+        "friendly": [
+            "seganaomi",
+            "segaatomiswave",
+            "naomi",
+            "aw",
+            "atomiswave",
+            "arcseganaomi",
+            "arcsegaatomiswave",
+            "arcnaomi",
+            "arcatomiswave",
+            "arcadeseganaomi",
+            "arcadesegaatomiswave",
+            "arcadenaomi",
+            "arcadeatomiswave"
+        ],
+        "bios": [
+            {
+                "file": "dc/naomi.zip",
+                "hash": ""
+            },
+            {
+                "file": "dc/naomi2.zip",
+                "hash": ""
+            },
+            {
+                "file": "dc/awbios.zip",
+                "hash": ""
+            },
+            {
+                "file": "dc/hod2bios.zip",
+                "hash": "f4011d3116500354edf7302a90402711"
+            },
+            {
+                "file": "dc/f355dlx.zip",
+                "hash": "1028615bcac4c31634a3364ce5c04044"
+            },
+            {
+                "file": "dc/f355bios.zip",
+                "hash": "547f3d12aed389058ca06148f1cca0ed"
+            },
+            {
+                "file": "dc/airlbios.zip",
+                "hash": "7a11bfe0cc72886d032e386db68f890c"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "flycast": {
+                "name": "Flycast",
+                "core": "flycast_libretro.so",
+                "config": "Flycast"
+            },
+            "morpheuscast xtreme": {
+                "name": "MorpheusCast Xtreme",
+                "core": "km_morpheuscast_xtreme_libretro.so",
+                "config": "MorpheusCast Xtreme",
+                "bios_required": 0
+            }
+        },
+        "external": {
+            "flycast": {
+                "name": "Flycast",
+                "core": "ext-flycast",
+                "launcher": "flycast.sh"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Dreamcast": {
+        "catalogue": "Sega Dreamcast",
+        "lookup": 0,
+        "default": "flycast",
+        "friendly": [
+            "segadreamcast",
+            "segadc",
+            "sdc",
+            "redream",
+            "flycast",
+            "dreamcast",
+            "dc"
+        ],
+        "bios": [
+            {
+                "file": "dc/dc_boot.bin",
+                "hash": "e10c53c2f8b90bab96ead2d368858623"
+            },
+            {
+                "file": "dc/dc_flash.bin",
+                "hash": "0a93f7940c455905bea6e392dfde92a4"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "flycast": {
+                "name": "Flycast",
+                "core": "flycast_libretro.so",
+                "config": "Flycast"
+            },
+            "morpheuscast xtreme": {
+                "name": "MorpheusCast Xtreme",
+                "core": "km_morpheuscast_xtreme_libretro.so",
+                "config": "MorpheusCast Xtreme",
+                "bios_required": 0
+            }
+        },
+        "external": {
+            "flycast": {
+                "name": "Flycast",
+                "core": "ext-flycast",
+                "launcher": "flycast.sh"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Game Gear": {
+        "catalogue": "Sega Game Gear",
+        "lookup": 0,
+        "default": "karashi",
+        "friendly": [
+            "sgg",
+            "seggg",
+            "segagg",
+            "segagamegear",
+            "gg",
+            "gamegearhacks",
+            "gamegear"
+        ],
+        "bios": [
+            {
+                "file": "bios.gg",
+                "hash": "672e104c3be3a238301aceffc3b23fd6"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "arqgen": {
+                "name": "arqGEN",
+                "core": "arq_gen_libretro.so",
+                "config": "arqGEN",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "gearsystem": {
+                "name": "Gearsystem",
+                "core": "gearsystem_libretro.so",
+                "config": "Gearsystem"
+            },
+            "genesis plus gx": {
+                "name": "Genesis Plus GX",
+                "core": "genesis_plus_gx_libretro.so",
+                "config": "Genesis Plus GX"
+            },
+            "karashi": {
+                "name": "Karashi",
+                "core": "karashi_libretro.so",
+                "config": "Karashi"
+            },
+            "picodrive": {
+                "name": "PicoDrive",
+                "core": "picodrive_libretro.so",
+                "config": "PicoDrive"
+            },
+            "sms plus gx": {
+                "name": "SMS Plus GX",
+                "core": "smsplus_libretro.so",
+                "config": "SMS Plus GX"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Master System": {
+        "catalogue": "Sega Master System",
+        "lookup": 0,
+        "default": "karashi",
+        "friendly": [
+            "smsgg",
+            "sms",
+            "segms",
+            "segasms",
+            "segams",
+            "segamastersystem",
+            "ms",
+            "mastersystemhacks",
+            "mastersystem",
+            "ggsms"
+        ],
+        "bios": [
+            {
+                "file": "bios.sms",
+                "hash": "840481177270d5642a14ca71ee72844c"
+            },
+            {
+                "file": "bios_E.sms",
+                "hash": "840481177270d5642a14ca71ee72844c"
+            },
+            {
+                "file": "bios_U.sms",
+                "hash": "840481177270d5642a14ca71ee72844c"
+            },
+            {
+                "file": "bios_J.sms",
+                "hash": "24a519c53f67b00640d0048ef7089105"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "arqgen": {
+                "name": "arqGEN",
+                "core": "arq_gen_libretro.so",
+                "config": "arqGEN",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "emux sms": {
+                "name": "Emux SMS",
+                "core": "emux_sms_libretro.so",
+                "config": "emux (sms)",
+                "bios_required": 0
+            },
+            "gearsystem": {
+                "name": "Gearsystem",
+                "core": "gearsystem_libretro.so",
+                "config": "Gearsystem"
+            },
+            "genesis plus gx": {
+                "name": "Genesis Plus GX",
+                "core": "genesis_plus_gx_libretro.so",
+                "config": "Genesis Plus GX"
+            },
+            "karashi": {
+                "name": "Karashi",
+                "core": "karashi_libretro.so",
+                "config": "Karashi"
+            },
+            "picodrive": {
+                "name": "PicoDrive",
+                "core": "picodrive_libretro.so",
+                "config": "PicoDrive"
+            },
+            "sms plus gx": {
+                "name": "SMS Plus GX",
+                "core": "smsplus_libretro.so",
+                "config": "SMS Plus GX"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Mega CD - Sega CD": {
+        "catalogue": "Sega Mega CD - Sega CD",
+        "lookup": 0,
+        "default": "genesis plus gx",
+        "friendly": [
+            "segasegacd",
+            "segascd",
+            "segamegacd",
+            "segamcd",
+            "segacd",
+            "scd",
+            "megadrivecd",
+            "megacd",
+            "mdsegacd",
+            "mdcd",
+            "gensegacd",
+            "genesiscd",
+            "gencd"
+        ],
+        "bios": [
+            {
+                "file": "bios_CD_E.bin",
+                "hash": "e66fa1dc5820d254611fdcdba0662372"
+            },
+            {
+                "file": "bios_CD_U.bin",
+                "hash": "854b9150240a198070150e4566ae1290"
+            },
+            {
+                "file": "bios_CD_J.bin",
+                "hash": "278a9397d192149e84e820ac621a8edd"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "arqgen": {
+                "name": "arqGEN",
+                "core": "arq_gen_libretro.so",
+                "config": "arqGEN",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "genesis plus gx": {
+                "name": "Genesis Plus GX",
+                "core": "genesis_plus_gx_libretro.so",
+                "config": "Genesis Plus GX",
+                "bios_required": 1
+            },
+            "genesis plus gx wide": {
+                "name": "Genesis Plus GX Wide",
+                "core": "genesis_plus_gx_wide_libretro.so",
+                "config": "Genesis Plus GX Wide",
+                "bios_required": 1
+            },
+            "karashi": {
+                "name": "Karashi",
+                "core": "karashi_libretro.so",
+                "config": "Karashi"
+            },
+            "picodrive": {
+                "name": "PicoDrive",
+                "core": "picodrive_libretro.so",
+                "config": "PicoDrive",
+                "bios_required": 1
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Mega Drive - Genesis": {
+        "catalogue": "Sega Mega Drive - Genesis",
+        "lookup": 0,
+        "default": "karashi",
+        "friendly": [
+            "segamegadrive",
+            "segamdmsu",
+            "segagenesismsu",
+            "segagenesis",
+            "megadrivehacks",
+            "megadrive",
+            "mdmsu1",
+            "mdmsu",
+            "mdgen",
+            "md",
+            "kega",
+            "gens",
+            "genmd",
+            "genesishacks",
+            "genesis",
+            "gen",
+            "nomad"
+        ],
+        "bios": [
+            {
+                "file": "bios_MD.bin",
+                "hash": "d3293ebaaa7f4eb2a6766b68a0fb4609"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "arqgen": {
+                "name": "arqGEN",
+                "core": "arq_gen_libretro.so",
+                "config": "arqGEN",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "genesis plus gx": {
+                "name": "Genesis Plus GX",
+                "core": "genesis_plus_gx_libretro.so",
+                "config": "Genesis Plus GX"
+            },
+            "genesis plus gx wide": {
+                "name": "Genesis Plus GX Wide",
+                "core": "genesis_plus_gx_wide_libretro.so",
+                "config": "Genesis Plus GX Wide"
+            },
+            "karashi": {
+                "name": "Karashi",
+                "core": "karashi_libretro.so",
+                "config": "Karashi"
+            },
+            "picodrive": {
+                "name": "PicoDrive",
+                "core": "picodrive_libretro.so",
+                "config": "PicoDrive"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Pico": {
+        "catalogue": "Sega Pico",
+        "lookup": 0,
+        "default": "picodrive",
+        "friendly": [
+            "segapico"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "genesis plus gx": {
+                "name": "Genesis Plus GX",
+                "core": "genesis_plus_gx_libretro.so",
+                "config": "Genesis Plus GX"
+            },
+            "genesis plus gx wide": {
+                "name": "Genesis Plus GX Wide",
+                "core": "genesis_plus_gx_wide_libretro.so",
+                "config": "Genesis Plus GX Wide"
+            },
+            "picodrive": {
+                "name": "PicoDrive",
+                "core": "picodrive_libretro.so",
+                "config": "PicoDrive"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega SG-1000": {
+        "catalogue": "Sega SG-1000",
+        "lookup": 0,
+        "default": "karashi",
+        "friendly": [
+            "sg1000",
+            "segasgone",
+            "segasg1000"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "arqgen": {
+                "name": "arqGEN",
+                "core": "arq_gen_libretro.so",
+                "config": "arqGEN",
+                "bios_required": 0,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "bluemsx": {
+                "name": "blueMSX",
+                "core": "bluemsx_libretro.so",
+                "config": "blueMSX"
+            },
+            "gearsystem": {
+                "name": "Gearsystem",
+                "core": "gearsystem_libretro.so",
+                "config": "Gearsystem"
+            },
+            "genesis plus gx": {
+                "name": "Genesis Plus GX",
+                "core": "genesis_plus_gx_libretro.so",
+                "config": "Genesis Plus GX"
+            },
+            "karashi": {
+                "name": "Karashi",
+                "core": "karashi_libretro.so",
+                "config": "Karashi"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sega Saturn": {
+        "catalogue": "Sega Saturn",
+        "lookup": 0,
+        "default": "yabadabadoo",
+        "friendly": [
+            "ss",
+            "segasaturn",
+            "segasat",
+            "saturn",
+            "satourne",
+            "sat"
+        ],
+        "bios": [
+            {
+                "file": "saturn_bios.bin",
+                "hash": "af5828fdff51384f99b3c4926be27762"
+            },
+            {
+                "file": "sega_101.bin",
+                "hash": "85ec9ca47d8f6807718151cbcca8b964"
+            },
+            {
+                "file": "mpr-17933.bin",
+                "hash": "3240872c70984b6cbfda1586cab68dbe"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "arqsat": {
+                "name": "arqSAT",
+                "core": "arq_sat_libretro.so",
+                "config": "arqSAT",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "beetle saturn": {
+                "name": "Beetle Saturn",
+                "core": "mednafen_saturn_libretro.so",
+                "config": "Beetle Saturn",
+                "bios_required": 1
+            },
+            "yabadabadoo": {
+                "name": "Yabadabadoo",
+                "core": "yabadabadoo_libretro.so",
+                "config": "Yabadabadoo",
+                "bios_required": 1
+            },
+            "yabasanshiro": {
+                "name": "YabaSanshiro",
+                "core": "yabasanshiro_libretro.so",
+                "config": "YabaSanshiro"
+            },
+            "yabause": {
+                "name": "Yabause",
+                "core": "yabause_libretro.so",
+                "config": "Yabause"
+            }
+        },
+        "namespace": "Sega"
+    },
+    "Sharp X1": {
+        "catalogue": "Sharp X1",
+        "lookup": 0,
+        "default": "x millennium",
+        "friendly": [
+            "x1",
+            "sharpx1"
+        ],
+        "bios": [
+            {
+                "file": "xmil/IPLROM.X1",
+                "hash": "eeeea1cd29c6e0e8b094790ae969bfa7"
+            },
+            {
+                "file": "xmil/IPLROM.X1T",
+                "hash": "851e4a5936f17d13f8c39a980cf00d77"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "x millennium": {
+                "name": "X Millennium",
+                "core": "x1_libretro.so",
+                "config": "x1"
+            }
+        },
+        "namespace": "Computer"
+    },
+    "Sharp X68000": {
+        "catalogue": "Sharp X68000",
+        "lookup": 0,
+        "default": "px68k",
+        "friendly": [
+            "x68000",
+            "sharpx68000",
+            "x68k"
+        ],
+        "bios": [
+            {
+                "file": "keropi/iplrom.dat",
+                "hash": ""
+            },
+            {
+                "file": "keropi/cgrom.dat",
+                "hash": ""
+            },
+            {
+                "file": "keropi/iplrom30.dat",
+                "hash": "f373003710ab4322642f527f567e020a"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "px68k": {
+                "name": "PX68k",
+                "core": "px68k_libretro.so",
+                "config": "PX68K",
+                "bios_required": 1
+            }
+        },
+        "namespace": "Computer"
+    },
+    "Sinclair ZX 81": {
+        "catalogue": "Sinclair ZX 81",
+        "lookup": 0,
+        "default": "eightyone",
+        "friendly": [
+            "zx81",
+            "sinclairzx81"
+        ],
+        "bios": [],
+        "runtime": "libretro",
+        "libretro": {
+            "eightyone": {
+                "name": "EightyOne",
+                "core": "81_libretro.so",
+                "config": "EightyOne"
+            }
+        },
+        "namespace": "Computer"
+    },
+    "Sinclair ZX Spectrum": {
+        "catalogue": "Sinclair ZX Spectrum",
+        "lookup": 0,
+        "default": "fuse",
+        "friendly": [
+            "zxs",
+            "spectrum"
+        ],
+        "bios": [
+            {
+                "file": "fuse/128p-0.rom",
+                "hash": "a249565f03b98d004ee7f019570069cd"
+            },
+            {
+                "file": "fuse/128p-1.rom",
+                "hash": "6e09e5d3c4aef166601669feaaadc01c"
+            },
+            {
+                "file": "fuse/trdos.rom",
+                "hash": "0da70a5d2a0e733398e005b96b7e4ba6"
+            },
+            {
+                "file": "fuse/gluck.rom",
+                "hash": "d5869034604dbfd2c1d54170e874fd0a"
+            },
+            {
+                "file": "fuse/256s-0.rom",
+                "hash": "b9fda5b6a747ff037365b0e2d8c4379a"
+            },
+            {
+                "file": "fuse/256s-1.rom",
+                "hash": "643861ad34831b255bf2eb64e8b6ecb8"
+            },
+            {
+                "file": "fuse/256s-2.rom",
+                "hash": "d8ad507b1c915a9acfe0d73957082926"
+            },
+            {
+                "file": "fuse/256s-3.rom",
+                "hash": "ce0723f9bc02f4948c15d3b3230ae831"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "fuse": {
+                "name": "Fuse",
+                "core": "fuse_libretro.so",
+                "config": "Fuse"
+            }
+        },
+        "namespace": "Computer"
     },
     "Sony PlayStation": {
-        "name": "Sony PlayStation",
-        "namespace": "Sony",
         "catalogue": "Sony PlayStation",
         "lookup": 0,
         "default": "pcsx rearmed",
@@ -3400,38 +4095,84 @@
                 "hash": "81bbe60ba7a3d1cea1d48c14cbcc647b"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
+            "arqpsx": {
+                "name": "arqPSX",
+                "core": "arq_psx_libretro.so",
+                "config": "arqPSX",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
+            "arqpsx archives": {
+                "name": "arqPSX Archives",
+                "core": "arq_psx_archives_libretro.so",
+                "config": "arqPSX Archives",
+                "bios_required": 1,
+                "require": {
+                    "arch": [
+                        "aarch64"
+                    ]
+                }
+            },
             "beetle psx": {
                 "name": "Beetle PSX",
                 "core": "mednafen_psx_libretro.so",
-                "bios_required": 0,
-                "extra": 1
-            },
-            "duckstation": {
-                "name": "DuckStation",
-                "core": "duckstation_libretro.so",
+                "config": "Beetle PSX",
                 "bios_required": 1
             },
             "pcsx rearmed": {
                 "name": "PCSX ReARMed",
                 "core": "pcsx_rearmed_libretro.so",
+                "config": "PCSX-ReARMed",
                 "bios_required": 0
             },
             "swanstation": {
                 "name": "SwanStation",
                 "core": "swanstation_libretro.so",
+                "config": "SwanStation",
                 "bios_required": 1
             }
-        }
+        },
+        "namespace": "Sony"
+    },
+    "Sony PlayStation 2": {
+        "catalogue": "Sony PlayStation 2",
+        "lookup": 0,
+        "default": "armsx2",
+        "friendly": [
+            "ps2"
+        ],
+        "bios": [
+            {
+                "file": "ps2-0230a-20080220.bin",
+                "hash": "21038400dc633070a78ad53090c53017"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "armsx2": {
+                "name": "ArmSX2",
+                "core": "armsx2_libretro.so",
+                "config": "armsx2",
+                "require": {
+                    "device": [
+                        "rg-vita-pro"
+                    ]
+                },
+                "bios_required": 0
+            }
+        },
+        "namespace": "Sony"
     },
     "Sony PlayStation Portable": {
-        "name": "Sony PlayStation Portable",
-        "namespace": "Sony",
         "catalogue": "Sony PlayStation Portable",
         "lookup": 0,
         "default": "ppsspp",
-        "runtime": "external",
-        "governor": "performance",
         "friendly": [
             "sonypsp",
             "sonyplaystationportable",
@@ -3440,10 +4181,12 @@
             "playstationportable"
         ],
         "bios": [],
+        "runtime": "external",
         "libretro": {
             "ppsspp": {
                 "name": "PPSSPP",
-                "core": "ppsspp_libretro.so"
+                "core": "ppsspp_libretro.so",
+                "config": "PPSSPP"
             }
         },
         "external": {
@@ -3453,51 +4196,95 @@
                 "launcher": "ppsspp.sh",
                 "control": "modern"
             }
-        }
+        },
+        "namespace": "Sony"
     },
-    "Super Mario War": {
-        "name": "Super Mario War",
-        "namespace": "Game Engine",
-        "catalogue": "Super Mario War",
+    "TIC-80": {
+        "catalogue": "TIC-80",
         "lookup": 0,
-        "default": "superbroswar",
+        "default": "tic-80",
         "friendly": [
-            "supermariowar",
-            "superbroswar"
+            "tic80",
+            "t80"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
-            "superbroswar": {
-                "name": "Super Mario War",
-                "core": "superbroswar_libretro.so",
-                "bios_required": 0
+            "tic-80": {
+                "name": "TIC-80",
+                "core": "tic80_libretro.so",
+                "config": "TIC-80"
             }
         },
-        "extra": 1
+        "namespace": "Fantasy Console"
     },
-    "SVI - ColecoVision - SG1000": {
-        "name": "SVI - ColecoVision - SG1000",
-        "namespace": "Computer",
-        "catalogue": "SVI - ColecoVision - SG1000",
+    "Tandy Color Computer": {
+        "catalogue": "Dragon and Tandy",
         "lookup": 0,
-        "default": "bluemsx",
+        "default": "librexroar",
         "friendly": [
-            "svi",
-            "svicoleco",
-            "svicolecovision"
+            "coco",
+            "coco2",
+            "coco3",
+            "dragon",
+            "dragon32",
+            "dragon64",
+            "mc10"
         ],
-        "bios": [],
+        "bios": [
+            {
+                "file": "bas13.rom",
+                "hash": "c2fc43556eb6b7b25bdf5955bd9df825"
+            },
+            {
+                "file": "extbas11.rom",
+                "hash": "21070aa0496142b886c562bf76d7c113"
+            },
+            {
+                "file": "coco3.rom",
+                "hash": "7233c6c429f3ce1c7392f28a933e0b6f"
+            },
+            {
+                "file": "coco3p.rom",
+                "hash": "4ae57e5a8e7494e5485446fefedb580b"
+            },
+            {
+                "file": "d32.rom",
+                "hash": "3420b96031078a4ef408cad7bf21a33f"
+            },
+            {
+                "file": "d64_1.rom",
+                "hash": "5f0bee59710e55f5880e74890912ed78"
+            },
+            {
+                "file": "d64_2.rom",
+                "hash": "fd91edce7be5e7c2d88e46b76956a8aa"
+            },
+            {
+                "file": "mc10.rom",
+                "hash": "f29e94ff36577ffb6a787959e45bfe85"
+            },
+            {
+                "file": "disk11.rom",
+                "hash": "8cab28f4b7311b8df63c07bb3b59bfd5"
+            },
+            {
+                "file": "ddos10.rom",
+                "hash": "1c965da49b6c5459b8353630aa1482e7"
+            }
+        ],
+        "runtime": "libretro",
         "libretro": {
-            "bluemsx": {
-                "name": "blueMSX",
-                "core": "bluemsx_libretro.so"
+            "librexroar": {
+                "name": "LibReXRoar",
+                "core": "librexroar_libretro.so",
+                "config": "LibReXRoar",
+                "bios_required": 1
             }
         },
-        "extra": 1
+        "namespace": "Tandy"
     },
     "Texas Instruments TI-83": {
-        "name": "Texas Instruments TI-83",
-        "namespace": "Computer",
         "catalogue": "Texas Instruments TI-83",
         "lookup": 0,
         "default": "numero",
@@ -3519,17 +4306,18 @@
                 "hash": "d4448d09bbfde687c04f9e3310e023ab"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "numero": {
                 "name": "Numero",
-                "core": "numero_libretro.so"
+                "core": "numero_libretro.so",
+                "config": "Numero",
+                "bios_required": 1
             }
         },
-        "extra": 1
+        "namespace": "Computer"
     },
     "The 3DO Company - 3DO": {
-        "name": "The 3DO Company - 3DO",
-        "namespace": "CD Consoles",
         "catalogue": "The 3DO Company - 3DO",
         "lookup": 0,
         "default": "opera",
@@ -3591,17 +4379,18 @@
                 "hash": "428577250f43edc902ea239c50d2240d"
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "opera": {
                 "name": "Opera",
-                "core": "opera_libretro.so"
+                "core": "opera_libretro.so",
+                "config": "Opera",
+                "bios_required": 1
             }
         },
-        "extra": 1
+        "namespace": "CD Consoles"
     },
     "Thomson MO-TO": {
-        "name": "Thomson MO-TO",
-        "namespace": "Computer",
         "catalogue": "Thomson MO-TO",
         "lookup": 0,
         "default": "theodore",
@@ -3611,36 +4400,18 @@
             "theodore"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "theodore": {
                 "name": "Theodore",
                 "core": "theodore_libretro.so",
+                "config": "theodore",
                 "bios_required": 0
             }
         },
-        "extra": 1
-    },
-    "TIC-80": {
-        "name": "TIC-80",
-        "namespace": "Fantasy Console",
-        "catalogue": "TIC-80",
-        "lookup": 0,
-        "default": "tic-80",
-        "friendly": [
-            "tic80",
-            "t80"
-        ],
-        "bios": [],
-        "libretro": {
-            "tic-80": {
-                "name": "TIC-80",
-                "core": "tic80_libretro.so"
-            }
-        }
+        "namespace": "Computer"
     },
     "Uzebox": {
-        "name": "Uzebox",
-        "namespace": "Fantasy Console",
         "catalogue": "Uzebox",
         "lookup": 0,
         "default": "uzem",
@@ -3648,17 +4419,17 @@
             "uzebox"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "uzem": {
                 "name": "Uzem",
-                "core": "uzem_libretro.so"
+                "core": "uzem_libretro.so",
+                "config": "Uzem"
             }
         },
-        "extra": 1
+        "namespace": "Fantasy Console"
     },
     "VeMUlator": {
-        "name": "VeMUlator",
-        "namespace": "Sega",
         "catalogue": "VeMUlator",
         "lookup": 0,
         "default": "vemulator",
@@ -3666,17 +4437,17 @@
             "vemulator"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "vemulator": {
                 "name": "VeMUlator",
-                "core": "vemulator_libretro.so"
+                "core": "vemulator_libretro.so",
+                "config": "VeMUlator"
             }
         },
-        "extra": 1
+        "namespace": "Sega"
     },
     "Vircon32": {
-        "name": "Vircon32",
-        "namespace": "Fantasy Console",
         "catalogue": "Vircon32",
         "lookup": 0,
         "default": "vircon32",
@@ -3689,16 +4460,17 @@
                 "hash": ""
             }
         ],
+        "runtime": "libretro",
         "libretro": {
             "vircon32": {
                 "name": "Vircon32",
-                "core": "vircon32_libretro.so"
+                "core": "vircon32_libretro.so",
+                "config": "Vircon32"
             }
-        }
+        },
+        "namespace": "Fantasy Console"
     },
     "WASM-4": {
-        "name": "WASM-4",
-        "namespace": "Fantasy Console",
         "catalogue": "WASM-4",
         "lookup": 0,
         "default": "wasm-4",
@@ -3706,17 +4478,17 @@
             "wasm4"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "wasm-4": {
                 "name": "WASM-4",
-                "core": "wasm4_libretro.so"
+                "core": "wasm4_libretro.so",
+                "config": "WASM-4"
             }
         },
-        "extra": 1
+        "namespace": "Fantasy Console"
     },
     "Watara Supervision": {
-        "name": "Watara Supervision",
-        "namespace": "Portable Consoles",
         "catalogue": "Watara Supervision",
         "lookup": 0,
         "default": "potator",
@@ -3725,16 +4497,17 @@
             "supervision"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "potator": {
                 "name": "Potator",
-                "core": "potator_libretro.so"
+                "core": "potator_libretro.so",
+                "config": "Potator"
             }
-        }
+        },
+        "namespace": "Portable Consoles"
     },
     "Wolfenstein 3D": {
-        "name": "Wolfenstein 3D",
-        "namespace": "Game Engine",
         "catalogue": "Wolfenstein 3D",
         "lookup": 0,
         "default": "ecwolf",
@@ -3745,17 +4518,18 @@
             "wolf"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "ecwolf": {
                 "name": "ECWolf",
                 "core": "ecwolf_libretro.so",
+                "config": "ecwolf",
                 "launcher": "ecwolf.sh"
             }
-        }
+        },
+        "namespace": "Game Engine"
     },
     "Zelda Classic": {
-        "name": "Zelda Classic",
-        "namespace": "Game Engine",
         "catalogue": "Zelda Classic",
         "lookup": 0,
         "default": "zc250x",
@@ -3764,17 +4538,21 @@
             "zeldac"
         ],
         "bios": [],
+        "runtime": "libretro",
         "libretro": {
             "zc210": {
                 "name": "Zelda Classic 2.10",
                 "core": "zc210_libretro.so",
+                "config": "Zelda Classic v2.10",
                 "bios_required": 0
             },
             "zc250x": {
                 "name": "Zelda Classic 2.50x",
                 "core": "zc250x_libretro.so",
+                "config": "Zelda Classic v2.50.x",
                 "bios_required": 0
             }
-        }
+        },
+        "namespace": "Game Engine"
     }
 }

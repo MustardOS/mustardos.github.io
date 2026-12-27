@@ -4,7 +4,6 @@ title: Glyph Gallery
 permalink: /themes/glyphs
 parent: Editors and Tools
 nav_order: 8
-has_toc: false
 ---
 
 # **Glyph Gallery**
@@ -65,4 +64,4 @@ need to draw the ones you want to change.
     </section>
 </div>
 
-<script src="{{ site.baseurl }}/assets/js/glyph-gallery.js"></script>
+{% include scripts.html names="tool-common glyph-gallery" %}

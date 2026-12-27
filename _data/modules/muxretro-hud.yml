@@ -1,8 +1,6 @@
 description: >
   The small on-screen readouts shown while you play.
 
-goback: muxretro-settings
-
 visible:
   - name: Show FPS
     icon: fpscounter
@@ -10,7 +8,7 @@ visible:
       A small readout in the corner of the screen while you play. <strong>Simple</strong> shows just the frame
       rate, and <strong>Detailed</strong> adds the timings behind it, including how the slowest frames compare
       to the average. Can also be switched on and off mid-game with the <strong>MENU+Y</strong> hotkey.
-  - name: Current Playtime
+  - name: Current Play Time
     icon: playtime
     desc: >
       A running timer in the corner showing how long you have been playing. It tucks itself away while the

@@ -2,6 +2,7 @@ manufacturer: Anbernic
 name: RG35XX H
 internal: rg35xx-h
 desc: A hardy horizontal retro mean machine.
+display_note: 1
 features:
   form: horizontal
   sticks: 2
@@ -10,9 +11,11 @@ features:
   hdmi: 1
   screen: "640x480"
 downloads:
-  - variant:
-    hash: 1c4ec46b83780d984b9316e6c59fa7d77e1cdfaeabcf2988527484a0e1ae6b0b
-    gofile: https://gofile.io/d/Z5mjpA05
-    mega: https://mega.nz/file/RrxgQJKb#Kr49Fss8htWNueDJ-Ge471i7Mm31aUPk80PC2aRWyLA
-    filen: https://app.filen.io/#/d/50b618fd-e4f7-4ec7-be79-ac3c60c229da%23474148326752356e3471766974514b2d6e69484e50364a7a444a65674c7a356a
-    torrent: MustardOS_RG35XX-H_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RG35XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 875488364
+    hash: e0b7d74f589ae50bc47b11b5651a5cdcac92503aff059da86f294c9ab21430af
+  - edition: low-fat
+    file: Low-Fat-Mustard_RG35XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 244166900
+    hash: 9a314bfba293c23322e8153334ec0871d76b30a18b68223ee52a01e59e7b82e3

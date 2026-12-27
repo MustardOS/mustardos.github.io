@@ -1,18 +1,12 @@
 description: >
-  Set up a game for someone else to join. Give your session a name, decide how you want to play together,
-  then start it and wait for your friend to arrive.
-
-goback: muxretro-netplay
+  Set up a game for someone else to join. Decide how you want to play together, then start the session and wait for
+  your friend to arrive. The session name and port are in <strong>Advanced Options</strong>.
 
 visible:
   - name: Status
     icon: network
     desc: >
       What your session is doing right now, still being set up, waiting for a player, or up and running.
-  - name: Host Name
-    icon: user
-    desc: >
-      The name other players see when they go looking for your game. Anything up to 48 characters.
   - name: Play Mode
     icon: controller
     desc: >
@@ -23,18 +17,21 @@ visible:
     icon: controller
     desc: >
       How many other people are allowed to join you.
-  - name: Host Port
+  - name: This Device
     icon: network
     desc: >
-      The numbered doorway others use to reach you. Leave it alone unless you have been told to change it.
+      The address of this device on your network. Read it out to anyone whose device cannot find your session,
+      so they can use <strong>Join by Address</strong>.
   - name: Host Session
     icon: network
     desc: >
-      Starts your session and begins listening for players. Once this is running, your friend can find you.
+      Starts your session and begins listening for players. When fewer players turn up than you set,
+      <strong>Start Now</strong> begins with the ones who have joined and confirmed their code.
   - name: Pairing Code
     icon: valid
     desc: >
-      An optional short code that a joining player must type in before they are let in.
+      A short code shown on both devices, so you can check you have connected to the right person before play
+      begins. Games that do not need it show Not Required.
   - name: Connection
     icon: performance
     desc: >
@@ -42,4 +39,4 @@ visible:
       more responsive for both players.
 
 tip:
-  - info: Set a **Pairing Code** when hosting over the internet, so only the people you invited can join.
+  - info: Compare the **Pairing Code** on both screens before you confirm, especially over the internet, so only the people you invited can join.

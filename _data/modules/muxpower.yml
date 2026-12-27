@@ -1,10 +1,7 @@
 description: >
-  The Power Settings module allows you to control how MustardOS manages power, performance, and idle behaviour. These 
-  settings define what happens when the device is left inactive, reaches low battery levels, or enters sleep mode. 
-  <br><br>You are also able to switch how the CPU behaves under normal and idle conditions, helping balance performance
-  with battery life.
-
-goback: muxconfig
+  Decide what your device does when you put it down, close the lid or run low on battery.<br><br>You can also choose
+  how hard the processor works while you are using the device and while it is idle. Slower settings make the battery
+  last longer.
 
 visible:
   - name: Sleep Function
@@ -14,6 +11,15 @@ visible:
       is pressed again, <strong>Instant Shutdown</strong> turns the device off, and the timed choices sleep first and
       then shut down if the device has not been woken in that time. <strong>Disabled</strong> does nothing. Holding
       the button down always shuts the device off.
+  - name: Sleep Mode
+    icon: sleep_mode
+    desc: >
+      How the device sleeps when the power button is pressed, the lid is closed or the idle timer runs out.
+      <strong>Kernel</strong> puts the whole system to sleep and uses the least battery. <strong>Userspace</strong>
+      keeps the device partly awake so it can watch the power button, and the lid on clamshell devices, which
+      drains the battery much faster and keeps the device warm, so a warning is shown when you choose it. The
+      RG34XX SP, RG35XX SP and RG SP use Userspace by default so that opening the lid wakes them, and every other
+      device uses Kernel.
   - name: Low Battery Indicator
     icon: battery
     desc: >
@@ -29,23 +35,31 @@ visible:
   - name: Mute on Display Timeout
     icon: idle_mute
     desc: >
-      Automatically mutes system audio when the display turns off due to inactivity.
-  - name: Idle Governor
+      Automatically mutes system audio when the display turns off due to inactivity. Wasabi music playing in the
+      background is paused instead, then carries on when you return.
+  - name: Idle Performance
     icon: gov_idle
     desc: >
-      Determines which CPU governor is applied during the idle display timeout.
-  - name: Default Governor
+      How hard the processor works once the device has gone idle. Powersave uses the least battery, and your normal
+      level returns as soon as you press a button.
+  - name: Default Performance
     icon: gov_default
     desc: >
-      Sets the CPU governor used during normal device operation.
+      How hard the processor works in the menus, and for content that has no level of its own. Automatic suits
+      nearly everything.
   - name: Screensaver Type
     icon: saver_type
+    link: muxsaver
     desc: >
       Choose which frontend screensaver is shown once the idle display timeout is reached, or disable it entirely.
+      Press <strong>Y</strong> to open <strong>Screensaver Options</strong> for the selected screensaver, such as its
+      colour, size or how many things it draws.
   - name: Screensaver Speed
     icon: saver_speed
     desc: >
       Adjust how quickly the frontend screensaver animates once it is active.
 
 tip:
-  - info: On the Anbernic H700 devices (the RG28XX, RG34XX, RG35XX and RG40XX families, the RG CubeXX and the RGSP), **Sleep Until Wake** uses the deepest standby the hardware has. Only the memory stays powered, and the power button is the only thing that wakes it, so it uses far less battery than the timed choices. Plugging in a charger does not wake it. The timed choices keep an alarm armed so the device can shut itself down later, which needs the lighter standby.
+  - info: Press **X** on Screensaver Type or Screensaver Speed to preview the screensaver, and **Y** on Screensaver Type to change its options.
+  - info: With **Kernel** sleep the device tries the kernel's own sleep first, and if the kernel refuses, for example while a computer is connected over USB, it falls back to **Userspace** sleep on its own. While a charger is plugged in the device always uses Userspace sleep, and unplugging the charger wakes it.
+  - info: The G350 and RG Vita Pro always use **Userspace** sleep, because their kernels do not wake from kernel sleep. On the RG40XX H, RG40XX V and RGCUBEXX the light controller is switched off while the device sleeps, unless the lights are in External mode.

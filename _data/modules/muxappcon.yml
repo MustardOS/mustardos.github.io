@@ -3,18 +3,16 @@ description: >
   processor is allowed to work while the application is running, and which control scheme it uses.<br><br>Anything
   set here affects only the application named at the top.
 
-goback: muxapp
-
 visible:
   - name: Name
     icon: app
     desc: >
       The application you are currently setting up.
-  - name: Governor
+  - name: Performance
     icon: governor
     desc: >
-      How the processor behaves while this application is running, whether keeping things calm and cool or letting
-      it stretch its legs.
+      How hard the processor works while this application is running, from Powersave up to Extreme. Automatic
+      suits nearly everything.
   - name: Control Scheme
     icon: control
     desc: >

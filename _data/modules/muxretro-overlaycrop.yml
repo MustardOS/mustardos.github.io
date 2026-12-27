@@ -2,8 +2,6 @@ description: >
   Trim the active overlay without changing the game viewport. Each edge can be adjusted separately or moved
   together with Centre Crop.
 
-goback: muxretro-settings
-
 visible:
   - name: Crop Top
     icon: croptop

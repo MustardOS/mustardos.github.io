@@ -1,10 +1,9 @@
 ---
 layout: module
-title: Content Option
+title: Content Options
 module: muxoption
 glyph: muxoption
 permalink: /tour/modules/muxoption
-parent: Explore Content
+parent: Explore
 nav_order: 1
-has_toc: false
 ---

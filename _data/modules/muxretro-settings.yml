@@ -1,9 +1,7 @@
 description: >
   Pickles settings are kept on one screen and arranged into sections. Press <strong>Left</strong> or
-  <strong>Right</strong> to move between them. Changes can be saved for this content, its core, or its directory.
+  <strong>Right</strong> to move between them. Changes can be saved for this content, its core or its folder.
   Options that cannot be used with the current content or settings are hidden until they apply.
-
-goback: muxretro
 
 sections:
   - name: Profiles
@@ -134,7 +132,7 @@ sections:
       - name: Show FPS
         icon: fpscounter
         desc: Choose when the frame rate counter is visible.
-      - name: Current Playtime
+      - name: Current Play Time
         icon: playtime
         desc: Show or hide the current session time.
       - name: Header Visibility
@@ -167,6 +165,10 @@ sections:
       - name: Rate Control
         icon: audioratecontrol
         desc: Allow small timing corrections that keep audio and video together.
+      - name: Speed Limiter
+        icon: fpslimit
+        desc: >
+          Hold the game to real time when it plays too fast or its sound keeps skipping.
 
   - name: Input
     desc: Assign controllers, remap each port, and configure shortcuts.
@@ -217,7 +219,7 @@ sections:
         desc: Choose how many earlier moments are kept when you load a state.
       - name: Save State Trash
         icon: state
-        desc: Choose how many deleted states remain available for restoration.
+        desc: Choose how many removed states remain available for restoration.
       - name: SRAM Flush
         icon: sram
         desc: Choose how often the content's own save memory is written to storage.
@@ -246,6 +248,13 @@ sections:
         icon: core
         link: muxretro-options
         desc: Change options provided by the current Libretro core. This is unavailable during Network Play.
+      - name: Content Clock
+        icon: clock
+        desc: >
+          Choose the time the game sees. <strong>Device Time</strong> uses the device clock.
+          <strong>Custom</strong> starts the clock at a year, month, day, hour and minute you set each
+          time the game runs, then lets it run on normally. This suits games with clocks or timed events,
+          and never changes the clock on your device.
       - name: Video Diagnostics
         icon: info
         link: muxretro-videodiagnostics
@@ -262,6 +271,10 @@ sections:
       - name: GPU Hard Sync
         icon: hardsync
         desc: Synchronise GPU work more closely with frame presentation.
+      - name: Content Startup Advance
+        icon: fastforward
+        desc: >
+          Skip a number of frames when content starts fresh, to get past logos and intros sooner.
       - name: State Thumbnail Size
         icon: state
         desc: Choose the image size used for save state previews.
@@ -277,5 +290,5 @@ sections:
 
 tip:
   - info: Tap <strong>MENU</strong> on a row for its help text. Hold <strong>MENU</strong> to move the settings aside and inspect the game picture.
-  - info: Back out with <strong>B</strong> after a change to choose This Content, This Core, This Directory, This Session Only, or Discard.
+  - info: Back out with <strong>B</strong> after a change to choose This Content, This Core, This Folder, This Session Only, or Discard.
   - info: Invalid or incomplete saved settings fall back to the last working settings or packaged defaults.

@@ -4,7 +4,6 @@ title: Virtual Terminal
 permalink: /web/terminal
 parent: Web Services
 nav_order: 5
-has_toc: false
 ---
 
 # **Virtual Terminal**

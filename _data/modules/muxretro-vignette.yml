@@ -2,8 +2,6 @@ description: >
   Add a shaped edge around the game picture. Vignette changes appear immediately, which makes it easy to tune the
   result while the settings remain open.
 
-goback: muxretro-settings
-
 visible:
   - name: Vignette
     icon: border

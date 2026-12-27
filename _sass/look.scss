@@ -1,0 +1,77 @@
+@use "tokens" as *;
+
+:root {
+    @include dark-colours;
+    --ink: #100808;
+    --row-on: #cbaa0f;
+    --row-bright: #efd614;
+    --tile-on: linear-gradient(#cbaa0f, #9c7400);
+    --focus: var(--accent);
+    --tip-text: var(--text);
+    --radius: 10px;
+    --radius-tile: 16px;
+    --radius-small: 6px;
+    --sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root[data-scheme="light"] {
+    @include light-colours;
+}
+
+@font-face {
+    font-family: "Noto Sans";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/noto-sans.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+*, ::before, ::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--canvas);
+    scroll-padding-top: $bar + 1rem;
+    scrollbar-color: var(--box-alt) transparent;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    font: 1rem/1.6 var(--sans);
+    overflow-wrap: break-word;
+    text-wrap-style: pretty;
+
+    &::before {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background: var(--backdrop);
+        content: "";
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        transition-duration: 0.01ms !important;
+    }
+}

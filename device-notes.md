@@ -4,7 +4,6 @@ title: Device Notes
 description: Hardware features that are switched off by default on some devices, and how to switch them back on.
 permalink: /devices/notes
 nav_order: 2
-has_toc: false
 ---
 
 # **Device Notes**
@@ -20,7 +19,7 @@ off by default, so MustardOS does not spend time at startup looking for a connec
 
 <div class="device-tags" markdown="0"><span>RG28XX H</span><span>RG35XX 2024</span><span>G350</span><span>Pixel 2</span></div>
 
-## HDMI Output
+## HDMI output
 
 The RG Vita Pro has an HDMI port, but we have switched its output off for now until it works reliably.
 
@@ -35,7 +34,7 @@ Each of these features can be switched back on from the device settings, which a
     <div class="guide-step"><strong>Press START on Device</strong>Highlight Device at the top of the list, press
         START and confirm the warning to open the <a href="/tour/modules/muxdevice">device settings</a>.</div>
     <div class="guide-step"><strong>Switch it on</strong>Set Network Integration or HDMI Integration to
-        Enabled, then restart your device.</div>
+        Enabled, then reboot your device.</div>
 </div>
 
 These settings change how MustardOS works with your hardware. Only switch on a feature your device can actually

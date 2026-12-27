@@ -2,8 +2,6 @@ description: >
   Which controller plays as which player, and what each button does. Up to four players are supported, and
   each one gets its own screen for button mapping and other per-player settings.
 
-goback: muxretro-settings
-
 visible:
   - name: Hotkeys
     icon: hotkeys

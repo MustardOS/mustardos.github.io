@@ -1,9 +1,6 @@
 description: >
-  The History module provides a quick way to revisit content you have recently played. It helps you track previously 
-  launched items, identify those saved to collections, and resume from where you left off.<br><br>This section is ideal 
-  for quickly continuing your gameplay or reviewing recent activity without browsing through your full library.
-
-goback: muxlaunch
+  Shows what you have played lately, so you can carry on with a game without looking for it in Explore. A star marks
+  anything that is also in one of your collections.
 
 visible:
   - name: Previously Played Content

@@ -6,8 +6,6 @@ description: >
   the Address, Subnet, Gateway, and DNS fields for manual configuration. Press <strong>Connect</strong> to save your
   changes and join the network, or press <strong>Y</strong> to forget a previously saved profile.
 
-goback: muxnetwork
-
 visible:
   - name: Profile Name
     icon: profile_name
@@ -17,7 +15,7 @@ visible:
   - name: Network Name
     icon: identifier
     desc: >
-      The SSID, or name, of the wireless network you want to connect to. Press <strong>X</strong> to scan for nearby
+      The SSID, or name, of the Wi-Fi network you want to connect to. Press <strong>X</strong> to scan for nearby
       networks and fill this in automatically.
   - name: Password
     icon: password

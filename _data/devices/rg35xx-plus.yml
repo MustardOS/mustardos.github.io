@@ -2,6 +2,7 @@ manufacturer: Anbernic
 name: RG35XX PLUS
 internal: rg35xx-plus
 desc: A good sized vertical handheld with a 3.5" display.
+display_note: 1
 features:
   form: vertical
   sticks: 0
@@ -10,9 +11,11 @@ features:
   hdmi: 1
   screen: "640x480"
 downloads:
-  - variant:
-    hash: 1417ed2b379a246282237d373fd97c2d0be851ebc3d3887821f4a2f2b72c7a2d
-    gofile: https://gofile.io/d/aqbcuW8O
-    mega: https://mega.nz/file/hyw2DTjb#UZzJ2cyByiXWITSBSihr7HHJWetq2nlHwCWrIb7DTok
-    filen: https://app.filen.io/#/d/349810b1-32f2-4911-9366-735c83b0e339%237a477670345a664661446f4e56546b5973334937356751393041434957425263
-    torrent: MustardOS_RG35XX-PLUS_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RG35XX-PLUS_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 875787688
+    hash: 8993bc00d365157c7f73ab5743919eb622f4743ae904ad7fbc2212dc2bc64b9a
+  - edition: low-fat
+    file: Low-Fat-Mustard_RG35XX-PLUS_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 244314800
+    hash: cd5222507eb9de6a4489a89589a5a383923dccd850af062b43a699573744f1ba

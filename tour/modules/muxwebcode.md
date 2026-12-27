@@ -6,6 +6,5 @@ glyph: muxconnect
 permalink: /tour/modules/muxwebcode
 parent: Connectivity
 nav_order: 6
-has_toc: false
 ---
 

@@ -1,8 +1,6 @@
 description: >
   Rumble, and how the sticks respond. These settings apply to every player at once.
 
-goback: muxretro-settings
-
 visible:
   - name: Rumble
     icon: rumble

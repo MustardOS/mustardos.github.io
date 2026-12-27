@@ -4,19 +4,18 @@ title: RetroArch
 permalink: /systems/misc/retroarch
 parent: Miscellaneous
 grand_parent: Systems
-nav_enabled: true
-has_children: false
-has_toc: false
 ---
+
+# **RetroArch**
 
 ![](../assets/images/retroarch_logo.png)
 
 {: .note-title}
 > NOTE
 >
-> This page serves as a quick reference for RetroArch configuration.
+> This page is a quick reference for RetroArch configuration.
 
-## RetroArch Configuration Priority
+## RetroArch configuration priority
 
 RetroArch applies configurations in the following order. These files are kept on the system partition and can be
 reached over **Secure Shell** from Web Services.
@@ -26,16 +25,16 @@ reached over **Secure Shell** from Web Services.
 - Apply Content Directory Overrides - `/opt/muos/share/info/config/<corename>/<directoryname>.cfg` - `<directoryname>.rmp`
 - Apply Game Overrides - `/opt/muos/share/info/config/<corename>/<gamename>.cfg` - `<gamename>.rmp`
 
-## Modifying RetroArch Settings
+## Modifying RetroArch settings
 
-### Global Settings
+### Global settings
 
 This is for changes to the RetroArch configuration that should apply to all games. From the MustardOS Main
 Menu, choose Applications then RetroArch. All global settings can be found by entering the **Settings** menu item from
 this screen. To save any changes, return to the RetroArch **Main Menu**. Select **Configuration File**. Select **Save
 Current Configuration**
 
-### Core, Directory, and Game Overrides
+### Core, directory and game overrides
 
 {: .note}
 > These settings can only be modified once a game is loaded.
@@ -45,7 +44,7 @@ need to go back a level if you wish to access the **Settings** option used earli
 go back to the **Quick Menu** and select **Overrides**. From here you can choose to save your changes as Game, Content
 Directory, or Core override.
 
-### Other Configuration Options
+### Other configuration options
 
 There are some settings in RetroArch that are not covered by the Global and Override configurations. These are Remaps,
 Core Options, and Shaders. Much like Overrides, these can only be modified once a game is loaded. In the RetroArch *
@@ -56,7 +55,7 @@ Core Options, and Shaders. Much like Overrides, these can only be modified once 
 From the **Quick Menu** select **Controls**. Make any changes then select Manage Remap Files. Here you can choose to
 save changes as Game, Content Directory, or Core remap.
 
-### Core Options
+### Core options
 
 From the **Quick Menu** select **Core Options**. Make any changes then select Manage Core Options. Here you can choose
 to save changes as Game or Content Directory.
@@ -73,24 +72,24 @@ as Game, Content Directory, or Core shader preset.
 If you would like to enable RetroAchievements it is best to make these changes in the RetroArch Global Config.  
 You will need to create a RetroAchievements account: [https://retroachievements.org/](https://retroachievements.org/)
 
-### Enabling Achievements
+### Enabling achievements
 
 Settings -> Achievements -> Achievements: On  
 Make sure you also enter your Username and Password on this screen.
 
-### Enabling Achievement Notifications
+### Enabling achievement notifications
 
 Settings -> User Interface -> On-Screen Display -> On-Screen Notifications -> Graphics Widgets: On  
 It is also advisable on this screen to set:  
 Scale Graphics Widgets Automatically: Off  
 Graphics Widgets Scale Override: 1.30x
 
-### More Achievement Information
+### More achievement information
 
 To show more Achievement details.  
 Settings -> User Interface -> Menu Item Visibility -> Show Menu Sub-Labels: On
 
-### Check Achievement Progress
+### Check achievement progress
 
 While a game is loaded.   
 Quick Menu -> Achievements

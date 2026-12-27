@@ -10,9 +10,11 @@ features:
   hdmi: 0
   screen: "640x480"
 downloads:
-  - variant:
-    hash: 2867348a96625171947aee87d499878982a8107eb62edc145a10676b3ca05d59
-    gofile: https://gofile.io/d/QU5X4WDb
-    mega: https://mega.nz/file/Qzp0VCjQ#A1PqTJp1HMPQ9rWMMjzgQ049U9LgQyNCgceLWIHAa2U
-    filen: https://app.filen.io/#/d/4d61a82c-c276-42b6-9e37-29476c555a38%234e4e5339316e7639514545345241485f505f396c59616c344d644d5031306e52
-    torrent: MustardOS_RK-G350-V_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RK-G350-V_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 852221788
+    hash: bc9e387ea9881272ac79d942605b74ad97c3cb347cea90ce20048e127f20bc76
+  - edition: low-fat
+    file: Low-Fat-Mustard_RK-G350-V_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 234808980
+    hash: 918c60b87338537a32a45877f7bcff769a6ba9307007faa2c0406fd14f801681

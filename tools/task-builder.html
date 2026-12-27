@@ -1,0 +1,82 @@
+---
+layout: default
+title: Task Builder
+permalink: /tools/task-builder
+parent: Editors and Tools
+nav_order: 12
+---
+
+<h1><strong>Task Builder</strong></h1>
+
+<p>Put together a script for the <a href="/tasks">Task Toolkit</a> with a progress screen, messages and a question if you
+    want one. Fill in the commands each step should run, then download the script and copy it to your device.
+    <a href="/tasks/writing">Writing Your Own Tasks</a> explains every part of it.</p>
+
+<div class="tool" id="task-tool">
+    <div class="toolbar">
+        <select id="task-example" autocomplete="off" aria-label="Start from an example">
+            <option value="">Start from an example</option>
+            <option value="count">Count my games</option>
+            <option value="copy">Copy screenshots to SD2</option>
+            <option value="tidy">Clear old logs</option>
+        </select>
+        <button id="task-download" class="primary" type="button">Download</button>
+        <button id="task-copy" type="button">Copy</button>
+        <span id="task-status" class="status" role="status"></span>
+    </div>
+
+    <section class="panel">
+        <div class="setup">
+            <label><span>Name in the menu</span><input id="task-name" autocomplete="off" maxlength="60"></label>
+            <label><span>Icon</span>
+                <select id="task-icon" autocomplete="off">
+                    {%- for file in site.static_files %}{% if file.path contains "/glyphs/muxtask/" %}
+                    <option{% if file.basename == "star" %} selected{% endif %}>{{ file.basename }}</option>
+                    {%- endif %}{% endfor %}
+                </select>
+            </label>
+            <label class="wide"><span>What it does</span><input id="task-help" autocomplete="off" maxlength="200"></label>
+        </div>
+        <p class="help">Shown when someone presses <strong>Menu</strong> on the task.</p>
+
+        <div class="section">
+            <div class="section-head">
+                <h2>Steps</h2>
+                <div class="section-actions"><button id="task-add" type="button">Add Step</button></div>
+            </div>
+            <div id="task-steps" class="entries"></div>
+            <p class="help">A step stops the task with an error when its last command fails.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-head"><h2>Options</h2></div>
+            <div class="entries">
+                <label class="check"><input type="checkbox" id="task-ask"> Ask before starting</label>
+                <label id="task-question-field" hidden><span>Question</span><input id="task-question" autocomplete="off" maxlength="200"></label>
+                <label class="check"><input type="checkbox" id="task-cancel"> Let <strong>B</strong> stop it part way</label>
+                <label><span>Message at the end</span><input id="task-done" autocomplete="off" maxlength="120"></label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-head"><h2>Script</h2></div>
+            <textarea id="task-text" readonly spellcheck="false" aria-label="Script"></textarea>
+        </div>
+    </section>
+</div>
+
+<h2>Putting it on your device</h2>
+
+<div class="guide-steps">
+    <div class="guide-step"><strong>Copy it over</strong>Open <b>File Management</b> in the
+        <a href="/web/dashboard">Web Dashboard</a>, go to <code>share/task</code> on the system storage and upload the
+        file.</div>
+    <div class="guide-step"><strong>Make it runnable</strong>Choose <b>Permissions</b> for the file and tick every
+        <b>Execute</b> box.</div>
+    <div class="guide-step"><strong>Run it</strong>Open <b>Applications &gt; Task Toolkit</b> on the device.</div>
+</div>
+
+<p class="warning">Tasks run with full access to the device. Check any command that moves or removes files on something
+    you can afford to lose first.</p>
+
+{% include scripts.html names="tool-common task-builder" %}

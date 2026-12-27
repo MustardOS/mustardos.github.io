@@ -3,9 +3,7 @@ layout: default
 title: Press Kit
 permalink: /press
 parent: Welcome
-nav_enabled: true
 nav_order: 2
-has_toc: false
 ---
 
 # **Press Kit**

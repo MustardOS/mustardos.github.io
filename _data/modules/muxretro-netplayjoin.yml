@@ -2,38 +2,35 @@ description: >
   Connect to a game someone else is hosting. If you are both on the same home network, MustardOS can find
   their session for you. If they are somewhere else, they will need to pass you an address to type in.
 
-goback: muxretro-netplay
-
 visible:
   - name: Status
     icon: network
     desc: >
       Whether you are connected, still trying, or waiting for the host to let you in.
+  - name: Join Found Session
+    icon: search
+    desc: >
+      Sessions hosted on your network show up here by themselves while this menu is open. When more than one
+      turns up, press <strong>Left</strong> or <strong>Right</strong> to step between them.
+  - name: Join by Address
+    icon: network
+    desc: >
+      Type in the address your friend gave you, for playing with somebody who is not on your network. A port
+      can follow the address, and the last address you joined is kept for next time.
   - name: Play Mode
     icon: controller
     desc: >
       Whether you get your own controller in the game or share one with the host. This normally follows
       whatever the host chose.
-  - name: Find LAN Sessions
-    icon: search
-    desc: >
-      Look for games being hosted on the same home network as you, with no address to type in.
-  - name: Join Found Session
-    icon: network
-    desc: >
-      Connect to whichever session you picked from the list of games found nearby.
-  - name: Join by Address
-    icon: network
-    desc: >
-      Type in the address your friend gave you, for playing with somebody who is not on your network.
   - name: Confirm Pairing
     icon: valid
     desc: >
-      Enter the short code the host gave you, if they set one up.
+      Agree that the code shown here matches the one on the screen of the host. The game starts once both ends
+      confirm.
   - name: Connection
     icon: performance
     desc: >
       How quick the link between the two of you is, in milliseconds. Smaller numbers feel more responsive.
 
 tip:
-  - info: Nothing showing under **Find LAN Sessions**? Check that the host has actually started their session, and that you are both on the same wireless network. A guest network keeps devices apart.
+  - info: Nothing showing under **Join Found Session**? Check that the host has actually started their session, and that you are both on the same Wi-Fi network. A guest network keeps devices apart.

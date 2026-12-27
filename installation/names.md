@@ -4,7 +4,6 @@ title: Friendly Names and Tags
 permalink: /installation/names
 nav_order: 11
 parent: Installation
-has_children: false
 ---
 
 # **Friendly Names and Tags**
@@ -20,7 +19,7 @@ finished file to your computer.
 
 ## Friendly folders
 
-`folder.json` maps the real folder name to the label shown in Explore Content. Keys are lowercase.
+`folder.json` maps the real folder name to the label shown in Explore. Keys are lowercase.
 
 ```json
 {
@@ -33,23 +32,47 @@ Friendly folder display must also be enabled in the frontend settings.
 
 ## Global game names
 
-`global.json` maps a content filename to its displayed name. Remove the final file extension and make the key
-lowercase.
+`global.json` renames content in every folder.
+
+- Each key is the content file name without its final extension.
+- Each value is the name shown in the content list.
+- Write every key in lowercase.
+- `SMSmemtest.sms` uses the key `smsmemtest`.
+- Entries in this file override the internal lookup table.
 
 ```json
 {
-  "f-zero - maximum velocity (usa, europe)": "F-Zero: Maximum Velocity"
+  "f-zero - maximum velocity (usa, europe)": "F-Zero: Maximum Velocity",
+  "smsmemtest": "Sega Master System Memory Test"
 }
 ```
 
 ## Names for one content folder
 
-A folder-specific lookup uses the ROM folder's exact basename as its JSON filename. Content in `ROMS/GBA`, for
-example, uses `GBA.json`. Its entries follow the same lowercase, extension-free key format as `global.json`.
+A folder file renames content in one folder only.
 
-When a folder-specific file exists, MustardOS uses it for that directory and ignores `global.json` there. A missing
-entry can still use MustardOS' internal catalogue lookup before falling back to the original
-filename.
+- Name the file after the content folder.
+- Content in `ROMS/GBA` uses `GBA.json`.
+- Content in `ROMS/Karashi Test` uses `Karashi Test.json`.
+- Match the folder name exactly, including capitals and spaces.
+- Keep the file in `MUOS/info/name` next to `global.json`.
+- Keys follow the same lowercase format as `global.json`.
+
+A folder file replaces `global.json` for that folder.
+
+- MustardOS ignores `global.json` in any folder that has its own file.
+- Copy any global names you still want into the folder file.
+- Content without an entry falls back to the internal lookup table.
+- Content without any match shows its original file name.
+
+## Which name is shown
+
+MustardOS checks these sources in order for each piece of content.
+
+1. The folder file, such as `GBA.json`.
+2. `global.json`, when no folder file exists.
+3. The internal lookup table.
+4. The original file name.
 
 ## Tags
 

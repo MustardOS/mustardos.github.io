@@ -1,8 +1,6 @@
 description: >
-  Select the correct regional timezone for your device. This ensures that the displayed system time, file timestamps, 
-  and scheduled operations match your local region and daylight saving rules.
-
-goback: muxrtc
+  Choose the timezone you live in, so the clock and the times saved with your files are right, including when daylight
+  saving starts and ends.
 
 visible:
   - name: Timezone Region

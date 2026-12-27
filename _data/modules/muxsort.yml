@@ -1,10 +1,7 @@
 description: >
-  Fine tune the order that content appears in when browsing. Each row represents a category of content, Default,
-  Collection, History, or a specific content tag, and lets you set a priority level from 1 to 100 that decides where
-  items in that category sit relative to everything else within the Content Explorer.<br><br>A higher priority moves
-  matching content further up the list, while a lower value pushes it further down.
-
-goback: muxcustom
+  Decide what appears first in Explore. Each row is a kind of content, such as Collection, History or one of your
+  tags, and has a priority from 1 to 100.<br><br>A higher number moves that content up the list and a lower number
+  moves it down.
 
 visible:
   - name: Default
@@ -52,10 +49,10 @@ visible:
     icon: homebrew
     desc: >
       Sets the sorting priority for content tagged as <strong>Homebrew</strong>.
-  - name: Inprogress
+  - name: In Progress
     icon: inprogress
     desc: >
-      Sets the sorting priority for content tagged as <strong>Inprogress</strong>.
+      Sets the sorting priority for content tagged as <strong>In Progress</strong>.
   - name: Patched
     icon: patched
     desc: >

@@ -4,20 +4,9 @@ title: TIC-80
 permalink: /systems/fantasy/tic80
 parent: Fantasy Console
 grand_parent: Systems
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "TIC-80"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **TIC-80**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

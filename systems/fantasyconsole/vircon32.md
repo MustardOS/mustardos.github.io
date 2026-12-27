@@ -4,20 +4,9 @@ title: Vircon32
 permalink: /systems/fantasy/vircon32
 parent: Fantasy Console
 grand_parent: Systems
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Vircon32"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Vircon32**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

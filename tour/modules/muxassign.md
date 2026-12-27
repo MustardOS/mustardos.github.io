@@ -1,10 +1,10 @@
 ---
 layout: module
 title: Core
+full_title: Content Core
 module: muxassign
 glyph: muxassign
 permalink: /tour/modules/muxassign
-parent: Content Option
+parent: Content Options
 nav_order: 1
-has_toc: false
 ---

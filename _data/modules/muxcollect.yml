@@ -1,9 +1,6 @@
 description: >
-  The Collection module allows you to organise and group your favourite content into personalised sets. Folders can 
-  be created to sort collections by theme, genre, or platform, while individual items can be freely combined across 
-  systems.<br><br>It provides an easy and flexible way to curate and access the content you enjoy most.
-
-goback: muxlaunch
+  Collections keep your favourites together. Make folders for whatever suits you, such as a genre, a system or the
+  games you want to finish this year, and mix content from different systems in the same one.
 
 visible:
   - name: Collection Folder

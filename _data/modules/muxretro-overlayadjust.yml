@@ -2,8 +2,6 @@ description: >
   Move and resize the active overlay independently from the game viewport. Changes appear immediately over the game
   picture.
 
-goback: muxretro-settings
-
 visible:
   - name: X Offset
     icon: viewportx

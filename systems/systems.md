@@ -2,9 +2,7 @@
 layout: systems_category
 title: Systems
 permalink: /systems
-nav_enabled: true
 nav_order: 6
-has_children: true
 description: Choose a system category for setup notes, supported content and BIOS information.
 ---
 
@@ -17,7 +15,7 @@ friendly names and launch settings. It is separate from the emulator or core use
 1. Place content under `ROMS` on SD1, SD2 or supported USB storage.
 2. Use a recognisable folder name. MustardOS normalises spaces, hyphens, underscores and common aliases when it
    performs automatic assignment.
-3. Open the folder in Explore Content. MustardOS creates a directory assignment when a known folder name is found.
+3. Open the folder in Explore. MustardOS creates a folder assignment when a known folder name is found.
 4. Open Content Options and choose **Core** whenever you want to change the system, core or player.
 5. Place any required BIOS files in the BIOS location shown on the relevant system page. Content on a core that
    cannot run without a BIOS stops at launch and lists the files it needs.
@@ -37,5 +35,5 @@ friendly names and launch settings. It is separate from the emulator or core use
 Pickles and RetroArch use the same installed Libretro core file where the core supports both players. External
 entries use their own launcher scripts and may be restricted to a device or processor architecture.
 
-[Read the Core Assignment guide]({{site.baseurl}}/systems/cores){: .btn .btn-primary }
-[Open the manifest reference]({{site.baseurl}}/systems/manifests){: .btn }
+[Read the Core Assignment Guide]({{site.baseurl}}/systems/cores){: .btn .btn-primary }
+[Open the Manifest Reference]({{site.baseurl}}/systems/manifests){: .btn }

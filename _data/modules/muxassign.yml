@@ -3,8 +3,6 @@ description: >
   the compatible Pickles, RetroArch, and external choices installed on your device. It opens automatically when
   content has no assignment, and can also be opened from Content Options.
 
-goback: muxoption
-
 visible:
   - name: Namespace
     icon: system
@@ -24,10 +22,9 @@ visible:
   - name: Assignment Scope
     icon: default
     desc: >
-      Apply the choice to the selected content, the current directory, or the current directory and its
-      subdirectories. You can also leave existing assignments unchanged.
+      Apply the choice to the selected content, the current folder, or the current folder and its
+      subfolders. You can also leave existing assignments unchanged.
 
 tip:
-  - info: Use a content assignment for a game that needs a different core. Use a directory assignment when a whole system should launch the same way.
-  - info: Core Management in Configuration installs and updates the Libretro cores available here.
-  - info: Many more systems and cores are hidden to keep these lists short. Enable Additional Cores in Advanced to show them.
+  - info: Use a content assignment for a game that needs a different core. Use a folder assignment when a whole system should launch the same way.
+  - info: Every Libretro core comes with MustardOS, and an update to MustardOS brings newer versions.

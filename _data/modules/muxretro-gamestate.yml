@@ -2,16 +2,14 @@ description: >
   Save and restore progress with screenshot previews. Press <strong>Left</strong> or <strong>Right</strong> to move
   between States, History, and Trash when those sections contain items.
 
-goback: muxretro
-
 sections:
   - name: States
     desc: The states stored for the current content.
     items:
-      - name: Quicksave
+      - name: Quick Save
         icon: state
         desc: A dedicated slot used by the Quick Save and Quick Load shortcuts.
-      - name: Autosave
+      - name: Auto Save
         icon: state
         desc: The automatic state maintained according to the Auto Save setting.
       - name: Timeline
@@ -31,12 +29,12 @@ sections:
         icon: state
         desc: Press <strong>A</strong> on a History entry to return to that moment.
   - name: Trash
-    desc: Deleted states kept according to the Save State Trash setting.
+    desc: Removed states kept according to the Save State Trash setting.
     items:
       - name: Restore
         icon: state
-        desc: Press <strong>A</strong> to return a deleted state to the States section.
-      - name: Delete
+        desc: Press <strong>A</strong> to return a removed state to the States section.
+      - name: Remove
         icon: state
         desc: Press <strong>X</strong> to remove one item permanently.
       - name: Empty
@@ -47,3 +45,4 @@ tip:
   - info: Press <strong>L</strong> or <strong>R</strong> to switch between the list and the full screenshot preview.
   - info: State thumbnails are captured without the Pickles header or frame rate counter.
   - info: The Advanced section of Settings controls thumbnail size. Storage controls the History and Trash limits.
+  - info: Every kind of save state is compared on the [Save States](/docs/infrastructure/save-states) page, with examples of timeline saves and History.

@@ -2,8 +2,6 @@ description: >
   Swap between the discs of multi-disc content, such as titles that span more than one CD. This screen only
   appears in the Pickles Menu when the loaded content actually reports more than one disc image.
 
-goback: muxretro
-
 visible:
   - name: Eject / Insert Disc
     icon: eject

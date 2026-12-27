@@ -2,8 +2,6 @@ description: >
   Shows how much room is used and how much is left on every storage device attached to your system.<br><br>The first section lists all of your storage together. Move right and
   each device gets a section of its own, going into rather more detail about what it is and how it is holding up.
 
-goback: muxinfo
-
 sections:
   - name: All Storage
     desc: >

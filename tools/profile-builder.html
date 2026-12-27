@@ -4,7 +4,6 @@ title: Profile Builder
 permalink: /tools/profile-builder
 parent: Editors and Tools
 nav_order: 10
-has_toc: false
 ---
 
 <h1><strong>Profile Builder</strong></h1>
@@ -16,8 +15,8 @@ has_toc: false
     also go in a <code>MUOS/profile</code> folder on that drive, or on a second card in the device. A profile for new devices
     can also install MustardOS automatically, as described under <a href="#profile-install">New Device Install</a>.</p>
 
-<p>Profiles never contain wireless network details, kiosk restrictions, Danger Settings or your passcode, so they are
-    safe to share. To connect a new card to wifi, see <a href="#network-settings-profile">Network Settings Profile</a> below.</p>
+<p>Profiles never contain Wi-Fi network details, kiosk restrictions, Danger Settings or your passcode, so they are
+    safe to share. To connect a new card to Wi-Fi, see <a href="#network-settings-profile">Network settings profile</a> below.</p>
 
 
 <div class="tool" id="profile-tool">
@@ -45,7 +44,7 @@ has_toc: false
 
     <section class="panel" id="profile-install">
         <div class="section-head">
-            <h2>New Device Install</h2>
+            <h2>New device install</h2>
         </div>
         <p>These options are saved only by <strong>Download for New Devices</strong>. With automatic install enabled,
             a freshly flashed card skips the installer screen and prepares primary storage with the
@@ -84,19 +83,19 @@ has_toc: false
 
 <div class="tool">
     <details class="panel profile-section" id="network-settings-profile">
-        <summary><h2>Network Settings Profile</h2></summary>
+        <summary><h3>Network settings profile</h3></summary>
 
-        <p>For your security, the builder never handles network details. To have a freshly flashed card join a wifi
+        <p>For your security, the builder never handles network details. To have a freshly flashed card join a Wi-Fi
             network from its first start, create a plain text file named <code>wifi.conf</code> next to
             <code>profile.conf</code> on the <strong>MustardOS Installer</strong> drive. Most networks only need two lines:</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssid=My Network
-pass=my wifi password</code></pre></div></div>
+pass=my Wi-Fi password</code></pre></div></div>
 
         <p>To give the device a fixed address, add the address lines as well:</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssid=My Network
-pass=my wifi password
+pass=my Wi-Fi password
 type=static
 address=192.168.0.123
 subnet=24
@@ -121,5 +120,4 @@ dns=1.1.1.1</code></pre></div></div>
     </details>
 </div>
 
-<script src="{{ site.baseurl }}/assets/js/tool-storage.js"></script>
-<script src="{{ site.baseurl }}/assets/js/profile-builder.js"></script>
+{% include scripts.html names="tool-common device-link tool-storage profile-builder" %}

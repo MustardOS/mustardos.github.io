@@ -2,13 +2,13 @@
 layout: default
 title: Releases
 permalink: /release
-nav_enabled: true
+description: Every MustardOS release, with its highlights and list of changes.
 nav_order: 1
-has_children: true
-has_toc: false
 ---
 
 # **MustardOS Releases**
+
+Coming from an older version? [See everything that has changed since](/release/changes).
 
 {% assign all_releases = "" | split: "" %}
 {% for item in site.data.releases %}
@@ -37,7 +37,7 @@ has_toc: false
 - [{{ rel.ver }} {{ rel.code }}](/release/progress/{{ rel.ver | replace: '.', '_' }})
   {% endfor %}
   {% else %}
-  _No progress releases available._
+  _No release is in progress._
   {% endif %}
 
 ## **Archive**

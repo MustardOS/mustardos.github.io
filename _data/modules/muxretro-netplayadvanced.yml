@@ -1,0 +1,32 @@
+description: >
+  Settings most sessions never need to change. They cover how your session appears to others, which port it uses and
+  what happens when a connection slows down or drops.
+
+visible:
+  - name: Host Name
+    icon: user
+    desc: >
+      The name other players see when your session turns up in their list, up to 48 characters.
+  - name: Host Port
+    icon: network
+    desc: >
+      Which of the five available ports the session listens on. Change it only when something else on your
+      network already uses one, or your router blocks it.
+  - name: Input Delay
+    icon: controller
+    desc: >
+      How many frames of input are held back so every device has each press in time, either
+      <strong>Automatic</strong> or fixed from two to eight. Automatic raises the delay as soon as the
+      connection gets worse and lowers it again once it has been steady for a few seconds. Only the setting of
+      the host is used.
+  - name: Connection Timeout
+    icon: performance
+    desc: >
+      How long to wait for a player who has gone quiet before treating their connection as dropped, from 5 to
+      30 seconds. The default is 10. Raise it on a patchy connection.
+  - name: Reconnect Window
+    icon: network
+    desc: >
+      How long a session waits for a dropped player to come back, up to 60 seconds. The default is 30. The
+      game pauses for everyone until they are back, then all devices pick up from the game of the host.
+      <strong>Off</strong> ends the session straight away.

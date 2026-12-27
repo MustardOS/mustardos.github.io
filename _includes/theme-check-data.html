@@ -1,0 +1,10 @@
+{%- assign glyph_files = site.static_files | where_exp: "file", "file.path contains '/tour/assets/glyphs/'" -%}
+<script id="theme-data" type="application/json">
+{
+    "scheme": {{ site.data.theme_scheme.scheme | jsonify }},
+    "modules": {{ site.data.theme_scheme.modules | jsonify }},
+    "glyphs": [{%- for file in glyph_files -%}{%- if file.extname == ".svg" -%}{{ file.path | remove_first: "/tour/assets/glyphs/" | remove: ".svg" | jsonify }},{%- endif -%}{%- endfor -%}null],
+    "sounds": ["back", "confirm", "error", "info_close", "info_open", "keypress", "muos", "navigate", "option", "reboot", "shutdown", "startup"],
+    "resolutions": ["320x240", "640x480", "720x480", "720x576", "720x720", "1024x768", "1280x720", "1366x768", "1920x1080"]
+}
+</script>

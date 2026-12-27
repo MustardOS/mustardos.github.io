@@ -1,0 +1,105 @@
+# The top bar and the left menu. A page listed under a group brings its child pages with it, in nav_order.
+# Glyphs come from tour/assets/glyphs, and icon takes the path of any other picture.
+
+top:
+  - title: Grand Tour
+    url: /tour
+  - title: Systems
+    url: /systems
+  - title: Themes
+    url: /themes
+  - title: Tools
+    url: /tools
+  - title: Releases
+    url: /release
+
+aside:
+  - title: Community
+    url: https://community.muos.dev/
+  - title: Discord
+    url: https://discord.gg/mustardos-1152022492001603615
+  - title: Support
+    url: https://ko-fi.com/xonglebongle
+
+action:
+  title: Download
+  url: /devices
+
+# light or dark, used until a visitor chooses
+scheme: dark
+
+width:
+  default: 1600px
+  choices:
+    - title: Full width
+      size: 100vw
+    - title: 1920 pixels
+      size: 1920px
+    - title: 1760 pixels
+      size: 1760px
+    - title: 1600 pixels
+      size: 1600px
+    - title: 1440 pixels
+      size: 1440px
+    - title: 1280 pixels
+      size: 1280px
+
+groups:
+  - name: Introduction
+    pages:
+      - title: Welcome
+        glyph: muxlaunch/info
+      - title: Handy Hotkeys
+        glyph: muxretro/hotkeys
+      - title: Supporting MustardOS
+        glyph: muxtask/star
+      - title: How MustardOS Works
+        glyph: muxretro/manual
+
+  - name: Getting Started
+    pages:
+      - title: Supported Devices
+        glyph: muxretro/coredevice
+      - title: Device Notes
+        glyph: muxinfo/detail
+      - title: Installation
+        glyph: muxtheme/download
+      - title: Releases
+        glyph: muxbackup/package
+      - title: Roadmap
+        glyph: muxretro/timeline
+      - title: Contributing
+        glyph: muxprofile/user
+
+  - name: Documentation
+    pages:
+      - title: Grand Tour
+        glyph: muxlaunch/explore
+      - title: Systems
+        glyph: muxassign/system
+      - title: Themes
+        glyph: muxconfig/theme
+      - title: Web Services
+        glyph: muxconfig/connect
+      - title: Task Toolkit
+        glyph: muxapp/task
+      - title: Editors and Tools
+        glyph: muxretro/settings
+      - title: Roux
+        icon: assets/images/roux.svg
+
+  - name: Community
+    pages:
+      - title: The MustardOS Crew
+        glyph: muxinfo/credit
+      - title: Release Songs
+        glyph: muxapp/music
+    links:
+      - title: Discord
+        url: https://discord.gg/mustardos-1152022492001603615
+      - title: Forum
+        url: https://community.muos.dev/
+      - title: IRC
+        url: https://web.libera.chat/#MustardOS
+      - title: Merch
+        url: https://shop.muos.dev/

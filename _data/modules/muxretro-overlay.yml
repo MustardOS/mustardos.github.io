@@ -2,8 +2,6 @@ description: >
   A detailed reference for the Overlay section of Pickles Settings. Use a repeating built-in pattern or downloaded
   artwork, then position it independently from the game viewport.
 
-goback: muxretro-settings
-
 visible:
   - name: Overlay
     icon: overlay

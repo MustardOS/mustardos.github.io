@@ -4,20 +4,9 @@ title: Sega 32X
 parent: Home Console
 grand_parent: Systems
 permalink: /systems/homeconsole/sega32x
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Sega 32X"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Sega 32X**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

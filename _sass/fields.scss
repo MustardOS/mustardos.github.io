@@ -1,0 +1,20 @@
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), select, textarea) {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-small);
+    background: var(--bg);
+    color: var(--text);
+}
+
+:where(input, select, textarea):focus {
+    border-color: var(--accent);
+}
+
+:where(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+:where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) {
+    accent-color: var(--accent);
+}

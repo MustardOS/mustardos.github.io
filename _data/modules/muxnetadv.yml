@@ -1,9 +1,6 @@
 description: >
-  The Network Settings module provides fine control over how the system handles wireless and wired network connections 
-  during startup, compatibility checks, and recovery. These options are primarily useful for troubleshooting various
-  network issues, managing module loading behaviour, and improving reliability across different hardware configurations.
-
-goback: muxconnect
+  Change how MustardOS starts, checks and recovers its Wi-Fi and wired connections. You should only need these
+  settings when a network is giving you trouble.
 
 visible:
   - name: System DNS
@@ -32,6 +29,12 @@ visible:
     desc: >
       Enables compatibility mode for network module loading through the Linux kernel. This improves support for 
       certain Wi-Fi chipsets but can moderately increase boot times.
+  - name: Wi-Fi Mode
+    icon: pmf
+    desc: >
+      <strong>Compatibility</strong> works with most Wi-Fi hardware. <strong>Automatic</strong> also allows
+      networks that require management frame protection, which some Wi-Fi hardware cannot connect to. It
+      applies to every saved network the next time it connects.
   - name: Module Async Load
     icon: asyncload
     desc: >

@@ -1,10 +1,9 @@
 ---
-layout: module
-title: Colour Filter
-module: muxcolfilter
-glyph: muxcolfilter
+layout: redirect
+title: Colour Filters
 permalink: /tour/modules/muxcolfilter
-parent: Content Option
-nav_order: 5
-has_toc: false
+redirect_to: /tour/modules/muxretro-colourfilters
+nav_exclude: true
+sitemap: false
+search_exclude: true
 ---

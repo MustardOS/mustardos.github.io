@@ -2,9 +2,9 @@
 # Fill in song and artist, and youtube with the full video link. Empty entries show as Coming soon.
 
 "2612":  # Supernova
-  song: ""
-  artist: ""
-  youtube: ""
+  song: "Find Your Way Back"
+  artist: "Jefferson Starship"
+  youtube: "https://youtu.be/Dj4gqJzlIvc"
 
 "2606_0":  # Andromeda
   song: "Around The World"

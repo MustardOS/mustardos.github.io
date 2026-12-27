@@ -4,20 +4,9 @@ title: Nintendo Game Boy Advance
 parent: Handheld
 grand_parent: Systems
 permalink: /systems/handheld/gba
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Nintendo Game Boy Advance"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Nintendo Game Boy Advance**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

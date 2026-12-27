@@ -1,8 +1,6 @@
 description: >
-  Set up the device, its interface, connectivity, cores, power, storage, and backups. Each area has its own focused
+  Set up the device, its interface, connectivity, profiles, power, storage and backups. Each area has its own focused
   screen, and larger screens are divided into sections.
-
-goback: muxlaunch
 
 visible:
   - name: General
@@ -32,18 +30,12 @@ visible:
       Apply a group of settings in one step, including ready-made accessibility profiles for larger text, stronger
       contrast, a clearer highlight and calmer movement. You can also save your own settings as a profile to keep or
       share.
-  - name: Cores
-    icon: core
-    link: muxcore
-    desc: >
-      See every published Libretro core, check which builds are installed, and install or update them directly on
-      the device.
   - name: Power
     icon: power
     link: muxpower
     desc: >
       Modify the sleep functionality, low battery indicator, and idle input modes. 
-      Idle and default system governors can also be changed within this module.
+      The idle and default performance levels can also be changed within this module.
   - name: Storage
     icon: storage
     link: muxstorage

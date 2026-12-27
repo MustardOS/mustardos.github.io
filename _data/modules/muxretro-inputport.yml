@@ -2,8 +2,6 @@ description: >
   Everything for one player, which controller they use, what kind of controller the game thinks it is, and
   what each button does. The same screen opens whichever player you picked on the previous screen.
 
-goback: muxretro-settings
-
 visible:
   - name: Controller
     icon: controller
@@ -16,11 +14,11 @@ visible:
       What kind of controller the game believes it is talking to. Some games behave differently with a
       stick-based controller. The choices come from the system you are playing, and
       <strong>Default</strong> is right unless a game specifically wants otherwise.
-  - name: Stick to D-Pad
+  - name: Stick to D-pad
     icon: sticksensitivity
     desc: >
-      Send this player's stick to the d-pad as well, for games that never understood a stick. The forced
-      choices send it to the d-pad only, so the stick stops being reported separately.
+      Send this player's stick to the D-pad as well, for games that never understood a stick. The forced
+      choices send it to the D-pad only, so the stick stops being reported separately.
   - name: Button Mapping
     icon: buttonmapping
     link: muxretro-buttonmapping

@@ -1,0 +1,34 @@
+---
+layout: default
+title: Library Check
+permalink: /tools/library-check
+parent: Editors and Tools
+nav_order: 11
+---
+
+<h1><strong>Library Check</strong></h1>
+
+<p>Open the <code>ROMS</code> folder from your SD card to find duplicate content and broken disc layouts. Every file is
+    checked in your browser and nothing is uploaded.</p>
+
+<p class="note">Duplicates are matched by file name and size, and by title once region, revision and copy tags are set
+    aside, so different regions of a game are listed together for you to decide. Disc sheets are checked for
+    missing tracks, playlists for missing discs, and track files that no sheet uses are listed so they can be tidied
+    up. Multi-disc games without a playlist can be given one with the
+    <a href="{{ site.baseurl }}/tools/playlist-builder">Playlist Builder</a>.</p>
+
+<div class="tool" id="library-tool">
+    <div class="toolbar">
+        <label class="file-button">
+            Open ROMS Folder
+            <input id="library-folder" class="sr-only" type="file" webkitdirectory multiple>
+        </label>
+        <span id="library-status" class="status" role="status" aria-live="polite">Open your ROMS folder to check it.</span>
+    </div>
+
+    <div id="library-empty" class="empty">No library checked yet.</div>
+    <dl id="library-summary" class="summary library-summary" hidden></dl>
+    <div id="library-results" class="library-results"></div>
+</div>
+
+{% include scripts.html names="tool-common device-link tool-storage library-check" %}

@@ -7,5 +7,4 @@ permalink: /tour/modules/muxretro-videodiagnostics
 parent: Advanced
 ancestor: Pickles Menu
 nav_order: 2
-has_toc: false
 ---

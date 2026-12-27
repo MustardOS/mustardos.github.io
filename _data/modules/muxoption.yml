@@ -1,11 +1,7 @@
 description: >
-  Content Options lets you view and change how any item from Explore Content behaves. From assigning emulator cores
-  and adjusting performance governors to checking play statistics, this screen has everything needed to fine tune
-  how individual content behaves when launched.<br><br>The rows are split into sections, with the details about
-  the content gathered in <strong>Information</strong> at the end. Rows that do not apply to the content or its
-  core are hidden, and a section with nothing to show is skipped.
-
-goback: muxplore
+  Change how anything in Explore runs. You can pick its core, performance level and controls here, and see how much
+  you have played it.<br><br>The rows are split into sections, with the details about the content gathered in
+  <strong>Information</strong> at the end. Rows that do not apply to the content or its core are hidden.
 
 sections:
   - name: Options
@@ -17,12 +13,12 @@ sections:
         link: muxassign
         desc: >
           Assigns the specific emulator system and core that will be used to launch this content.
-      - name: System Governor
+      - name: Performance
         icon: governor
         link: muxgov
         desc: >
-          Sets the CPU governor profile for this content. Allows you to optimise between performance and
-          battery efficiency on a per title basis.
+          Sets how hard the processor works for this content, from Powersave up to Extreme. Allows you to trade
+          battery life for speed on a per title basis.
       - name: Control Scheme
         icon: control
         link: muxcontrol
@@ -45,35 +41,8 @@ sections:
         icon: tag
         link: muxtag
         desc: >
-          Assign a custom glyph or tag icon to the content. These icons appear next to content within Explore
-          Content, helping visually distinguish special items or categories.
-
-  - name: Display
-    desc: >
-      How the content looks once it is running. This section only appears when at least one of its rows
-      applies to the core in use.
-    items:
-      - name: Colour Filter
-        icon: colfilter
-        link: muxcolfilter
-        desc: >
-          Apply accessibility and stylistic colour filters, including monochrome and colour blind modes.
-          RetroArch and Pickles content use their own built-in filter and shader systems, so this applies to
-          content launched through a supported external emulator instead, such as DraStic, PPSSPP, ScummVM,
-          Flycast, Azahar, or Amiberry.
-      - name: Shader
-        icon: shader
-        link: muxshader
-        desc: >
-          Shows the shader currently applied to this content, core, or directory, and lets you assign a
-          different one. Applies to the same supported external emulators as Colour Filter above.
-      - name: Overlay Options
-        icon: overlay
-        link: muxoverlay
-        desc: >
-          Override the base overlay's transparency, position, and scale for this specific content or
-          directory. Appears for content assigned to RetroArch or a supported external emulator. Pickles
-          manages its own overlay from its Settings > Display screen.
+          Assign a custom glyph or tag icon to the content. These icons appear next to content within Explore,
+          helping visually distinguish special items or categories.
 
   - name: Information
     desc: >

@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<h1><strong>{{ page.title }}</strong></h1>
+<h1>{{ page.title }}</h1>
 
 {% assign crew = site.data.crew %}
 
@@ -10,7 +10,7 @@ layout: default
 {% assign emoji = group[1][0].emoji %}
 
 <hr>
-<h2><strong>{{ emoji }} {{ group[0] | capitalize }}</strong></h2>
+<h2>{{ emoji }} {{ group[0] | capitalize }}</h2>
 
 {% if group[0] == "emeritus" %}
 
@@ -30,7 +30,7 @@ layout: default
     <div class="crew-card">
         <img src="/assets/crew/{{ member.image | replace: '.png', '.webp' }}" alt="{{ member.name }}" width="256" height="256" loading="lazy" decoding="async">
         <div class="crew-info">
-            <h3><strong>{{ member.name }}</strong></h3>
+            <h3>{{ member.name }}</h3>
             <p>{{ member.blurb }}</p>
         </div>
     </div>

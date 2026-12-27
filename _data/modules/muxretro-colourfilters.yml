@@ -2,8 +2,6 @@ description: >
   Choose a colour filter for the game picture. The browser keeps catalogue actions at the top and sorts folders and
   files alphabetically without regard to letter case.
 
-goback: muxretro-settings
-
 visible:
   - name: Downloads
     icon: filter
@@ -26,4 +24,4 @@ visible:
 
 tip:
   - info: Use Collect on an original item to place it in Collection.
-  - info: Downloaded items can be removed from their original creator folder. Delete is hidden inside Collection.
+  - info: Downloaded items can be removed from their original creator folder. Inside Collection, Remove only takes an item off the list.

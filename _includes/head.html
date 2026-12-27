@@ -1,0 +1,31 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#100808">
+    {% include meta.html %}
+    <link rel="icon" href="{{ '/assets/logo/64.png' | relative_url }}" type="image/png" sizes="64x64">
+    <link rel="preload" href="{{ '/assets/fonts/noto-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <script>
+        (function (root) {
+            var fun = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+            try {
+                var scheme = localStorage.getItem("scheme");
+                if (scheme === "light" || scheme === "dark") root.dataset.scheme = scheme;
+                fun = localStorage.getItem("fun") || fun;
+                if (fun === "on" && sessionStorage.getItem("pocket")) root.classList.add("pocket");
+            } catch (error) {}
+            root.dataset.fun = fun;
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/no-widows.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/search.js' | relative_url }}" defer
+            data-library="{{ '/assets/js/vendor/lunr.min.js' | relative_url }}"
+            data-index="{{ '/assets/js/search-data.json' | relative_url }}"></script>
+    {%- unless page.quiet %}
+    <script src="{{ '/assets/js/fun.js' | relative_url }}" defer data-fun="{{ site.data.fun | jsonify | escape }}"></script>
+    {%- endunless %}
+    <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"selector_matches": "[download]"}}]}, "eagerness": "moderate"}]}</script>
+</head>

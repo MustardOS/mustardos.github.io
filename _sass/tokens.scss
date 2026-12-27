@@ -1,0 +1,172 @@
+$bar: 3.75rem;
+$menu: 17rem;
+$contents: 16.5rem;
+
+@mixin dark-colours {
+    color-scheme: dark;
+    --canvas: #000;
+    --backdrop: linear-gradient(#444 -12%, #000);
+    --bg: #100808;
+    --box: #282525;
+    --box-alt: #3d3a3a;
+    --button: rgb(232 232 232 / 14%);
+    --tile: linear-gradient(rgb(104 104 104 / 45%), rgb(63 63 63 / 45%));
+    --row-edge: transparent;
+    --stage: radial-gradient(circle at 50% 40%, #575353, #2b2828 75%);
+    --text: #e8e8e8;
+    --head: #fff;
+    --muted: #bcc6c9;
+    --accent: #e5c621;
+    --accent-soft: rgb(203 170 15 / 14%);
+    --accent-line: rgb(203 170 15 / 55%);
+    --line: rgb(232 232 232 / 16%);
+    --edge: #9a9393;
+    --good: #8fd68f;
+    --warn: #eabb62;
+    --bad: #f7b1ab;
+    --glyph-filter: invert(1);
+}
+
+@mixin light-colours {
+    color-scheme: light;
+    --canvas: #e2ddd2;
+    --backdrop: linear-gradient(#f6f4ef, #e2ddd2);
+    --bg: #fff;
+    --box: #f1eee7;
+    --box-alt: #e4dfd5;
+    --button: rgb(16 8 8 / 9%);
+    --tile: linear-gradient(rgb(255 255 255 / 85%), rgb(255 255 255 / 60%));
+    --row-edge: #6a5000;
+    --stage: radial-gradient(circle at 50% 40%, #fff, #d8d2c6 75%);
+    --text: #2b2626;
+    --head: #100808;
+    --muted: #554f4a;
+    --accent: #6a5000;
+    --accent-soft: rgb(203 170 15 / 20%);
+    --accent-line: rgb(106 80 0 / 55%);
+    --line: rgb(16 8 8 / 18%);
+    --edge: #7f786d;
+    --good: #1d6130;
+    --warn: #7d4a00;
+    --bad: #a3201a;
+    --glyph-filter: none;
+}
+
+@mixin fill-rows($min, $gap) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $gap;
+
+    > * {
+        flex: 1 1 $min;
+        min-width: 0;
+    }
+}
+
+@mixin even-columns($wide, $mid: 2) {
+    display: grid;
+    grid-template-columns: repeat($wide, minmax(0, 1fr));
+
+    @media (max-width: 66.5rem) {
+        grid-template-columns: repeat($mid, minmax(0, 1fr));
+    }
+
+    @media (max-width: 40rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@mixin tile {
+    border-radius: var(--radius-tile);
+    background: var(--tile);
+}
+
+@mixin focused($background: var(--tile-on)) {
+    --text: var(--ink);
+    --head: var(--ink);
+    --muted: var(--ink);
+    --accent: var(--ink);
+    background: $background;
+    box-shadow: inset 0 0 0 1px var(--row-edge);
+    color: var(--ink);
+
+    img {
+        filter: none;
+    }
+}
+
+@mixin tile-link {
+    @include tile;
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover, &:focus-visible {
+        @include focused;
+    }
+}
+
+@mixin row-link {
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover, &:focus-visible {
+        @include focused(var(--row-on));
+    }
+}
+
+@mixin glyph($size) {
+    flex: none;
+    width: $size;
+    height: $size;
+    background-color: currentColor;
+    mask: var(--glyph) center / contain no-repeat;
+}
+
+@mixin side-link {
+    @include row-link;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+@mixin side-column {
+    position: sticky;
+    top: $bar;
+    align-self: start;
+    height: calc(100vh - #{$bar});
+    height: calc(100dvh - #{$bar});
+    padding: 1rem 0.75rem 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--box-alt) transparent;
+    scrollbar-width: thin;
+
+    h2 {
+        margin: 1.1rem 0.7rem 0.3rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        margin: 0;
+    }
+
+    a {
+        @include side-link;
+    }
+}

@@ -1,0 +1,199 @@
+@use "tokens" as *;
+
+.skip-link {
+    position: fixed;
+    z-index: 60;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius);
+    background: var(--row-on);
+    color: var(--ink);
+    transform: translateY(-4rem);
+
+    &:focus {
+        transform: none;
+    }
+}
+
+.top-bar {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: $bar;
+    padding: 0 1rem;
+    background: var(--bg);
+
+    .btn {
+        flex: none;
+    }
+}
+
+.top-logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: var(--radius);
+    color: var(--head);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    svg, img {
+        background: radial-gradient(closest-side, var(--ink) 74%, transparent 76%);
+    }
+}
+
+.top-links {
+    display: flex;
+    flex: none;
+    gap: 0.15rem;
+
+    a {
+        @include row-link;
+        padding: 0.35rem 0.75rem;
+        font-weight: 500;
+
+        &[aria-current] {
+            background: var(--button);
+            color: var(--head);
+        }
+
+        &[aria-current]:hover {
+            background: var(--row-on);
+            color: var(--ink);
+        }
+    }
+}
+
+.menu-button {
+    display: none;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0.55rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--head);
+    cursor: pointer;
+}
+
+.menu-button svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.frame {
+    display: grid;
+    grid-template-columns: $menu minmax(0, 1fr);
+}
+
+.menu {
+    @include side-column;
+
+    button {
+        width: 100%;
+        border: 0;
+        background: none;
+        font-family: inherit;
+        text-align: start;
+        cursor: pointer;
+        @include side-link;
+    }
+
+    ul ul {
+        margin-block: 0.1rem 0.35rem;
+        margin-inline-start: 1.15rem;
+        padding-inline-start: 0.4rem;
+        border-inline-start: 1px solid var(--line);
+
+        a {
+            font-size: 0.9rem;
+        }
+    }
+
+    ul ul ul {
+        margin-inline-start: 0.6rem;
+        padding-inline-start: 0.3rem;
+    }
+
+    i {
+        @include glyph(1.3rem);
+    }
+
+    svg {
+        flex: none;
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+
+    a.open {
+        color: var(--head);
+        font-weight: 600;
+    }
+
+    [aria-current] {
+        @include focused(var(--row-on));
+        font-weight: 600;
+    }
+}
+
+.main {
+    min-width: 0;
+    padding: 1.5rem clamp(1rem, 3vw, 3rem) 2.5rem;
+}
+
+@media (max-width: 64rem) {
+    .top-links {
+        display: none;
+    }
+}
+
+@media (max-width: 56rem) {
+    .menu-button {
+        display: block;
+    }
+
+    .frame {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .menu {
+        position: fixed;
+        z-index: 30;
+        inset-inline-start: 0;
+        width: min(20rem, 88vw);
+        background: var(--bg);
+        transform: translateX(var(--menu-away, -100%));
+        transition: transform 0.18s ease, visibility 0.18s;
+        visibility: hidden;
+
+        [dir="rtl"] & {
+            --menu-away: 100%;
+        }
+
+        .menu-open & {
+            transform: none;
+            visibility: visible;
+        }
+    }
+}
+
+@media (max-width: 40rem) {
+    .top-bar {
+        gap: 0.6rem;
+        padding-inline: 0.6rem;
+    }
+
+    .top-logo span {
+        display: none;
+    }
+}

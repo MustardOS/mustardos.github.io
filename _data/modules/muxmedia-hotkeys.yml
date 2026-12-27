@@ -3,8 +3,6 @@ description: >
   button from a list, or choose Unbound to switch it off. If another shortcut of the same kind already uses that
   button, that shortcut is left unbound until you give it a new one.
 
-goback: muxmedia-settings
-
 visible:
   - name: Pause Playback
     icon: pause

@@ -3,12 +3,6 @@ code: "Jacaranda"
 type: archive
 pronunciation: "/ˌdʒækəˈrændə/"
 
-full_image:
-  gofile: https://gofile.io/d/p6sSJd
-  mega: https://mega.nz/folder/57wBGAgR#pEpeMFK0HOCz5EbY_5A28w
-  warning:
-    - Please make sure that you have either migrated your data to SD2 or have used the Device Backup feature and copied your backup archive(s).
-
 note:
   - Themes are now stored as open folders instead of compressed archives (previously extracted to the <code>active</code> folder). 
     This enables faster theme switching, alternate theme changes, and restores random theme selection on device start.

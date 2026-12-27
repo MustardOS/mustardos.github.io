@@ -4,18 +4,20 @@ title: Nintendo DS
 parent: Handheld
 grand_parent: Systems
 permalink: /systems/handheld/nds
-nav_enabled: true
-has_children: false
-has_toc: false
+manifest: "Nintendo DS"
 ---
 
+# **Nintendo DS**
+
 ![](../assets/images/drastic_new.png)
+
+{% include emulator_table.html system=page.manifest %}
 
 {: .new}
 > MustardOS includes both DraStic, and the modified version by trngaje  
 > For most uses the modified version is preferred.
 
-## Advanced DraStic (trngaje) Keys
+## Advanced DraStic (trngaje) keys
 
 | Button | Action |
 |:-------------------|:-------------------|
@@ -26,10 +28,10 @@ has_toc: false
 | F+R2 | Quick Save |
 | F+L2 | Quick Load |
 | F+R1 | Fast Forward |
-| F+L1 | Enable/Disable D-Pad Stylus Mode(Use A to Click) |
+| F+L1 | Enable/Disable D-pad Stylus Mode(Use A to Click) |
 | Just L2 | Change Main/Secondary Screens |
 
-**When in D-Pad to Stylus mode**
+**When in D-pad to Stylus mode**
 
 | Button | Action |
 |:-------------------|:-------------------|
@@ -42,11 +44,11 @@ has_toc: false
 | Left Stick | Stylus Controls |
 | R3 | Stylus Click |
 
-## DraStic Keys
+## DraStic keys
 
 | Button | Action |
 |:-------------------|:-------------------|
-| R2 | Enable/Disable D-Pad Stylus Mode |
+| R2 | Enable/Disable D-pad Stylus Mode |
 | R1 | Stylus Click |
 | L2 | Swap Screen |
 | Select + L2 | Save State |
@@ -54,7 +56,7 @@ has_toc: false
 | Select + B | Screen Orientation A |
 | Select + X | Screen Orientation B |
 
-## Toggle Bilinear / Nearest Filter
+## Toggle bilinear / nearest filter
 
 {: .warning}
 > This is not for DraStic Steward  

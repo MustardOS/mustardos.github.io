@@ -6,5 +6,4 @@ glyph: muxdevice
 permalink: /tour/modules/muxdevice
 parent: Device Details
 nav_order: 1
-has_toc: false
 ---

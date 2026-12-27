@@ -6,6 +6,4 @@ glyph: muxretro
 permalink: /tour/modules/muxretro-settings
 parent: Pickles Menu
 nav_order: 8
-has_children: true
-has_toc: false
 ---

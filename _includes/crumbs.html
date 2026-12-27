@@ -1,0 +1,10 @@
+{%- if page.crumbs.size > 0 -%}
+<nav class="crumbs" aria-label="Where this page is">
+    <ol>
+        {%- for step in page.crumbs %}
+        <li><a href="{{ step.url | relative_url }}">{{ step.title }}</a></li>
+        {%- endfor %}
+        <li aria-current="page">{{ page.title }}</li>
+    </ol>
+</nav>
+{%- endif -%}

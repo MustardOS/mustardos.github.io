@@ -51,7 +51,7 @@ def main():
 
     os.makedirs(os.path.dirname(TARGET), exist_ok=True)
     with open(TARGET, "w", encoding="utf-8") as handle:
-        json.dump(schema, handle, separators=(",", ":"), ensure_ascii=False)
+        json.dump(schema, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
 
     print(f"Wrote {len(schema['settings'])} settings and {len(builtin)} built-in profiles to {TARGET}")

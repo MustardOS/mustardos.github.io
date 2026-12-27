@@ -4,18 +4,16 @@ title: Doom
 permalink: /systems/misc/doom
 parent: Miscellaneous
 grand_parent: Systems
-nav_enabled: true
-has_children: false
-has_toc: false
+manifest: "Doom"
 ---
+
+# **Doom**
 
 ![](../assets/images/prboom.png)
 
-| Name       | Version       | Core               |
-|------------|:--------------|:-------------------|
-| **PrBoom** | Libretro Core | prboom_libretro.so |
+{% include emulator_table.html system=page.manifest %}
 
-## What You Need
+## What you need
 
 PrBoom needs a base game IWAD. Add-on content may also include PWAD, DEH, or BEX files.
 
@@ -27,12 +25,12 @@ MustardOS recognises the usual IWAD names, including `DOOM.WAD`, `DOOM2.WAD`, `T
 FreeDoom files. If none has a recognised name, the largest WAD in the folder is treated as the base game.
 
 {: .important }
-> PrBoom also needs `prboom.wad` in the `MUOS/bios` directory.
+> PrBoom also needs `prboom.wad` in the `MUOS/bios` folder.
 
-## Simple Setup
+## Simple setup
 
 Create one folder for each game or mod set and give the folder a name ending in `.doom`. Place the required files
-directly inside it. The folder name is what appears in Explore Content.
+directly inside it. The folder name is what appears in Explore.
 
 A base game needs only its IWAD:
 
@@ -51,10 +49,10 @@ SIGIL.doom/
 └── VSMOOTH.WAD
 ```
 
-Launch the `.doom` folder from Explore Content. MustardOS finds the files and prepares PrBoom automatically. The
+Launch the `.doom` folder from Explore. MustardOS finds the files and prepares PrBoom automatically. The
 base IWAD loads first, followed by up to seven PWADs and two DEH or BEX patches in filename order.
 
-## Complete Example
+## Complete example
 
 ```
 ROMS/
@@ -77,10 +75,9 @@ them.
 PrBoom is intended for Doom-compatible content. PWADs made for another source port may use features that PrBoom does
 not support. Content described as vanilla or PrBoom compatible is the safest choice.
 
-## File Extensions
+## File extensions
 
 Some operating systems hide extensions by default. Make sure the folder name ends in `.doom`.
 
 * For macOS, follow the [Apple file extension guide](https://support.apple.com/en-au/guide/mac-help/mchlp2304/mac).
 * For Windows, follow the [Windows file extension guide](https://www.howtogeek.com/205086/beginner-how-to-make-windows-show-file-extensions/).
-

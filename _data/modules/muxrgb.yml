@@ -4,8 +4,6 @@ description: >
   you, or leave them to another application with External.<br><br>Which zones are available, and whether a device has RGB lighting at all, depends on the hardware
   fitted, so this screen will look different depending on your device.
 
-goback: muxtweakgen
-
 visible:
   - name: Mode
     icon: mode

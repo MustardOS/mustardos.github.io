@@ -1,9 +1,7 @@
 description: >
-  Customise how button layouts behave for individual content. The following are predefined schemes so you can match 
-  your preferred controller style or preserve authenticity when playing older titles. Each scheme adjusts button 
-  orientation and input mapping without affecting the system wide default, including the frontend.
-
-goback: muxoption
+  Choose how the buttons are laid out for one piece of content. Pick the scheme that matches the controller you are
+  used to, or the one an older game was made for. Your choice only applies to that content and leaves the frontend
+  and everything else as it was.
 
 visible:
   - name: Modern

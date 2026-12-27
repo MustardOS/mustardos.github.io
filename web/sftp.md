@@ -4,7 +4,6 @@ title: Secure File Transfer
 permalink: /web/sftp
 parent: Web Services
 nav_order: 4
-has_toc: false
 ---
 
 # **Secure File Transfer**
@@ -56,6 +55,9 @@ settings have put them.
 </div>
 
 The top level itself is read only, so new files and folders belong inside one of these folders.
+
+The same folders appear when the device is plugged into a computer with **USB Function** set to MTP, as
+described in [Connecting to a computer](/docs/infrastructure/storage#connecting-to-a-computer).
 
 The [Web Dashboard](/web/dashboard) also has **File Management** for uploading, downloading and organising files in
 a browser, with no app to install.

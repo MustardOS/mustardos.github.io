@@ -7,5 +7,4 @@ permalink: /tour/modules/muxretro-netplayjoin
 parent: Network Play
 ancestor: Pickles Menu
 nav_order: 2
-has_toc: false
 ---

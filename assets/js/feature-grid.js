@@ -1,14 +1,6 @@
 /*
  * Homepage feature grid: renders a random subset of the feature pool below, every
  * slot included, and rewires itself on demand via the "Refresh" button.
- *
- * NOTE: just-the-docs compresses page HTML at build time (see the theme's
- * compress.html layout), which collapses whitespace/newlines everywhere outside
- * <pre> blocks. That has no effect here since this file is loaded as a separate
- * static asset, not inlined into the page - but keep using block comments like
- * this one rather than "//" line comments if any of this logic ever gets inlined
- * into a page again, since a collapsed "//" comment would swallow every line of
- * code that followed it.
  */
 (function () {
     var POOL = [
@@ -16,247 +8,247 @@
             icon: "/tour/assets/glyphs/muxretro/settings.svg",
             href: "/tour/modules/muxretro",
             title: "Pickles",
-            desc: "Our own Libretro core player, with themed menus, flexible saves, controls, visual tools, multiplayer, and achievements."
+            desc: "Our own game player, with menus that match your theme, several ways to save and multiplayer over your network."
         },
         {
             icon: "/tour/assets/glyphs/muxmedia/video.svg",
             href: "/tour/modules/muxmedia",
             title: "Wasabi",
-            desc: "Play video, audio, playlists, live television, and live radio with bookmarks, visualisers, and themed controls."
+            desc: "Watch a video, play some music or tune in to live television and radio. Bookmark your spot to come back to it later."
         },
         {
             icon: "/tour/assets/glyphs/muxoption/core.svg",
             href: "/tour/modules/muxoption",
             title: "Content Options",
-            desc: "Fine tune the core, governor, control scheme, filters, and shaders on a per content, core, or directory basis."
+            desc: "Pick the core, performance level and controls for a single game or a whole folder."
         },
         {
             icon: "/tour/assets/glyphs/muxtweakgen/rgb.svg",
             href: "/tour/modules/muxrgb",
             title: "RGB Lighting",
-            desc: "Configure the RGB lighting fitted to supported devices, with animation modes, brightness, and per zone colours."
+            desc: "If your device has RGB lights, choose how they move, how bright they are and what colour each zone is."
         },
         {
             icon: "/tour/assets/glyphs/muxoption/overlay.svg",
-            href: "/tour/modules/muxoverlay",
+            href: "/tour/modules/muxretro-overlay",
             title: "Overlays",
-            desc: "Layer a base overlay, and battery, volume, and brightness indicators, over your content with full control over placement and scale."
+            desc: "Put a picture around your games in Pickles, using one from Downloads or your own, then set its size and position."
         },
         {
             icon: "/tour/assets/glyphs/muxcustom/animation.svg",
             href: "/tour/modules/muxcustom#box-art",
             title: "Box Art Transitions",
-            desc: "Fade or slide box art in as you scroll through the Content Explorer, or turn transitions off entirely."
+            desc: "Fade or slide box art in as you scroll through Explore, or turn transitions off."
         },
         {
             icon: "/tour/assets/glyphs/muxcustom/videowallpaper.svg",
             href: "/tour/modules/muxcustom",
             title: "Video Wallpapers",
-            desc: "Themes can ship an animated MP4 background, which you can turn on from Customisation whenever a theme supports it."
+            desc: "Some themes come with a moving background. Turn it on from Customisation when yours has one."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/shimmerfix.svg",
             href: "/tour/modules/muxretro-imagecorrections",
             title: "Shimmer Fix",
-            desc: "Snap the game image to exact pixel multiples of its native size, removing the shimmer you sometimes see on scrolling repeated textures."
+            desc: "Stop the shimmer you sometimes see when a game scrolls by keeping every pixel the same size."
         },
         {
             icon: "/tour/assets/glyphs/muxconfig/theme.svg",
             href: "/tour/modules/muxtheme",
             title: "Theme Customisation",
-            desc: "Browse and download themes directly on-device, or install your own, to completely change the look and feel of the frontend."
+            desc: "Download a theme on your device or copy one across, and every screen changes to match."
         },
         {
             icon: "/tour/assets/glyphs/muxkiosk/advanced.svg",
             href: "/tour/modules/muxkiosk",
             title: "Kiosk Mode",
-            desc: "Lock down the frontend for shared or public use, hiding or restricting whichever features you choose."
+            desc: "Handing your device to somebody else? Hide or lock the parts you would rather they left alone."
         },
         {
             icon: "/tour/assets/glyphs/muxinfo/activity.svg",
             href: "/tour/modules/muxactivity",
             title: "Activity Tracker",
-            desc: "Track play time, launch counts, and long term trends to better understand your personal play habits."
+            desc: "See how long you have played each game, how often you open it and how that changes over time."
         },
         {
             icon: "/tour/assets/glyphs/muxconfig/backup.svg",
             href: "/tour/modules/muxbackup",
             title: "Device Backup",
-            desc: "Create individual backups or merge everything into one big archive, great for updating or sharing configurations."
+            desc: "Back up one thing at a time or put everything in a single archive, which is handy before an update."
         },
         {
-            icon: "/tour/assets/glyphs/muxassign/download.svg",
-            href: "/tour/modules/muxcore",
-            title: "Core Management",
-            desc: "Check every installed Libretro core, install missing ones, and bring published updates straight onto the device."
+            icon: "/tour/assets/glyphs/muxassign/core.svg",
+            href: "/systems/cores",
+            title: "Core Assignment",
+            desc: "Choose which core opens each folder. MustardOS already recognises more than a hundred systems by folder name."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/state.svg",
             href: "/tour/modules/muxretro-gamestate",
             title: "Game State",
-            desc: "Save your progress to a quicksave, autosave, or one of many numbered slots, each with its own screenshot preview."
+            desc: "Keep quicksaves, autosaves and numbered slots for your games, each with a screenshot so you know where you were."
         },
         {
             icon: "/tour/assets/glyphs/muxconnect/bluetooth.svg",
             href: "/tour/modules/muxbtall",
             title: "Bluetooth",
-            desc: "Pair controllers, headphones, and other Bluetooth devices, and manage previously paired connections."
+            desc: "Pair controllers, headphones and other Bluetooth devices, and look after the ones you have paired before."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/patch.svg",
             href: "/tour/modules/muxretro-patches",
             title: "Patches",
-            desc: "Enable or disable translation and fix patches kept with your content, applied as the game loads without changing the original file."
+            desc: "Keep translations and fixes beside your games and turn them on when you want them. The original file is never changed."
         },
         {
             icon: "/tour/assets/glyphs/muxsearch/global.svg",
             href: "/tour/modules/muxsearch",
             title: "Universal Search",
-            desc: "Quickly locate content by name across every connected storage device from a single search screen."
+            desc: "Search for a game by name across every card and drive connected to your device."
         },
         {
             icon: "/tour/assets/glyphs/muxremap/layout.svg",
             href: "/tour/modules/muxremap",
             title: "Button Remapping",
-            desc: "Remap physical buttons and analogue sticks to different in-game inputs, with independent Retro and Modern layouts."
+            desc: "Change what each button and stick does in your games, with separate Retro and Modern layouts."
         },
         {
             icon: "/tour/assets/glyphs/muxcustom/type.svg",
             href: "/tour/modules/muxcustom#font",
             title: "Font Settings",
-            desc: "Choose where fonts come from and fine tune individual sizes across different areas of the interface."
+            desc: "Choose where fonts come from and set the text size for different parts of the screen."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/network.svg",
             href: "/tour/modules/muxretro-netplay",
             title: "Network Play",
-            desc: "Play the same game together over your home network or the internet, with one device hosting and the other joining."
+            desc: "Play the same game together over your home network or the internet. One device hosts and the other joins."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/network.svg",
             href: "/tour/modules/muxretro-gamelink",
             title: "Game Link",
-            desc: "Bring back the link cable, trading and battling between two devices over your network or two games side by side."
+            desc: "Trade and battle like you did with a link cable, between two devices or with two games side by side on one."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/trophy.svg",
             href: "/tour/modules/muxretro-cheevo",
             title: "RetroAchievements",
-            desc: "Optional challenges, progress tracking, and leaderboards for supported content, with unlocks held safely through brief connection drops."
+            desc: "Earn achievements and climb leaderboards in supported games. Your unlocks are kept if the connection drops for a moment."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/cheat.svg",
             href: "/tour/modules/muxretro-cheats",
             title: "Cheats",
-            desc: "Switch cheat codes on or off for the current content, loaded from its matching cheat file and applied through the core."
+            desc: "Turn cheats on and off for the game you are playing when it has a matching cheat file."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/macro.svg",
             href: "/tour/modules/muxretro-macros",
             title: "Macros",
-            desc: "Record a named sequence of buttons and fire the whole thing from a single press, set up separately for each controller port."
+            desc: "Record a run of button presses and play it back with one button. Each controller port has its own macros."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/settings.svg",
             href: "/tour/modules/muxretro-profiles",
             title: "Pickles Profiles",
-            desc: "Apply Safe, Balanced, or Quality in one step, or save your own setup as a profile for a game, a core, or everything."
+            desc: "Start with Safe, Balanced or Quality, or save your own settings as a profile for one game, one core or everything."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/shader.svg",
             href: "/tour/modules/muxretro-shaders",
             title: "Shaders",
-            desc: "Download, collect, and preview shaders live over the game picture, then fine tune their parameters before saving."
+            desc: "Download shaders and preview them over your game, then adjust them until the picture looks right."
         },
         {
             icon: "/tour/assets/glyphs/muxretro/border.svg",
             href: "/tour/modules/muxretro-vignette",
             title: "Vignette",
-            desc: "Shape and soften the edge of the picture with round, square, or squircle vignettes, previewed as you adjust them."
+            desc: "Soften the edges of the picture with a round, square or squircle vignette, and watch it change as you adjust it."
         },
         {
             icon: "/tour/assets/glyphs/muxmedia/bookmark.svg",
             href: "/tour/modules/muxmedia-bookmarks",
             title: "Media Bookmarks",
-            desc: "Save named positions in any video or audio file in Wasabi, complete with thumbnails, and jump straight back to them."
+            desc: "Name a spot in any video or song in Wasabi and jump straight back to it, with a thumbnail to help you find it."
         },
         {
             icon: "/tour/assets/glyphs/muxterm/terminal.svg",
             href: "/tour/modules/muxterm",
             title: "Mustard Terminal",
-            desc: "A full command line built into Applications, with its own on-screen keyboard, drawn in your theme's colours and fonts."
+            desc: "Open a full command line from Applications, with its own on-screen keyboard and the colours and fonts of your theme."
         },
         {
             icon: "/tour/assets/glyphs/muxconnect/link.svg",
             href: "/tour/modules/muxlink",
-            title: "Direct Link",
-            desc: "Cable two MustardOS devices together with wired network adapters, with addresses and discovery handled for you."
+            title: "Device Link",
+            desc: "Join two MustardOS devices with a USB-C cable or wired network adapters, and they find each other on their own."
         },
         {
             icon: "/tour/assets/glyphs/muxconnect/service.svg",
             href: "/tour/modules/muxwebserv",
             title: "Web Services",
-            desc: "Switch on remote shells, file transfer, syncing, and the Web Dashboard to reach your device from any other machine."
+            desc: "Reach your device from a computer to move files, keep folders in sync or open the Web Dashboard."
         },
         {
             icon: "/tour/assets/glyphs/muxlaunch/collection.svg",
             href: "/tour/modules/muxcollect",
             title: "Collections",
-            desc: "Group your favourite content into personal sets and folders, freely mixing items from any system."
+            desc: "Group your favourites into sets and folders, with games from different systems side by side."
         },
         {
             icon: "/tour/assets/glyphs/muxinfo/screenshot.svg",
             href: "/tour/modules/muxshot",
             title: "Screenshots",
-            desc: "Browse, preview, and tidy every screenshot you have captured, right on the device."
+            desc: "Look through the screenshots you have taken and clear out the ones you no longer want."
         },
         {
             icon: "/tour/assets/glyphs/muxconfig/access.svg",
             href: "/tour/modules/muxprofile",
             title: "Profiles",
-            desc: "Apply an accessibility profile, the one supplied with your device or your own saved settings in one step."
+            desc: "Switch to an accessibility profile, the one supplied with your device or settings you saved yourself."
         },
         {
             icon: "/tour/assets/glyphs/muxtweakgen/displaytemp.svg",
             href: "/tour/modules/muxdistemp",
             title: "Colour Temperature",
-            desc: "Warm the screen automatically between sunset and sunrise, or pick a fixed colour temperature that suits you."
+            desc: "Warm the screen between sunset and sunrise, or pick one colour temperature and keep it there."
         },
         {
             icon: "/tour/assets/glyphs/muxtweakgen/lock.svg",
             href: "/tour/modules/muxpasscfg",
             title: "Passcodes",
-            desc: "Lock booting, launching content, or system settings behind their own PIN, each with an optional lock screen message."
+            desc: "Set a PIN for starting the device, opening games or changing settings, and add a message to the lock screen if you like."
         },
         {
             icon: "/tour/assets/glyphs/muxtweakgen/soundfont.svg",
             href: "/tour/modules/muxsoundfont",
             title: "Soundfonts",
-            desc: "Choose the instruments General MIDI music is played back with, from any compatible soundfont on your device."
+            desc: "Change the instruments you hear in MIDI music by choosing a different soundfont."
         },
         {
             icon: "/tour/assets/glyphs/muxcustom/logo.svg",
             href: "/tour/modules/muxlogo",
             title: "Boot Logo",
-            desc: "Pick the picture shown while your device starts up, including your own images dropped onto storage."
+            desc: "Choose the picture you see while your device starts, including one of your own."
         },
         {
             icon: "/tour/assets/glyphs/muxinfo/space.svg",
             href: "/tour/modules/muxspace",
             title: "Storage Space",
-            desc: "See how much room is used and left on every storage device, with a section for each one."
+            desc: "See how much room is left on every card and drive."
         },
         {
             icon: "/tour/assets/glyphs/muxapp/archive.svg",
             href: "/tour/modules/muxarchive",
             title: "Archive Manager",
-            desc: "Install updates, applications, themes, saves, and configuration packages simply by copying them onto your device."
+            desc: "Copy updates, applications, themes or saves onto your device, then install them from here."
         },
         {
             icon: "/tour/assets/glyphs/muxinfo/tester.svg",
             href: "/tour/modules/muxtester",
             title: "Input Tester",
-            desc: "Press any button or push a stick and watch it light up, so you know everything is working and mapped correctly."
+            desc: "Press a button or push a stick and watch it light up, so you can tell that everything works."
         }
     ];
 

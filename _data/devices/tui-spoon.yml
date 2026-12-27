@@ -10,9 +10,11 @@ features:
   hdmi: 0
   screen: "1280x720"
 downloads:
-  - variant:
-    hash: 71d97e8488ee457dd1d8336c935421428e5b8efb92b269551af7b37a1649311d
-    gofile: https://gofile.io/d/jd7ANrQu
-    mega: https://mega.nz/file/R7YC2YiQ#yxKV-2ZYd1hYhex7sa92X9tqcgh-aCKyKeWPyE1XGl8
-    filen: https://app.filen.io/#/d/467bd48d-30f8-4ae1-96d6-ee41b7c16d87%2377476f4d5131477239544f444f51625252796145467930475849727739483046
-    torrent: MustardOS_TUI-SPOON_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_TUI-SPOON_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 878160520
+    hash: f328f2bca0efb97be3a9f668fff71e5061b2f91589ab5c2720b19cc09577a409
+  - edition: low-fat
+    file: Low-Fat-Mustard_TUI-SPOON_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 262188340
+    hash: af2696e60d96628ef5108e882c1a2a0c4d0ae6d5ffbe043898d8930d76f17739

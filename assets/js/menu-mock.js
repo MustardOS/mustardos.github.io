@@ -9,6 +9,7 @@
   const screen = document.getElementById("menu-mock-screen");
   const wall = document.getElementById("menu-mock-wall");
   const BOOT_MS = 2200;
+  const WALL_MS = 4500;
   const COLUMNS = 4;
   const sounds = {};
   let index = 0;
@@ -26,7 +27,7 @@
   }
 
   function paintSound() {
-    soundButton.textContent = soundOn ? "Sound on" : "Sound off";
+    soundButton.textContent = soundOn ? "Sound On" : "Sound Off";
     soundButton.setAttribute("aria-pressed", String(soundOn));
   }
 
@@ -35,7 +36,7 @@
     tiles[index].classList.remove("active");
     index = next;
     tiles[index].classList.add("active");
-    label.textContent = tiles[index].dataset.label;
+    label.textContent = tiles[index].getAttribute("aria-label");
     if (!silent) play("navigate");
   }
 
@@ -169,13 +170,17 @@
   });
 
   const still = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  function applyMotion() {
-    if (!wall) return;
-    if (still && still.matches) wall.pause();
-    else wall.play().catch(() => {});
+  let settling;
+  function moveWall(moving) {
+    clearTimeout(settling);
+    if (moving && !(still && still.matches)) wall.play().catch(() => {});
+    else wall.pause();
   }
-  if (still && still.addEventListener) still.addEventListener("change", applyMotion);
-  applyMotion();
+  if (still && still.addEventListener) still.addEventListener("change", () => moveWall(false));
+  ["pointerenter", "focusin"].forEach(type => mock.addEventListener(type, () => moveWall(true)));
+  ["pointerleave", "focusout"].forEach(type => mock.addEventListener(type, () => moveWall(false)));
+  moveWall(true);
+  settling = setTimeout(() => moveWall(false), WALL_MS);
 
   busy = true;
   setTimeout(() => { busy = false; }, BOOT_MS);

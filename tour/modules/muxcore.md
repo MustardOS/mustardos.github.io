@@ -1,11 +1,9 @@
 ---
-layout: module
-title: Cores
-module: muxcore
-glyph: muxcore
+layout: redirect
+title: Core Assignment
 permalink: /tour/modules/muxcore
-parent: Configuration
-nav_order: 5
-has_toc: false
+redirect_to: /systems/cores
+nav_exclude: true
+sitemap: false
+search_exclude: true
 ---
-

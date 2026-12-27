@@ -2,6 +2,7 @@ manufacturer: Anbernic
 name: RG28XX H
 internal: rg28xx-h
 desc: A small 2.8" screen device. No Wi-Fi capability.
+display_note: 1
 features:
   form: horizontal
   sticks: 0
@@ -10,9 +11,11 @@ features:
   hdmi: 1
   screen: "640x480"
 downloads:
-  - variant:
-    hash: d3848af914be60576a84964967d26498a829fa3910d8f31c008d1062bd8b0f09
-    gofile: https://gofile.io/d/ml3LldDN
-    mega: https://mega.nz/file/AjwhGQ7Q#P4D1yPreBiFVflTTAXLflsSd3o33sC6nCr1UbIZ9iyw
-    filen: https://app.filen.io/#/d/bc3a8193-afbf-4682-8325-d9c26d87ddb1%236c595543314d7965354b6149364d6b3237367973535f66686d4157513369496e
-    torrent: MustardOS_RG28XX-H_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RG28XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 875431948
+    hash: 0deb481dc6ad5a45ec63ab628221e76aa340e8c44c75311cffeaa19fef37172c
+  - edition: low-fat
+    file: Low-Fat-Mustard_RG28XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 244147780
+    hash: c66cde8f70c5df86343197cadafff1615f329b36307ba47656bbcef878957bac

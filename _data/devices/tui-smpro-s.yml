@@ -1,0 +1,21 @@
+manufacturer: TrimUI
+name: Smart Pro S
+internal: tui-smpro-s
+desc: The newer Smart Pro with the same 720p widescreen.
+early: 1
+features:
+  form: horizontal
+  sticks: 2
+  wifi: 1
+  bluetooth: 1
+  hdmi: 0
+  screen: "1280x720"
+downloads:
+  - edition: full
+    file: MustardOS_TUI-SMPRO-S_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 859405924
+    hash: 413eb3a38a9dfce685a3368a6868573e0d70f50b7b2a8dd0c1ce0ae7659e0ea1
+  - edition: low-fat
+    file: Low-Fat-Mustard_TUI-SMPRO-S_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 259733744
+    hash: 064b42319e7795afec94af9d60e83018ddec6b0603f45134634f214201bdfa67

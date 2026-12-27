@@ -3,8 +3,6 @@ description: >
   ragged strip of rubbish down one side, or a black band along the top, that the original television would
   have hidden behind its bezel.
 
-goback: muxretro-settings
-
 visible:
   - name: Crop Top
     icon: croptop

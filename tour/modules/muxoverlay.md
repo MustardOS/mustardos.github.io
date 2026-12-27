@@ -1,10 +1,9 @@
 ---
-layout: module
-title: Overlay Options
-module: muxoverlay
-glyph: muxoverlay
+layout: redirect
+title: Overlay
 permalink: /tour/modules/muxoverlay
-parent: Content Option
-nav_order: 7
-has_toc: false
+redirect_to: /tour/modules/muxretro-overlay
+nav_exclude: true
+sitemap: false
+search_exclude: true
 ---

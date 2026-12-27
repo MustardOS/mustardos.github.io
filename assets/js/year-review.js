@@ -120,8 +120,9 @@
     if (!current) return;
     const canvas = $("#review-canvas");
     const context = canvas.getContext("2d");
-    const accent = getComputedStyle(document.querySelector("a")).color;
-    const font = getComputedStyle(document.body).fontFamily;
+    const style = getComputedStyle(document.body);
+    const accent = style.getPropertyValue("--row-on").trim();
+    const font = style.fontFamily;
     context.fillStyle = "#1f1f1f";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.strokeStyle = accent;
@@ -158,13 +159,7 @@
 
     canvas.toBlob(blob => {
       if (!blob) return;
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `mustardos-${current.year}-in-review.png`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      window.MUPage.saveFile(`mustardos-${current.year}-in-review.png`, blob);
     }, "image/png");
   }
 

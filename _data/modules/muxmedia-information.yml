@@ -2,8 +2,6 @@ description: >
   A read-only reference for the media currently open. Wasabi shows the sections that apply to video, audio, or a
   live stream and leaves unrelated details out.
 
-goback: muxmedia
-
 sections:
   - name: Content
     items:

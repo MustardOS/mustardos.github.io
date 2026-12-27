@@ -1,0 +1,13 @@
+{%- if contents.size > 0 -%}
+<aside class="contents">
+    <nav aria-label="On this page">
+        <h2>On this page</h2>
+        <button type="button" class="btn" id="contents-button" aria-controls="contents-list" aria-expanded="false">On this page</button>
+        <ul id="contents-list">
+            {%- for entry in contents %}
+            <li{% if entry.level == 2 %} class="sub"{% endif %}><a href="#{{ entry.id }}">{{ entry.title }}</a></li>
+            {%- endfor %}
+        </ul>
+    </nav>
+</aside>
+{%- endif -%}

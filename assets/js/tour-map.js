@@ -1,6 +1,5 @@
 /*
  * Grand Tour map: live filter plus expand and collapse for the groups on /tour/map.
- * Block comments only, see the note at the top of feature-grid.js.
  */
 (function () {
     function init() {

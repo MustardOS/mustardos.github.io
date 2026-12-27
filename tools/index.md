@@ -3,13 +3,23 @@ layout: default
 title: Editors and Tools
 permalink: /tools
 nav_order: 8
-has_children: true
-has_toc: false
 ---
 
 # **Editors and Tools**
 
 These tools prepare files for your device inside your browser, so files are opened locally and nothing is uploaded.
+Connect a tool to your device to open and save files on it directly, as described in
+[Using the website with your device]({{ site.baseurl }}/web/dashboard#using-the-website-with-your-device).
+
+<div class="tool-list">
+    <a class="tool-row" href="{{ site.baseurl }}/lab">
+        <img src="/tour/assets/glyphs/muxcustom/theme.svg" alt="" width="40" height="40">
+        <span class="tool-row-text">
+            <span class="tool-row-title">Theme Lab</span>
+            <span class="tool-row-desc">Build your own theme on your connected device, or in your browser without one, and share it as a package.</span>
+        </span>
+    </a>
+</div>
 
 ## Getting started
 
@@ -37,14 +47,14 @@ These tools prepare files for your device inside your browser, so files are open
         <img src="/tour/assets/glyphs/muxconfig/core.svg" alt="" width="40" height="40">
         <span class="tool-row-text">
             <span class="tool-row-title">Core Assign Editor</span>
-            <span class="tool-row-desc">Edit the systems, Libretro cores, External emulators, BIOS files and requirements in <code>core.json</code>.</span>
+            <span class="tool-row-desc">Edit the systems, Libretro cores, External emulators, BIOS files and requirements in each system file.</span>
         </span>
     </a>
     <a class="tool-row" href="{{ site.baseurl }}/tools/name-lookup-editor">
         <img src="/tour/assets/glyphs/muxcontent/font.svg" alt="" width="40" height="40">
         <span class="tool-row-text">
             <span class="tool-row-title">Name Lookup Editor</span>
-            <span class="tool-row-desc">Create friendly folder names and custom content names for Explore Content.</span>
+            <span class="tool-row-desc">Create friendly folder names and custom content names for Explore.</span>
         </span>
     </a>
     <a class="tool-row" href="{{ site.baseurl }}/tools/playlist-builder">
@@ -52,6 +62,13 @@ These tools prepare files for your device inside your browser, so files are open
         <span class="tool-row-text">
             <span class="tool-row-title">Playlist Builder</span>
             <span class="tool-row-desc">Build multi-disc game playlists, Wasabi media playlists and channel lists.</span>
+        </span>
+    </a>
+    <a class="tool-row" href="{{ site.baseurl }}/tools/library-check">
+        <img src="/tour/assets/glyphs/muxretro/disc.svg" alt="" width="40" height="40">
+        <span class="tool-row-text">
+            <span class="tool-row-title">Library Check</span>
+            <span class="tool-row-desc">Find duplicate content, broken disc sheets and playlists, unused track files and multi-disc games without a playlist.</span>
         </span>
     </a>
     <a class="tool-row" href="{{ site.baseurl }}/tools/activity-tracker">
@@ -102,6 +119,13 @@ These tools prepare files for your device inside your browser, so files are open
         <span class="tool-row-text">
             <span class="tool-row-title">Equaliser Profile Editor</span>
             <span class="tool-row-desc">Shape and hear an equaliser profile, then download it for the Wasabi Equaliser.</span>
+        </span>
+    </a>
+    <a class="tool-row" href="{{ site.baseurl }}/tools/task-builder">
+        <img src="/tour/assets/glyphs/muxapp/task.svg" alt="" width="40" height="40">
+        <span class="tool-row-text">
+            <span class="tool-row-title">Task Builder</span>
+            <span class="tool-row-desc">Turn a few commands into a task with a progress screen for the Task Toolkit.</span>
         </span>
     </a>
 </div>

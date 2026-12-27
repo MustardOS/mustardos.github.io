@@ -2,8 +2,6 @@ description: >
   RetroAchievements adds optional challenges, progress information, and leaderboards to supported content. Sign in
   with a RetroAchievements account from Settings. The Pickles Menu entry opens the current game's achievement list.
 
-goback: muxretro
-
 visible:
   - name: Username
     icon: user
@@ -15,12 +13,12 @@ visible:
     desc: >
       The password for your RetroAchievements account. It is used once to obtain a sign-in token and is never written
       to your storage.
-  - name: Login
+  - name: Sign In
     icon: network
     desc: >
       Send your username and password to RetroAchievements and start tracking achievements for the game you are
       playing. You stay signed in between sessions, so this is usually a one-off.
-  - name: Logout
+  - name: Sign Out
     icon: exit
     desc: >
       Forget the signed-in account on this device and stop tracking achievements. Nothing you have already earned is
@@ -34,8 +32,8 @@ visible:
   - name: Refresh Data
     icon: refresh
     desc: >
-      Fetch the latest data for the current content. Unlocks held during a temporary connection problem are submitted
-      when the service becomes available during the session.
+      Fetch the latest data for the current content. Unlocks earned while the connection was down are held on
+      the device and sent the next time you are signed in and online, whichever game you are playing.
   - name: Achievements
     icon: trophy
     desc: >

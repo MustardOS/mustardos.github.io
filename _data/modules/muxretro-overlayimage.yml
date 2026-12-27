@@ -2,8 +2,6 @@ description: >
   Choose downloaded artwork for the Overlay section. The browser keeps catalogue actions at the top and sorts
   folders and files alphabetically without regard to letter case.
 
-goback: muxretro-settings
-
 visible:
   - name: Downloads
     icon: overlay

@@ -34,11 +34,6 @@ become available once an interface and address are ready.
         <span class="guide-text">An optional command line that runs in your browser.</span>
     </div>
     <div class="guide-card">
-        <img src="/tour/assets/glyphs/muxwebserv/syncthing.svg" alt="" width="36" height="36">
-        <span class="guide-title">Syncthing</span>
-        <span class="guide-text">Optional syncing of saves and other folders with your other devices.</span>
-    </div>
-    <div class="guide-card">
         <img src="/tour/assets/glyphs/muxwebserv/sftp.svg" alt="" width="36" height="36">
         <span class="guide-title">Secure File Transfer</span>
         <span class="guide-text">Optional file transfer with any SFTP app, covering your storage, the boot partition,
@@ -57,5 +52,8 @@ become available once an interface and address are ready.
     </a>
 </div>
 
-To join two devices for netplay or Game Link without Wi-Fi, see [Device Link](/docs/infrastructure/device-link). It
+To join two devices for Network Play or Game Link without Wi-Fi, see [Device Link](/docs/infrastructure/device-link). It
 works with network adapters or a single USB-C cable.
+
+For Wi-Fi that wants you to sign in on a web page first, such as in cafes and hotels, see
+[Network Sign-in Pages](/docs/infrastructure/network-sign-in).

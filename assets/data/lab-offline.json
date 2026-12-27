@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /assets/data/lab-offline.json
+---
+{%- assign screens = site.pages | where_exp: "page", "page.module" | sort: "title" -%}
+{%- assign first = true -%}
+{"fields": {{ site.data.theme_scheme.scheme | jsonify }}, "defaults": {{ site.data.theme_defaults | jsonify }}, "modules": [{%- for page in screens -%}{%- if site.data.theme_scheme.modules contains page.module -%}{%- unless first -%},{%- endunless -%}{"folder": {{ page.module | jsonify }}, "title": {{ page.title | jsonify }}}{%- assign first = false -%}{%- endif -%}{%- endfor -%}], "glyphs": [{%- assign first = true -%}{%- for file in site.static_files -%}{%- if file.path contains "/tour/assets/glyphs/" -%}{%- unless first -%},{%- endunless -%}{{ file.path | remove_first: "/tour/assets/glyphs/" | jsonify }}{%- assign first = false -%}{%- endif -%}{%- endfor -%}]}

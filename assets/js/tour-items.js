@@ -1,6 +1,6 @@
 /*
  * Option filter for busy tour pages: hides options whose name and description do not match, and any
- * section left empty. Block comments only, see the note at the top of feature-grid.js.
+ * section left empty.
  */
 (function () {
     function init() {

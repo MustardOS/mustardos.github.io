@@ -1,12 +1,7 @@
 ver: "2606.0"
 code: "Andromeda"
-type: current
+type: archive
 pronunciation: "/ænˈdrɒmɪdə/"
-
-full_image:
-  gofile: https://gofile.io/d/Kz2BL8
-  mega: https://mega.nz/folder/lnIg3C7I#-bIV7VZOUJxGMQVJaQVxQg
-  filen: https://app.filen.io/#/f/eaf7c478-8d3b-4d9b-9094-ac27cbc7b0d5%235051536e2d32796f4e49424e55455a454d58337632474f516249426f5863676b
 
 important:
   - Backups are now <code>.muxbak</code> files saved in the <code>ARCHIVE</code> folder, and the <code>BACKUP</code>
@@ -754,7 +749,7 @@ changes:
   - Fixed logging verbosity parameters
   - Fixed long name to short name navigation string changes
   - Fixed low battery check against new capacity values
-  - Fixed LVGL object lifecycle safety for overlay images
+  - Fixed object lifecycle safety for overlay images
   - Fixed MAC address lookup to read sysfs directly
   - Fixed MAC changer to actually set the new MAC when processed
   - Fixed main menu grid images
@@ -987,7 +982,7 @@ changes:
   - Modified halt script to pull down init scripts and removed mount removal processes
   - Modified HDMI module to hide deprecated audio switch
   - Modified hotkeys for G350 quirks
-  - Modified idle handler to reduce LVGL redraw calls
+  - Modified idle handler to reduce redraw calls
   - Modified image and general catalogue loading with safe fallback logic
   - Modified image scaling to compute bounds outside pixel loop for box art and wallpaper
   - Modified increment values for brightness and volume
@@ -1001,7 +996,7 @@ changes:
   - Modified LED control change to background on startup
   - Modified logging process to use new arborist module
   - Modified low power to use global idle file
-  - Modified LVGL value object creation on Pickles Settings screen
+  - Modified value object creation on Pickles Settings screen
   - Modified main menu launch to select first item instead of reloading whole module
   - Modified memory free checks to always release
   - Modified memory handling for directory and file lists
@@ -1070,7 +1065,7 @@ changes:
   - Moved USB Connectivity to advanced options
   - Only prompt to save Web Service settings when their values have actually changed
   - Optimised advanced option define usage
-  - Optimised animation rendering to be a decoupled from LVGL and be a bit more performant
+  - Optimised animation rendering to be decoupled from the display library and be a bit more performant
   - Optimised box art flyover screensaver
   - Optimised BT device status change function
   - Optimised capture state and remap closure

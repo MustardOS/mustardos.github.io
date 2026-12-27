@@ -4,20 +4,9 @@ title: Atari 5200
 parent: Home Console
 grand_parent: Systems
 permalink: /systems/homeconsole/atari5200
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Atari 5200"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Atari 5200**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

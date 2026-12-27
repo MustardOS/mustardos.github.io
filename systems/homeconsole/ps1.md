@@ -4,20 +4,9 @@ title: Sony PlayStation
 parent: Home Console
 grand_parent: Systems
 permalink: /systems/homeconsole/ps1
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Sony PlayStation"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Sony PlayStation**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

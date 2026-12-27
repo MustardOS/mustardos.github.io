@@ -8,5 +8,4 @@ permalink: /tour/modules/muxmedia-settings-advanced
 parent: Settings
 ancestor: Wasabi Menu
 nav_order: 7
-has_toc: false
 ---

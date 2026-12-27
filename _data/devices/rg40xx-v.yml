@@ -2,6 +2,7 @@ manufacturer: Anbernic
 name: RG40XX V
 internal: rg40xx-v
 desc: A cromulent vertical with a singular RGB stick.
+display_note: 1
 features:
   form: vertical
   sticks: 1
@@ -10,9 +11,11 @@ features:
   hdmi: 1
   screen: "640x480"
 downloads:
-  - variant:
-    hash: 834e559dc67c80f2ce7a5f37ce5c82a53c183b76add36c027e45bc29a3eeced9
-    gofile: https://gofile.io/d/X4ikPexn
-    mega: https://mega.nz/file/9uxzWJqR#YKSq3pk405_WmD70KEFJGvqqE5FiSDwsO7ZR-aYgIpk
-    filen: https://app.filen.io/#/d/e2fe11d0-330b-4fde-b255-9dff0b3c5cbf%236135525343464a7956515f4b484b506a5f516150683572485f56784149426866
-    torrent: MustardOS_RG40XX-V_2606.0_ANDROMEDA-db2a3bd0
+  - edition: full
+    file: MustardOS_RG40XX-V_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 875555192
+    hash: d8851c0975a66ebe93b94ca2165e42c402a8cf5759392411017c013a1a171e48
+  - edition: low-fat
+    file: Low-Fat-Mustard_RG40XX-V_2612_SUPERNOVA-3b415fa0b.img.xz
+    size: 244207156
+    hash: de95201aaa6a300a5d17d355a8c316f8fe17ba362471fa2607946b43f86b8ac1

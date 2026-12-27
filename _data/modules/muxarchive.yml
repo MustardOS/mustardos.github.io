@@ -4,8 +4,6 @@ description: >
   <strong>A</strong> on an archive to install it. Your device works through it and tells you what changed once it
   has finished.
 
-goback: muxapp
-
 visible:
   - name: Name of Archive
     icon: archive
@@ -24,7 +22,7 @@ hidden:
       <strong>Help</strong>.
   - name: Remove Archive
     desc: >
-      Press <strong>X</strong> on an archive to delete it from your storage once you no longer need it. You are
+      Press <strong>X</strong> on an archive to remove it from your storage once you no longer need it. You are
       asked to confirm first, unless <strong>Trust Removals</strong> is turned on in Advanced Settings. Removing an
       archive does not uninstall anything it previously put in place.
   - name: Update Manifest Warning

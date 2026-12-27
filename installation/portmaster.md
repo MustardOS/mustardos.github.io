@@ -4,8 +4,9 @@ title: PortMaster
 permalink: /installation/portmaster
 nav_order: 10
 parent: Installation
-has_children: false
 ---
+
+# **PortMaster**
 
 ## Disclaimer
 
@@ -31,7 +32,7 @@ PortMaster will detect whether or not you have an SD card in slot 2 and use that
 If SD2 is not available SD1 is used. The following example shows the relative path that the port **Stardew Valley** would
 go on either SD1 or SD2.
 
-#### Example
+### Example
 
 ```
 .
@@ -48,14 +49,14 @@ go on either SD1 or SD2.
 Look for a `log.txt` in `/ports/<portname>` for any possible issues.  
 Head over to [PortMaster Discord](https://discord.gg/SR4vbp5c3p) and let them know!
 
-## Offline Install Instructions
+## Offline install instructions
 
-If you have a device that does not support Wifi (such as the RG35XX 2024 / RG28XX) or otherwise cannot access
-WiFi, it is possible to install games. **This is not recommended** as it is significantly more difficult.
+If you have a device that does not support Wi-Fi (such as the RG35XX 2024 or RG28XX H) or otherwise cannot
+use it, you can still install games. **This is not recommended** as it is significantly more difficult.
 
 ### Update PortMaster
 
-In order to ensure compatibility of games, first download and install the latest release of PortMaster.
+To avoid problems with newer games, first download and install the latest release of PortMaster.
 
 1) Download the latest version of the **muos.portmaster.zip** file from
    here https://github.com/PortsMaster/PortMaster-GUI/releases
@@ -64,7 +65,7 @@ In order to ensure compatibility of games, first download and install the latest
 
 3) From MustardOS, open Applications -> Archive Manager -> muos.portmaster
 
-### Game Runtimes
+### Game runtimes
 
 Many games share the same required files to run. Since this is an offline install, it is easiest to grab all of the
 required files at once. It is possible to check on a game-by-game basis which files are needed if you do not wish to do
@@ -75,7 +76,7 @@ this.
 
 2) Put the .squashfs files in  `MUOS/PortMaster/libs`
 
-### Download the PortMaster Port Files
+### Download the PortMaster port files
 
 1) Find the games you want from https://portmaster.games/games.html and press "Download".
    **Note**: Each game will have instructions in their site for providing your files. Make sure to reference this for step 4!
@@ -99,4 +100,4 @@ this.
 
 ### Launch the game
 
-To open the game, go to **Explore Content** -> Ports.
+To open the game, go to **Explore** -> Ports.

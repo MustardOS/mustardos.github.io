@@ -1,0 +1,47 @@
+---
+layout: default
+title: Changes Between Versions
+permalink: /release/changes
+parent: Releases
+nav_order: 4
+description: See everything that has changed since the MustardOS version on your device.
+contents: false
+search_exclude: true
+---
+
+<h1><strong>Changes Between Versions</strong></h1>
+
+<p>Choose the version on your device to see everything that has changed since. It is shown in
+    <strong>Information</strong> on the device.</p>
+
+{% assign releases = "" | split: "" -%}
+{%- for item in site.data.releases -%}{%- assign releases = releases | push: item[1] -%}{%- endfor -%}
+{%- assign releases = releases | sort: "ver" | reverse -%}
+<div class="tool" id="changes-tool">
+    <div class="setup">
+        <label><span>My version</span>
+            <select id="changes-since" autocomplete="off">
+                <option value="">Show every version</option>
+                {%- for release in releases %}{% unless release.type == "progress" %}
+                <option>{{ release.ver }} {{ release.code }}</option>
+                {%- endunless %}{% endfor %}
+            </select>
+        </label>
+        <label><span>Find a change</span><input id="changes-find" type="search" autocomplete="off" placeholder="Pickles, Wi-Fi, theme"></label>
+    </div>
+    <p id="changes-status" class="status" role="status"></p>
+</div>
+
+{% for release in releases %}
+<section class="release-changes-since" data-version="{{ release.ver }} {{ release.code }}">
+    <h2><a href="/release/{{ release.type }}/{{ release.ver | replace: '.', '_' }}">{{ release.ver }} {{ release.code }}</a>{% if release.type == "progress" %} <span class="label label-yellow">In Progress</span>{% endif %}</h2>
+    <ul>
+        {%- assign changes = release.changes | sort_natural -%}
+        {%- for change in changes %}
+        <li>{{ change }}</li>
+        {%- endfor %}
+    </ul>
+</section>
+{% endfor %}
+
+<script src="{{ '/assets/js/release-changes.js' | relative_url }}"></script>

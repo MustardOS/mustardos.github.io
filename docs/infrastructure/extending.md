@@ -36,7 +36,7 @@ frontend at all.
     <div class="guide-card">
         <img src="/tour/assets/glyphs/muxassign/core.svg" alt="" width="36" height="36">
         <span class="guide-title">Overrides</span>
-        <span class="guide-text">Set per-content launchers, governors and controls through the assignment flow.</span>
+        <span class="guide-text">Set per-content launchers, performance levels and controls through the assignment flow.</span>
     </div>
     <div class="guide-card">
         <img src="/tour/assets/glyphs/muxretro/shader.svg" alt="" width="36" height="36">
@@ -68,6 +68,11 @@ frontend at all.
             never upload or keep your files.</span>
     </a>
 </div>
+
+## Building your own image
+
+Anything these additions cannot reach, such as the packages, cores and kernels in the system, is built by
+[Roux]({{site.baseurl}}/docs/roux).
 
 ## Rules for developers
 

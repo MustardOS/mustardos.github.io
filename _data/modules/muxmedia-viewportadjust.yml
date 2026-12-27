@@ -1,8 +1,6 @@
 description: >
   Move and resize the video viewport. Changes affect the media picture and leave the overlay placement independent.
 
-goback: muxmedia-settings
-
 visible:
   - name: X Offset
     icon: viewportx

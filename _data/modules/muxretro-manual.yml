@@ -1,29 +1,35 @@
 description: >
-  A built-in plain text manual reader for the current content, handy for game instructions, controls
-  reference sheets, or any other <code>.txt</code> documentation placed alongside it.<br><br>Hold
-  <strong>MENU</strong> and press <strong>SELECT</strong> to open it directly, without going through the
-  Pickles Menu. Only available when a matching text file is found for the loaded content.
-
-goback: muxretro
+  A built-in manual reader for the current content, handy for game instructions, controls reference sheets, or any
+  other documentation that came with the game. It reads PDF, EPUB and CBZ manuals, including scanned pages, as well as
+  plain <code>.txt</code> files.<br><br>Place the manual in the catalogue for the system, in
+  <code>MUOS/info/catalogue/&lt;System&gt;/manual</code>, named the same as the content. When more than one is found,
+  a PDF is used first, then EPUB, then CBZ, then plain text.<br><br>Hold <strong>MENU</strong> and press
+  <strong>SELECT</strong> to open it directly, without going through the Pickles Menu. Only available when a matching
+  manual is found for the loaded content.
 
 visible:
   - name: Scroll
     icon: manual
     desc: >
-      Move through the page with the <strong>Left Stick</strong>, up and down to scroll, left and right to
-      pan when word wrap is off.
+      Move through the page with <strong>Up</strong> and <strong>Down</strong>. In a PDF, EPUB or CBZ manual this
+      carries on to the next or previous page at either end, and <strong>L1</strong> and <strong>R1</strong> turn a
+      page. In a text manual, <strong>Left</strong> and <strong>Right</strong> pan when word wrap is off.
   - name: Jump to Top
     icon: manual
     desc: >
-      Press <strong>X</strong> to instantly jump back to the very start of the manual.
-  - name: Word Wrap
+      Press <strong>X</strong> to jump back to the start of the manual, or to its first page.
+  - name: Word Wrap or Page Fit
     icon: manual
     desc: >
-      Press <strong>Y</strong> to toggle wrapping long lines to fit the screen width, on or off.
-  - name: Font Size
+      Press <strong>Y</strong> to wrap long lines in a text manual, or to switch a PDF or CBZ page between fitting
+      the width and fitting the whole page.
+  - name: Size and Zoom
     icon: manual
     desc: >
-      Press <strong>L2</strong> or <strong>R2</strong> to shrink or grow the text, from 10pt up to 32pt.
+      Press <strong>L2</strong> or <strong>R2</strong> to change the text size in a text or EPUB manual, or to zoom
+      a PDF or CBZ page from 100 to 300 percent. Left and right move across a zoomed page.
 
 tip:
-  - info: Your chosen font size is remembered for next time.
+  - info: Your text size, page fit and zoom are remembered for next time, along with the page you were reading.
+  - info: Chinese, Japanese and Korean text uses the Noto Sans fonts already installed for the interface languages.
+  - info: The same manuals open in Chutney, the document reader, when you assign it to a folder of documents.

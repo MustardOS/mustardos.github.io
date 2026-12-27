@@ -3,8 +3,6 @@ description: >
   sections.<br><br>Most people never need to come in here, and that is perfectly fine. If you do, take it gently, as a
   few of these can change how stable things feel.
 
-goback: muxtweakgen
-
 sections:
   - name: Input
     desc: >
@@ -23,12 +21,12 @@ sections:
       - name: Menu Navigation
         icon: sticknav
         desc: >
-          Choose whether you get around using the DPAD, a stick, or both together. Only shown on devices with
+          Choose whether you get around using the D-pad, a stick, or both together. Only shown on devices with
           sticks.
-      - name: DPAD Swap Function
+      - name: D-pad Swap Function
         icon: dpadswap
         desc: >
-          Toggles the DPAD swap feature, letting you switch directional input around using a hotkey.
+          Toggles the D-pad swap feature, letting you switch directional input around using a hotkey.
       - name: Rumble Strength
         icon: rumble
         desc: >
@@ -59,16 +57,18 @@ sections:
         desc: >
           Puts your device to sleep when you close the lid. This is only shown on clamshell devices with Lid
           Switch Integration enabled in the device settings.
-      - name: Stage Overlay
-        icon: stageoverlay
-        desc: >
-          The on-screen indicators for brightness, volume, and battery. Turning this off also hides Overlay Options,
-          since there would be nothing left for it to adjust. Not available while outputting over HDMI.
       - name: Pickles Hardware Effects
         icon: shader
         desc: >
           Allows Pickles colour filters, shaders, and colour adjustments with hardware-rendered cores. It adds
           rendering work and takes effect on the next content launch.
+      - name: Pickles Hardware Scaler
+        icon: hwscaler
+        desc: >
+          Lets the display hardware scale the picture of software cores and videos, which helps slower
+          devices keep up with the screen. Pickles and Wasabi go back to the graphics chip while a menu or
+          a picture effect such as a shader, overlay, filter, border, subtitles or rotation is in use, and
+          the screen blanks for a moment each time they switch. Only shown on devices with this hardware.
       - name: Box Art Padding Divisor
         icon: boxartpaddiv
         desc: >
@@ -120,11 +120,6 @@ sections:
         icon: maxgpu
         desc: >
           Keeps the graphics chip running flat out at all times. Only on devices that support it.
-      - name: Double Buffering
-        icon: doublebuffer
-        desc: >
-          Sets aside a second full screen drawing buffer. It uses more memory and is really only there for
-          comparing how things render, so it is best left off. Takes effect on the next launch.
       - name: System Swapfile
         icon: swapfile
         desc: >
@@ -157,22 +152,25 @@ sections:
       - name: USB Function
         icon: usbfunction
         desc: >
-          Switches what happens when you plug into a computer, between debugging access and plain file transfer.
+          What the device offers when you plug it into a computer. MTP lets you browse your files from the computer,
+          which is what most people want. ADB is a developer connection and is only worth choosing if you know you
+          need it.
 
-  - name: RetroArch
+  - name: Content
     desc: >
-      How RetroArch is handled when it starts.
+      How content is prepared when the device starts.
     items:
-      - name: RetroArch Network Wait
+      - name: Network Wait
         icon: retrowait
         desc: >
-          Holds RetroArch back until a network connection is up, which matters for things like RetroAchievements.
-          Only shown on devices with network hardware.
-      - name: RetroArch Startup Cache
+          When the device resumes content at boot, holds it back until a network connection is up, which matters for
+          things like RetroAchievements and Network Play. It applies to every kind of content, and is only shown on devices
+          with network hardware.
+      - name: Startup Cache
         icon: retrocache
         desc: >
-          Prepares RetroArch ahead of time at boot. Startup takes a few seconds longer and the first game of the day
-          arrives sooner.
+          Reads Pickles, RetroArch and their libraries into memory in the background once the frontend has appeared,
+          so the first content you open loads sooner.
 
   - name: Bluetooth
     desc: >
@@ -192,10 +190,12 @@ sections:
     desc: >
       Odds and ends that affect the device as a whole.
     items:
-      - name: LED During Play
+      - name: Power LED
         icon: led
         desc: >
-          Whether the power LED stays lit while content is running. Nice to turn off in a dark room.
+          When the power LED is lit: <strong>Menus Only</strong>, <strong>Always On</strong>,
+          <strong>In-Game Only</strong> or <strong>Always Off</strong>. Games and launched applications
+          use the in-game choice. Only shown on devices with a controllable power LED.
       - name: Device Rumble
         icon: rumble
         desc: >
@@ -204,31 +204,28 @@ sections:
         icon: activity
         desc: >
           Whether your play time and sessions are recorded at all.
-      - name: Verbose Messages
-        icon: verbose
-        desc: >
-          Shows what is happening on screen during startup and shutdown, which helps when something is not going to
-          plan.
       - name: Debug Logging
         icon: debuglog
         desc: >
           How much detail is written away for later inspection: <strong>Disabled</strong>,
           <strong>Standard</strong>, or <strong>Verbose</strong>. Only really needed when chasing a problem.
-      - name: User Init Scripts
+      - name: User Hook Scripts
         icon: userinit
         desc: >
-          Whether your own <code>.sh</code> scripts in the <code>MUOS/init</code> folder are run at startup.
+          Whether your own <code>.sh</code> scripts in the <code>MUOS/hook</code> folders are run when the device
+          starts, sleeps, wakes, shuts down, joins or leaves a network, and opens or closes content. See
+          <a href="/docs/infrastructure/hooks">User Hook Scripts</a>.
       - name: Remember Section
         icon: remembersection
         desc: >
           Whether a screen with sections reopens on the one you were last using. When disabled, it always
           opens on the first section.
-      - name: Additional Cores
-        icon: extracores
+      - name: Optimised Profiles
+        icon: optimised
         desc: >
-          Shows the extra systems and cores in Core Assignment and Core Management as well as the main ones. Leave
-          it off for a shorter list of the choices that suit most people. Content already assigned to an extra core
-          keeps working either way.
+          Applies community tested Pickles settings and core options to games known to need them, matched by their
+          RetroAchievements hash. The list is refreshed from the extra repository when a network is available, and
+          anything you change yourself always takes priority.
 
   - name: Confirmations
     desc: >

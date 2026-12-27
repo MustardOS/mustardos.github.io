@@ -1,10 +1,10 @@
 ---
 layout: module
-title: Governor
+title: Performance
+full_title: Content Performance
 module: muxgov
 glyph: muxgov
 permalink: /tour/modules/muxgov
-parent: Content Option
+parent: Content Options
 nav_order: 2
-has_toc: false
 ---

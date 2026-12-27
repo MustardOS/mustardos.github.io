@@ -4,7 +4,6 @@ title: Folder Launch Files
 permalink: /installation/launch-files
 nav_order: 12
 parent: Installation
-has_children: false
 ---
 
 # **Folder Launch Files**
@@ -13,8 +12,23 @@ Some content is more than one file. A PICO-8 game can span many carts, a DOS gam
 ScummVM game needs every file beside it. Browsing into the folder and picking the right file each time is tedious, and
 renaming things to suit the frontend can break the game.
 
-A folder launch file solves this. You choose which file in a folder starts the game, and from then on Explore Content
+A folder launch file solves this. You choose which file in a folder starts the game, and from then on Explore
 shows the whole folder as a single item that launches that file directly.
+
+<div class="guide-grid" markdown="0">
+    <div class="guide-card">
+        <span class="guide-title">Before</span>
+        <span class="guide-text">Explore shows <code>Poom</code> as a folder. Opening it lists every cart,
+            and you have to remember which one starts the game.</span>
+        <div class="guide-tags"><span>poom_0.p8</span><span>poom_1.p8</span><span>poom_2.p8</span><span>poom_3.p8</span></div>
+    </div>
+    <div class="guide-card">
+        <span class="guide-title">After</span>
+        <span class="guide-text">Explore shows <code>Poom</code> as one game. Pressing <strong>A</strong> on it
+            starts <code>poom_0.p8</code>, and the other carts stay in the folder for the game to load.</span>
+        <div class="guide-tags"><span>Poom</span></div>
+    </div>
+</div>
 
 ## Why use it
 
@@ -27,11 +41,24 @@ shows the whole folder as a single item that launches that file directly.
 
 ## Setting a launch file
 
-1. Open the folder in **Explore Content**.
-2. Highlight the file that starts the game.
-3. Press **MENU** and choose **Set Launch File**.
+<div class="guide-steps" markdown="0">
+    <div class="guide-step"><strong>Open</strong>Open the game's folder in <strong>Explore</strong>.</div>
+    <div class="guide-step"><strong>Highlight</strong>Highlight the file that starts the game.</div>
+    <div class="guide-step"><strong>Set</strong>Press <strong>MENU</strong> and choose <strong>Set Launch
+        File</strong>.</div>
+</div>
 
-Explore Content returns to the folder above, with the new item highlighted. Press **A** on it to launch the game.
+Explore returns to the folder above, with the new item highlighted. Press **A** on it to launch the game.
+
+### Which file to choose
+
+Choose the file you would normally pick to start the game yourself:
+
+| Content          | Usual launch file                                                     |
+|:-----------------|:----------------------------------------------------------------------|
+| PICO-8 multicart | The first cart, often ending in `_0.p8` or named after the game       |
+| DOS game         | The game's `.exe` or `.bat` file, such as `DOOM.EXE`                  |
+| Multi-disc game  | The `.m3u` playlist when the folder has one, otherwise the first disc |
 
 {: .note }
 > **Set Launch File** is offered for files inside any folder below `ROMS`. It is not offered for files sitting directly
@@ -78,6 +105,8 @@ MustardOS already treats a folder as a single game in these cases, without any l
 
 - The folder holds a file with the same name as the folder, such as `Game.zip/Game.zip`.
 - The folder holds a `.m3u`, `.cue`, `.gdi` or `.scummvm` file with the same name as the folder.
+- The folder's own name ends in `.scummvm`, `.doom` or `.wolf`, such as `Monkey Island.scummvm`. MustardOS places an
+  empty file with the same name inside the folder to mark it.
 
-These rules continue to work as before. A launch file is simply a way to get the same result without renaming
-anything, and it takes priority when both apply.
+These rules continue to work as before. A launch file gives the same result without renaming anything, and it takes
+priority when both apply.

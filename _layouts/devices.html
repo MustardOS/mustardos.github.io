@@ -2,31 +2,17 @@
 layout: default
 ---
 
-<h1><strong>{{ page.title }}</strong></h1>
+<h1>{{ page.title }}</h1>
 <p>{{ page.description }}</p>
 
-{% assign all_releases = "" | split: "" %}
-{% for item in site.data.releases %}
-{% assign release = item[1] %}
-{% if release.type == "current" %}
-{% assign all_releases = all_releases | push: release %}
-{% endif %}
-{% endfor %}
+{% include current_release.html %}
 
-{% assign sorted_current = all_releases | sort: "ver" | reverse %}
-{% assign latest = sorted_current[0] %}
-
-{% if latest %}
-<h3><strong>Current Release – </strong>{{ latest.ver }} {{ latest.code }}</h3>
+{% if current %}
+<h2>Current release: {{ current.ver }} {{ current.code }}</h2>
 <a style="margin-top:0.5rem;"
-   class="btn btn-primary fs-5 mb-4 mb-md-0 mr-2 text-grey-dk-300"
-   href="/release/current/{{ latest.ver | replace: '.', '_' }}">
+   class="btn btn-primary"
+   href="{{ current_url }}">
     View Release Details
-</a>
-<a style="margin-top:0.5rem;"
-   class="btn fs-5 mb-4 mb-md-0"
-   href="/installation/torrents" >
-    View Torrents
 </a>
 {% else %}
 <p><em>No current release available!</em></p>
@@ -34,6 +20,6 @@ layout: default
 
 <h2 id="find-your-download"><strong>Find your download</strong></h2>
 <p>Narrow the list by manufacturer or by details such as a lid, analogue sticks or the shape of the device, then
-    choose your device to see the matching MustardOS image, its checksum and what to do with it next.</p>
+    choose your device to see its MustardOS images, their checksums and what to do next.</p>
 
 {% include download_picker.html %}

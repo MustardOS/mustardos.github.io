@@ -1,246 +1,251 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
+  const {dropZone, element, fullPath, onOpen, progressLine, statusLine} = window.MUPage;
+  const setStatus = statusLine("bios-status");
+  const setProgress = progressLine("bios");
   const CHUNK = 2 * 1024 * 1024;
-  let systems = [];
+  const ZIP_TAIL = 65557;
+  const LABELS = {good: "Correct", unsure: "Unverified", fix: "Problem", missing: "Missing"};
+  const ORDER = ["fix", "unsure", "good", "missing"];
+  let groups = [];
+  let known = {};
+  let expected = new Set();
+  let expectedNames = new Set();
+  let expectedFolders = new Set();
+  let knownSizes = new Set();
   let report = [];
-  let unknown = [];
-  let skipped = new Map();
+  let scan = 0;
 
-  function element(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
+  const nameOf = path => path.slice(path.lastIndexOf("/") + 1);
+  const folderOf = path => path.slice(0, path.lastIndexOf("/") + 1);
+  const lower = path => path.toLowerCase();
+  const isZip = path => /\.zip$/i.test(path);
+  const amount = (count, one, many) => `${count.toLocaleString()} ${count === 1 ? one : many}`;
 
-  function setStatus(text, kind = "") {
-    $("#bios-status").textContent = text;
-    $("#bios-status").className = `status ${kind}`.trim();
-  }
-
-  // Scan progress shows in the empty results area, where the eye already is
-  const emptyText = $("#bios-empty").textContent;
-
-  function setProgress(text) {
-    const empty = $("#bios-empty");
-    if (text) {
-      $("#bios-summary").hidden = true;
-      $("#bios-results").replaceChildren();
+  function prepare(data, copies) {
+    const lists = new Map();
+    for (const [key, system] of Object.entries(data)) {
+      if (!Array.isArray(system.bios) || !system.bios.length) continue;
+      const files = system.bios.map(entry => entry.file);
+      const id = JSON.stringify([...files].sort());
+      if (!lists.has(id)) lists.set(id, {names: [], files, needed: new Set()});
+      lists.get(id).names.push(system.catalogue || key);
+      for (const core of [...Object.values(system.libretro || {}), ...Object.values(system.external || {})])
+        if (core.bios_required === 1) lists.get(id).needed.add(core.name);
     }
-    empty.textContent = text || emptyText;
-    empty.classList.toggle("busy", Boolean(text));
-    empty.hidden = false;
+    groups = [...lists.values()].map(({names, files, needed}) => ({name: names.sort().join(", "), files, needed: [...needed]}))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    known = copies;
+    const files = groups.flatMap(group => group.files);
+    expected = new Set(files.map(lower));
+    expectedNames = new Set(files.map(file => lower(nameOf(file))));
+    expectedFolders = new Set(files.filter(file => file.includes("/")).map(file => lower(file.split("/")[0])));
+    knownSizes = new Set(Object.values(known).flatMap(copy => copy.size));
   }
 
-  const naturalOrder = (a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: "base"});
+  function insideBios(files) {
+    const under = pattern => files.map(file => ({file, at: file.path.match(pattern)})).filter(({at}) => at)
+      .map(({file, at}) => ({...file, path: file.path.slice(at[0].length)}));
+    const card = under(/^(?:.*?\/)?muos\/bios\//i);
+    if (card.length) return card;
 
-  function relativePath(file) {
-    const path = file.webkitRelativePath || file.relativePath || file.name;
-    const parts = path.split("/");
-    return parts.length > 1 ? parts.slice(1).join("/") : parts[0];
+    const tops = new Set(files.map(file => lower(file.path.split("/")[0])));
+    const single = tops.size === 1 && files.every(file => file.path.includes("/"));
+    if (!single || expectedFolders.has([...tops][0])) return files;
+    const folder = under(/^(?:[^/]+\/)?bios\//i);
+    return folder.length ? folder : under(/^[^/]+\//);
   }
 
-  function knownFolders() {
-    const folders = new Set();
-    for (const system of systems)
-      for (const expected of system.bios)
-        if (expected.file.includes("/")) folders.add(expected.file.split("/")[0].toLowerCase());
-    return folders;
+  function relevant(file) {
+    const path = lower(file.path);
+    if (expected.has(path)) return true;
+    if (path.includes("/") && !expectedFolders.has(path.split("/")[0])) return false;
+    return expectedNames.has(nameOf(path)) || knownSizes.has(file.size);
   }
 
-  function dataFolder(path, known) {
-    if (!path.includes("/")) return "";
-    const folder = path.split("/")[0];
-    return known.has(folder.toLowerCase()) ? "" : folder;
-  }
-
-  async function md5(file) {
+  async function md5(blob) {
     const spark = new SparkMD5.ArrayBuffer();
-    for (let offset = 0; offset < file.size; offset += CHUNK)
-      spark.append(await file.slice(offset, offset + CHUNK).arrayBuffer());
+    for (let offset = 0; offset < blob.size; offset += CHUNK)
+      spark.append(await blob.slice(offset, offset + CHUNK).arrayBuffer());
     return spark.end();
   }
 
-  function check(found) {
-    const byPath = new Map(found.map(entry => [entry.path, entry]));
-    const byLower = new Map(found.map(entry => [entry.path.toLowerCase(), entry]));
-    const byHash = new Map(found.map(entry => [entry.hash, entry]));
-    const used = new Set();
+  async function wholeZip(blob) {
+    const tail = new Uint8Array(await blob.slice(Math.max(0, blob.size - ZIP_TAIL)).arrayBuffer());
+    for (let i = tail.length - 22; i >= 0; i--)
+      if (tail[i] === 0x50 && tail[i + 1] === 0x4b && tail[i + 2] === 5 && tail[i + 3] === 6) return true;
+    return false;
+  }
 
-    report = systems.map(system => {
-      const rows = system.bios.map(expected => {
-        const want = (expected.hash || "").toLowerCase();
-        const exact = byPath.get(expected.file);
-        if (exact) {
-          used.add(exact.path);
-          if (!want || exact.hash === want) return {expected, state: "good", note: want ? "Correct" : "Present"};
-          return {expected, state: "bad", note: "Wrong version: the checksum does not match"};
-        }
-        const caseOnly = byLower.get(expected.file.toLowerCase());
-        if (caseOnly) {
-          used.add(caseOnly.path);
-          return {expected, state: "warn", note: `Rename ${caseOnly.path} to ${expected.file}`};
-        }
-        const renamed = want ? byHash.get(want) : null;
-        if (renamed) {
-          used.add(renamed.path);
-          return {expected, state: "warn", note: `Found as ${renamed.path}. Rename it to ${expected.file}`};
-        }
-        return {expected, state: "missing", note: "Missing"};
+  async function inspect(file) {
+    try {
+      const blob = await file.read();
+      if (!blob.size) return {...file, fault: "This file is empty. Copy it again."};
+      if (isZip(file.path) && !await wholeZip(blob)) return {...file, fault: "This ZIP file is damaged. Copy it again."};
+      return {...file, hash: await md5(blob)};
+    } catch (error) {
+      return {...file, fault: "This file could not be read. Copy it again."};
+    }
+  }
+
+  function sums(file, found) {
+    const copies = known[lower(file)];
+    if (!copies || (found && copies.md5.includes(found.hash))) return [];
+    return [...(found && found.hash ? [["Your MD5", [found.hash]]] : []), ["Known good MD5", copies.md5]];
+  }
+
+  function verdict(file, found, loose) {
+    if (found.fault) return {state: "fix", note: found.fault};
+    if (!loose && found.path !== file)
+      return {state: "unsure", note: `Found as ${found.path}. Rename it if games do not start, as some SD cards treat capital letters as different.`};
+
+    const copies = known[lower(file)];
+    const place = loose && folderOf(file) ? `Put it in the ${folderOf(file).slice(0, -1)} folder.` : "";
+    if (copies && copies.md5.includes(found.hash)) return {state: "good", note: place};
+    const reason = isZip(file) ? "ZIP files can differ even with the same contents, so only replace it if games do not start."
+      : copies ? "This copy is not one we know. It may still work, so only replace it if games do not start."
+        : "This file is different on every console.";
+    return {state: "unsure", note: place ? `${reason} ${place}` : reason};
+  }
+
+  function check(files, loose) {
+    const exact = new Map(files.map(file => [file.path, file]));
+    const anyCase = new Map(files.map(file => [lower(loose ? nameOf(file.path) : file.path), file]));
+    const placed = loose ? expectedNames : expected;
+    const strays = files.filter(file => !placed.has(lower(file.path)) && !file.fault);
+
+    report = groups.map(group => {
+      const taken = new Set();
+      const rows = group.files.map(file => {
+        const found = exact.get(file) || anyCase.get(lower(loose ? nameOf(file) : file));
+        if (found) return {file, found, ...verdict(file, found, loose)};
+
+        const copies = known[lower(file)];
+        const sameName = other => lower(nameOf(other.path)) === lower(nameOf(file));
+        const sameCopy = other => copies && copies.md5.includes(other.hash);
+        const stray = strays.find(other => !taken.has(other) && (sameName(other) || sameCopy(other)));
+        if (!stray) return {file, state: "missing"};
+        taken.add(stray);
+        return {file, found: stray, ...sameName(stray)
+          ? {state: "unsure", note: `Found as ${stray.path}. Move it to ${folderOf(file) ? `the ${folderOf(file).slice(0, -1)}` : "the bios"} folder if games do not start.`}
+          : {state: "fix", note: `Rename ${stray.path} to ${file}.`}};
       });
-      return {system, rows};
-    }).filter(entry => entry.rows.length);
+      return {group, rows, worst: ORDER.find(state => rows.some(row => row.state === state))};
+    }).sort((a, b) => ORDER.indexOf(a.worst) - ORDER.indexOf(b.worst));
+  }
 
-    unknown = found.filter(entry => !used.has(entry.path));
-    render();
+  function fileRow({file, found, state, note}) {
+    const item = element("li");
+    item.append(element("span", `bios-state bios-${state}`, LABELS[state]), element("code", "bios-name", file));
+    if (note) item.append(element("span", "help", note));
+    const compare = state === "good" ? [] : sums(file, found);
+    if (compare.length) {
+      const list = element("dl", "bios-sums");
+      for (const [label, hashes] of compare) {
+        const value = element("dd");
+        value.append(...hashes.map(hash => element("code", "", hash)));
+        list.append(element("dt", "", label), value);
+      }
+      item.append(list);
+    }
+    return item;
+  }
+
+  function fileList(rows) {
+    const list = element("ul", "bios-files");
+    list.append(...rows.map(fileRow));
+    return list;
+  }
+
+  function panelFor({group, rows, worst}) {
+    const found = rows.filter(row => row.state !== "missing");
+    const missing = rows.filter(row => row.state === "missing");
+    const panel = element("section", "panel bios-system");
+    const head = element("div", "section-head");
+    head.append(element("h2", "", group.name), element("span", "help", `${found.length} of ${rows.length} found`));
+    panel.append(head);
+
+    if (found.length) panel.append(fileList(found.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state))));
+    if (missing.length) {
+      const section = element("div", "bios-missing-files");
+      section.append(element("h3", "", "Not found"));
+      if (worst === "missing" && group.needed.length)
+        section.append(element("p", "", `${group.needed.join(", ")} ${group.needed.length === 1 ? "needs" : "need"} at least one of these files to start.`));
+      section.append(fileList(missing));
+      panel.append(section);
+    }
+    return panel;
   }
 
   function render() {
-    const extras = unknown;
-    const showEmpty = $("#bios-problems").checked;
-    const holder = $("#bios-results");
-    holder.replaceChildren();
-
-    const totals = {good: 0, warn: 0, bad: 0, missing: 0};
-    let untouched = 0;
-    for (const entry of report) {
-      if (entry.rows.every(row => row.state === "missing")) {
-        untouched += 1;
-        continue;
-      }
-      for (const row of entry.rows) totals[row.state] += 1;
-    }
-
-    const summary = $("#bios-summary");
-    summary.replaceChildren();
-    for (const [label, value] of [["Correct", totals.good], ["Need renaming", totals.warn],
-      ["Wrong version", totals.bad], ["Other files not found", totals.missing], ["Not recognised", extras.length],
-      ["Systems with no BIOS files", untouched], ["Core data folders", skipped.size]]) {
-      summary.append(element("dt", "", label), element("dd", "", String(value)));
-    }
-    summary.hidden = false;
-
-    for (const entry of report) {
-      const states = entry.rows.map(row => row.state);
-      const complete = states.every(state => state === "good");
-      const started = states.some(state => state !== "missing");
-      const trouble = states.some(state => state === "bad" || state === "warn");
-      if (!showEmpty && !started) continue;
-
-      const panel = element("section", "panel bios-system");
-      const head = element("div", "section-head");
-      head.append(element("h2", "", entry.system.name),
-        element("span", `status ${complete || (started && !trouble) ? "good" : started ? "bad" : ""}`.trim(),
-          complete ? "Ready" : trouble ? "Needs attention" : started ? "Some found" : "No files"));
-      panel.append(head);
-      const list = element("ul", "bios-files");
-      for (const row of entry.rows) {
-        const item = element("li", `bios-${row.state}`);
-        item.append(element("code", "", row.expected.file), element("span", "", ` ${row.note}`));
-        list.append(item);
-      }
-      panel.append(list);
-      holder.append(panel);
-    }
-
-    if (extras.length) {
-      const panel = element("section", "panel bios-system");
-      panel.append(element("h2", "", "Not recognised"));
-      panel.append(element("p", "help", "These files are not in the manifests. They may belong to a core with its own BIOS list, or they can be removed."));
-      const list = element("ul", "bios-files");
-      for (const entry of extras) list.append(element("li", "", entry.path));
-      panel.append(list);
-      holder.append(panel);
-    }
-
-    if (skipped.size) {
-      const panel = element("section", "panel bios-system");
-      panel.append(element("h2", "", "Core data folders"));
-      panel.append(element("p", "help", "No BIOS list names these folders, so they hold data that cores install or use, such as fonts and assets. They were not checked and can be left as they are."));
-      const list = element("ul", "bios-files");
-      for (const [folder, count] of [...skipped].sort((a, b) => naturalOrder(a[0], b[0])))
-        list.append(element("li", "", `${folder}/ (${count.toLocaleString()} ${count === 1 ? "file" : "files"})`));
-      panel.append(list);
-      holder.append(panel);
-    }
-
-    $("#bios-empty").hidden = true;
+    const shown = report.filter(entry => entry.worst !== "missing" || $("#bios-all").checked);
+    $("#bios-results").replaceChildren(...shown.map(panelFor));
+    $("#bios-empty").hidden = shown.length > 0;
   }
 
-  async function load(fileList, folders = new Map()) {
-    await loadSystems;
-    const known = knownFolders();
-    skipped = new Map(folders);
-    const files = [...fileList].filter(file => {
-      if (file.name.startsWith(".")) return false;
-      const folder = dataFolder(relativePath(file), known);
-      if (folder) skipped.set(folder, (skipped.get(folder) || 0) + 1);
-      return !folder;
-    });
-    if (!files.length && !skipped.size) return;
-    const found = [];
-    for (let index = 0; index < files.length; index++) {
-      setProgress(`Checking ${index + 1} of ${files.length}: ${files[index].name}`);
-      found.push({path: relativePath(files[index]), hash: await md5(files[index])});
+  function summarise() {
+    const states = new Map();
+    for (const row of report.flatMap(entry => entry.rows).filter(row => row.found)) {
+      const now = states.get(row.found.path);
+      if (!now || ORDER.indexOf(row.state) < ORDER.indexOf(now)) states.set(row.found.path, row.state);
     }
-    check(found);
-    $("#bios-empty").textContent = emptyText;
-    $("#bios-empty").classList.remove("busy");
-    const passed = [...skipped.values()].reduce((total, count) => total + count, 0);
-    setStatus(`Checked ${files.length} ${files.length === 1 ? "file" : "files"}.${passed
-      ? ` Left ${passed.toLocaleString()} ${passed === 1 ? "file" : "files"} in core data folders unchecked.` : ""}`, "good");
+    const counts = {good: 0, unsure: 0, fix: 0};
+    for (const state of states.values()) counts[state] += 1;
+
+    if (!states.size) setStatus("No BIOS files for a MustardOS system were found here. Open the MUOS/bios folder from your SD card.", "bad");
+    else {
+      const parts = Object.keys(counts).filter(state => counts[state])
+        .map(state => `${counts[state].toLocaleString()} ${state === "fix" ? "with a problem" : lower(LABELS[state])}`);
+      setStatus(`${amount(states.size, "BIOS file", "BIOS files")} checked: ${parts.join(", ")}.`, counts.fix ? "bad" : "good");
+    }
   }
 
-  async function filesFromDrop(items) {
-    const files = [];
-    async function walk(entry, prefix) {
-      if (entry.isFile) {
-        const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
-        file.relativePath = prefix + file.name;
-        files.push(file);
-      } else if (entry.isDirectory) {
-        const reader = entry.createReader();
-        let batch;
-        do {
-          batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
-          for (const child of batch) await walk(child, `${prefix}${entry.name}/`);
-        } while (batch.length);
-      }
+  async function load(list) {
+    const mine = ++scan;
+    await ready;
+    const files = insideBios(list.filter(file => !nameOf(file.path).startsWith(".")));
+    const loose = files.length > 0 && files.every(file => !file.path.includes("/")) && list.every(file => !file.path.includes("/"));
+    const wanted = files.filter(relevant);
+
+    const checked = [];
+    for (const [index, file] of wanted.entries()) {
+      setProgress(`Checking ${index + 1} of ${wanted.length}: ${nameOf(file.path)}`);
+      checked.push(await inspect(file));
+      if (mine !== scan) return;
     }
-    for (const item of items) {
-      const entry = item.webkitGetAsEntry && item.webkitGetAsEntry();
-      if (entry) await walk(entry, "");
-    }
-    return files;
+    setProgress("");
+    check(checked, loose);
+    render();
+    summarise();
   }
 
+  function stopped(error) {
+    setProgress("");
+    setStatus(`The check stopped: ${error.message}`, "bad");
+  }
+
+  const fromFiles = files => load(files.map(file => ({path: fullPath(file), size: file.size, read: async () => file})))
+    .catch(stopped);
+
+  const json = url => fetch(url).then(response => {
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  });
   const device = window.MUTool;
-  const systemData = device
-    ? device.core().then(result => JSON.parse(result.text))
-    : fetch("/assets/data/core-assign.json").then(response => response.json());
+  const ready = Promise.all([
+    device ? device.core().then(result => JSON.parse(result.text)) : json("/assets/data/core-assign.json"),
+    json("/assets/data/bios-known.json")
+  ]).then(([data, copies]) => prepare(data, copies));
+  ready.catch(() => setStatus("The BIOS list could not be loaded. Refresh the page to try again.", "bad"));
 
-  const loadSystems = systemData
-    .then(data => {
-      systems = Object.values(data)
-        .filter(system => Array.isArray(system.bios) && system.bios.length)
-        .sort((a, b) => a.name.localeCompare(b.name));
-    })
-    .catch(() => setStatus("The BIOS list could not be loaded. Refresh the page to try again.", "bad"));
-
-  $("#bios-folder").addEventListener("change", event => load(event.target.files));
-  $("#bios-files").addEventListener("change", event => load(event.target.files));
-  $("#bios-problems").addEventListener("change", () => { if (report.length) render(); });
-
-  const tool = $("#bios-tool");
-  tool.addEventListener("dragover", event => { event.preventDefault(); tool.classList.add("dropping"); });
-  tool.addEventListener("dragleave", () => tool.classList.remove("dropping"));
-  tool.addEventListener("drop", async event => {
-    event.preventDefault();
-    tool.classList.remove("dropping");
-    let files = event.dataTransfer.items ? await filesFromDrop([...event.dataTransfer.items]) : [];
-    if (!files.length) files = [...event.dataTransfer.files];
-    load(files);
+  onOpen("bios-folder", fromFiles);
+  onOpen("bios-files", fromFiles);
+  dropZone($("#bios-tool"), fromFiles);
+  $("#bios-all").addEventListener("change", async () => {
+    await ready;
+    if (!report.length) check([], false);
+    render();
   });
 
   if (device) {
@@ -249,30 +254,9 @@
         try {
           setProgress("Reading MUOS/bios on the device");
           const listed = await device.list("bios");
-          if (!listed.length) {
-            setProgress("");
-            setStatus("MUOS/bios on the device is empty.", "bad");
-            return;
-          }
-          await loadSystems;
-          const known = knownFolders();
-          const folders = new Map();
-          const wanted = listed.filter(entry => {
-            const folder = dataFolder(entry.path, known);
-            if (folder) folders.set(folder, (folders.get(folder) || 0) + 1);
-            return !folder;
-          });
-          const files = [];
-          for (let index = 0; index < wanted.length; index++) {
-            setProgress(`Reading ${index + 1} of ${wanted.length}: ${wanted[index].path}`);
-            const file = await device.file("bios", wanted[index].path);
-            file.relativePath = `bios/${wanted[index].path}`;
-            files.push(file);
-          }
-          await load(files, folders);
+          await load(listed.map(({path, size}) => ({path: `MUOS/bios/${path}`, size, read: () => device.file("bios", path)})));
         } catch (error) {
-          setProgress("");
-          setStatus(`Could not read MUOS/bios on the device: ${error.message}`, "bad");
+          stopped(error);
         }
       }, true]
     ]);

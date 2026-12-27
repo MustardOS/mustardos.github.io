@@ -30,7 +30,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
-    button.setAttribute("aria-pressed", String(pressed));
+    button.setAttribute("aria-pressed", String(Boolean(pressed)));
     if (pressed) button.className = "active";
     button.addEventListener("click", onClick);
     return button;
@@ -106,7 +106,14 @@
       const detail = document.createElement("span");
       detail.className = "picker-device-tags";
       detail.textContent = tags(device).join(" · ");
-      text.append(name, detail);
+      text.append(name);
+      if (device.early) {
+        const early = document.createElement("span");
+        early.className = "picker-early-mark";
+        early.textContent = "Early Stages";
+        text.append(early);
+      }
+      text.append(detail);
       button.append(text);
       holder.append(button);
     }
@@ -137,7 +144,7 @@
         await navigator.clipboard.writeText(value);
         button.textContent = "Copied";
       } catch (_) {
-        button.textContent = "Select and copy";
+        button.textContent = "Select and Copy";
       }
       setTimeout(() => { button.textContent = "Copy"; }, 2000);
     });
@@ -153,12 +160,17 @@
     $("#picker-thumb").hidden = !chosen.image;
     if (chosen.image) $("#picker-image").src = chosen.image;
 
-    const release = data.release;
-    $("#picker-release").textContent = release ? `MustardOS ${release.ver} ${release.code}` : "";
+    const displayNote = $("#picker-display");
+    displayNote.hidden = !chosen.displayNote;
+    displayNote.open = false;
 
+    $("#picker-early").hidden = !chosen.early;
+
+    const release = data.release;
     const holder = $("#picker-downloads");
     holder.replaceChildren();
     const downloads = Array.isArray(chosen.downloads) ? chosen.downloads : [];
+    $("#picker-release").textContent = release && downloads.length ? `MustardOS ${release.ver} ${release.code}` : "";
     if (!downloads.length) {
       const note = document.createElement("p");
       note.className = "empty";
@@ -168,21 +180,20 @@
       return;
     }
 
-    for (const download of downloads) {
+    for (const edition of data.editions) {
+      const download = downloads.find(item => item.edition === edition.id);
+      if (!download) continue;
       const block = document.createElement("div");
       block.className = "picker-download";
-      if (download.variant) {
-        const title = document.createElement("h3");
-        title.textContent = download.variant;
-        block.append(title);
-      }
+      const title = document.createElement("h3");
+      title.textContent = edition.name;
+      const desc = document.createElement("p");
+      desc.className = "help";
+      desc.textContent = edition.desc;
       const row = document.createElement("div");
       row.className = "toolbar";
-      if (download.gofile) row.append(link("Download from Gofile", download.gofile, true));
-      if (download.mega) row.append(link("Download from MEGA", download.mega, false));
-      if (download.filen) row.append(link("Download from Filen", download.filen, false));
-      if (download.torrent) row.append(link("Download Torrent", `/assets/torrents/${download.torrent}.torrent`, false));
-      block.append(row);
+      row.append(link(`Download ${edition.name} (${Math.round(download.size / 1e6)} MB)`, edition.url + download.file, true));
+      block.append(title, desc, row);
       if (download.hash) {
         const hash = document.createElement("p");
         hash.className = "picker-hash";
@@ -210,9 +221,14 @@
     renderDevices();
   });
 
-  const start = devices.find(device => device.id === location.hash.slice(1));
-  if (start) chosen = start;
+  function openLinkedDevice() {
+    const linked = devices.find(device => device.id === location.hash.slice(1));
+    if (linked) chooseDevice(linked, "center");
+  }
+
   renderFilters();
   renderDevices();
   renderResult();
+  openLinkedDevice();
+  window.addEventListener("hashchange", openLinkedDevice);
 })();

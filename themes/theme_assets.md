@@ -4,7 +4,6 @@ layout: default
 permalink: /themes/assets
 parent: Themes
 nav_order: 6
-has_toc: false
 ---
 
 # **Theme Assets**
@@ -33,7 +32,7 @@ catalogue
 <div class="guide-paths" markdown="0">
     <div><code>Applications</code><span>Use the application's icon name.</span></div>
     <div><code>Collections</code><span>Use the collection's name.</span></div>
-    <div><code>Explore Content</code><span>Uses the folder name first, then the catalogue name of the system assigned to
+    <div><code>Explore</code><span>Uses the folder name first, then the catalogue name of the system assigned to
         it.</span></div>
     <div><code>default.png</code><span>The tile used when nothing more specific exists.</span></div>
     <div><code>{name}_focused.png</code><span>A highlight layer for one item. <code>default_focused.png</code> is the

@@ -1,16 +1,13 @@
 description: >
-  The Connectivity module manages how your device interacts with both local and remote networks. From establishing 
-  Wi-Fi connections to enabling USB data modes or web based access services, this section centralises all network and 
-  connection related functionality.
-
-goback: muxconfig
+  Everything to do with connecting your device is in here, including Wi-Fi, Bluetooth, Device Link and the
+  services that let you reach it from a computer.
 
 visible:
   - name: Wi-Fi Network
     icon: network
     link: muxnetwork
     desc: >
-      Connect to wireless networks either manually or through previously saved profiles. Supports secured networks
+      Connect to Wi-Fi networks either manually or through previously saved profiles. Supports secured networks
       and static IP configurations for advanced network setups.
   - name: Network Settings
     icon: netadv
@@ -24,18 +21,18 @@ visible:
     desc: >
       Configure a network proxy for supported connections, including the proxy type, server address, and any hosts
       that should bypass it. A test option is provided to confirm the proxy is reachable before saving.
-  - name: Direct Link
+  - name: Device Link
     icon: link
     link: muxlink
     desc: >
-      Join two MustardOS devices with supported wired network adapters and a cable. Addresses and peer discovery are
-      handled automatically.
+      Join two MustardOS devices for playing together, with supported wired network adapters or a USB-C cable.
+      Addresses and peer discovery are handled automatically. This is not for moving files from a computer.
   - name: Web Services
     icon: service
     link: muxwebserv
     desc: >
-      Manage built in network enabled services such as SSH, SFTP, and Syncthing. These tools allow remote access,
-      synchronisation, and system management over an active network connection.
+      Manage built in network enabled services such as SSH, SFTP, and the Web Dashboard. These tools allow remote access,
+      file transfer, and system management over an active network connection.
   - name: Web Dashboard Code
     icon: webcode
     link: muxwebcode

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Game Link
+full_title: How Game Link Works
 parent: How MustardOS Works
 permalink: /docs/infrastructure/game-link
 nav_order: 3.1
@@ -17,8 +18,8 @@ by side on one device. It appears in the Pickles Menu when the game's core suppo
 | Gambatte | Linking two devices over your network or with a Device Link cable  |
 | SameBoy  | Two Players, with both machines running on the one device          |
 
-Game Link and [Netplay]({{site.baseurl}}/tour/modules/muxretro-netplay) do different jobs. Netplay shares one running
-game between two players and works with many systems. Game Link connects two separate copies of a game, in the same
+Game Link and [Network Play]({{site.baseurl}}/tour/modules/muxretro-netplay) do different jobs. Network Play shares one running
+game between up to four devices and works with many systems. Game Link connects two separate copies of a game, in the same
 way the original cable connected two consoles.
 
 ## Choosing a link mode

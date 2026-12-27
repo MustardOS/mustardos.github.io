@@ -4,8 +4,6 @@ description: >
   you here.<br><br>Whatever you pick is converted to suit your particular screen. Do keep in mind that installing a theme will put its own boot logo in
   place of yours.
 
-goback: muxcustom
-
 visible:
   - name: Your Images
     icon: logo
@@ -21,7 +19,7 @@ hidden:
       images are left alone.
   - name: Remove Image
     desc: >
-      Press <strong>X</strong> to delete the highlighted image from your storage. The logo currently in use is not
+      Press <strong>X</strong> to remove the highlighted image from your storage. The logo currently in use is not
       affected, so this only tidies up the list.
 
 tip:

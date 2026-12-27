@@ -1,0 +1,551 @@
+@use "tokens" as *;
+
+@mixin small-text {
+    font-size: 0.9rem;
+}
+
+@mixin picked {
+    background: var(--row-on);
+    box-shadow: inset 0 0 0 1px var(--row-edge);
+    color: var(--ink);
+}
+
+.theme-lab {
+    margin-top: 1rem;
+
+    .box h2 {
+        margin: 0;
+    }
+
+    p.note {
+        @include small-text;
+        margin-bottom: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--muted);
+
+        &.danger {
+            color: var(--bad);
+        }
+
+        &.danger:empty {
+            display: none;
+        }
+
+        &::before {
+            content: none;
+        }
+    }
+
+    [data-glyph="refresh"] {
+        --glyph: url("/assets/images/theme-lab/refresh.svg");
+    }
+
+    [data-glyph="restore"] {
+        --glyph: url("/assets/images/theme-lab/restore.svg");
+    }
+
+    summary {
+        color: var(--accent);
+        cursor: pointer;
+    }
+
+    .box > * + * {
+        margin-top: 0.6rem;
+    }
+}
+
+.theme-lab .view-head, .lab-head-tools, .lab-target, .studio-banner, .studio-section-head, .studio-row, .studio-colour,
+.studio-segment, .studio-actions, .studio-checks, .studio-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.theme-lab .view-head, .studio-banner, .studio-section-head, .studio-row {
+    justify-content: space-between;
+}
+
+.theme-lab .view-head h1 {
+    min-width: 0;
+    margin: 0;
+}
+
+.lab-target {
+    color: var(--muted);
+    gap: 0.5rem;
+}
+
+.studio-pages {
+    position: relative;
+    margin-top: 1rem;
+    gap: 0.6rem;
+}
+
+.studio-page {
+    @include tile-link;
+    position: relative;
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    place-items: center;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+        @include focused(var(--row-on));
+    }
+
+    &::after {
+        position: absolute;
+        z-index: 20;
+        top: 100%;
+        inset-inline-start: 0;
+        width: max-content;
+        max-width: 16rem;
+        border-top: 0.5rem solid transparent;
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--radius);
+        background: var(--box-alt) padding-box;
+        color: var(--tip-text);
+        content: attr(data-label) "\A" attr(data-hint);
+        font-size: 0.85rem;
+        line-height: 1.4;
+        text-align: start;
+        visibility: hidden;
+        white-space: pre-line;
+    }
+
+    &:hover::after, &:focus-visible::after {
+        visibility: visible;
+    }
+
+    .tips-off &::after {
+        visibility: hidden;
+    }
+
+    @media (max-width: 40rem) {
+        position: static;
+    }
+}
+
+.studio-page-icon {
+    width: 1.9rem;
+    height: 1.9rem;
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.studio-banner {
+    margin: 1rem 0 0;
+}
+
+.studio {
+    display: grid;
+    align-items: start;
+    margin-top: 1rem;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+    gap: 1rem;
+
+    @media (max-width: 66.5rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.studio-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    gap: 1rem;
+}
+
+.studio-preview {
+    position: sticky;
+    top: $bar + 1rem;
+
+    @media (max-width: 66.5rem) {
+        position: static;
+        order: -1;
+    }
+}
+
+.studio-screen {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-small);
+    background: #000;
+}
+
+.studio-segment {
+    gap: 0.35rem;
+
+    button {
+        @include small-text;
+        padding: 0.25rem 0.8rem;
+        border: 0;
+        border-radius: var(--radius-small);
+        background: var(--button);
+        color: var(--text);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--accent);
+        }
+
+        &[aria-pressed="true"] {
+            @include picked;
+            font-weight: 600;
+        }
+    }
+}
+
+.studio-rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 0.6rem 1.5rem;
+}
+
+.studio-row {
+    @include small-text;
+    min-height: 2.25rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+
+    @media (max-width: 26rem) {
+        flex-wrap: wrap;
+    }
+
+    select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]) {
+        min-width: 0;
+        max-width: 58%;
+        padding: 0.3rem 0.5rem;
+    }
+
+    input[type="text"], input[type="search"] {
+        max-width: 70%;
+        flex: 1 1 auto;
+    }
+}
+
+.studio-colour {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+
+    select {
+        width: 7.5rem;
+        max-width: none;
+    }
+
+    input[type="color"] {
+        width: 2.25rem;
+        height: 1.9rem;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-small);
+        background: none;
+        cursor: pointer;
+    }
+}
+
+.studio-more .studio-rows, .studio-advanced-list, .studio-advanced-group > .studio-rows {
+    margin-top: 0.6rem;
+}
+
+.studio-advanced-list, .studio-create {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.studio-advanced-group {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+}
+
+.studio-advanced-changed > span {
+    color: var(--accent);
+}
+
+.studio-create > button {
+    justify-self: start;
+}
+
+.studio-actions {
+    gap: 0.6rem;
+
+    > .studio-row {
+        flex: 1 1 21rem;
+
+        input[type="text"] {
+            max-width: none;
+        }
+    }
+}
+
+.studio-checks {
+    @include small-text;
+}
+
+.studio-glyphs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1rem;
+}
+
+.studio-glyph {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.4rem;
+
+    select {
+        width: 100%;
+        padding: 0.3rem 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+.studio-glyph-name {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.studio-glyph-chip {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    place-items: center;
+}
+
+.studio-glyph-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+}
+
+.studio-art-chip {
+    width: 6rem;
+    height: 6rem;
+}
+
+.studio-art-image {
+    max-width: 5.5rem;
+    max-height: 5.5rem;
+    object-fit: contain;
+}
+
+.studio-font-sample {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-small);
+}
+
+.studio-font-line {
+    overflow: hidden;
+    padding: 0.4rem 0.75rem;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.studio-preview-row {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+
+    .studio-colour select {
+        width: 14rem;
+    }
+}
+
+.studio-preview-thumb {
+    width: 7.5rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-small);
+    object-fit: cover;
+}
+
+.studio-warnings, .lab-findings {
+    @include small-text;
+    display: grid;
+    margin-bottom: 0;
+    padding: 0;
+    gap: 0.4rem;
+    list-style: none;
+
+    li {
+        margin: 0;
+    }
+
+    li::before {
+        content: none;
+    }
+}
+
+.studio-warnings, .lab-findings .error {
+    color: var(--warn);
+}
+
+.studio-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @media (max-width: 40rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.studio-tile {
+    @include small-text;
+    display: grid;
+    align-content: start;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--text);
+    cursor: pointer;
+    gap: 0.4rem;
+
+    &:hover, &:focus-visible {
+        @include picked;
+    }
+}
+
+.studio-swatch, .studio-layout {
+    display: flex;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-small);
+    flex-direction: column;
+}
+
+.studio-swatch-row {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0 12%;
+
+    > span {
+        width: 55%;
+        height: 14%;
+        border-radius: 2px;
+    }
+}
+
+.studio-layout-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.studio-layout-row {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0 10%;
+
+    > span {
+        height: 2px;
+        border-radius: 1px;
+    }
+}
+
+.studio-maker {
+    display: grid;
+    align-items: start;
+    margin-top: 0.6rem;
+    grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
+    gap: 1rem;
+
+    @media (max-width: 40rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.studio-maker-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+.studio-wall {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-small);
+}
+
+.studio-library {
+    width: min(46rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--box);
+    color: var(--text);
+
+    &::backdrop {
+        background: rgb(0 0 0 / 60%);
+    }
+
+    h2 {
+        margin: 0;
+    }
+
+    > * + * {
+        margin-top: 0.75rem;
+    }
+
+    input {
+        width: 100%;
+    }
+}
+
+.studio-library-grid {
+    display: grid;
+    overflow-y: auto;
+    max-height: 55vh;
+    grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+    gap: 0.4rem;
+}
+
+.studio-library-glyph {
+    display: grid;
+    padding: 0.6rem;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+    place-items: center;
+
+    &:hover, &:focus-visible {
+        @include picked;
+    }
+
+    .studio-glyph-icon {
+        background: currentColor;
+    }
+}
+
+.theme-lab-toast {
+    position: fixed;
+    z-index: 100;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: 24rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius);
+    background: var(--box-alt);
+    color: var(--head);
+}

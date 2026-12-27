@@ -4,7 +4,6 @@ title: Activity Tracker Importer
 permalink: /tools/activity-tracker
 parent: Editors and Tools
 nav_order: 6
-has_toc: false
 ---
 
 <h1><strong>Activity Tracker Importer</strong></h1>
@@ -42,7 +41,7 @@ has_toc: false
     <div id="report" hidden>
         <section class="panel">
             <div class="section-head">
-                <h2>Global Summary</h2>
+                <h2>Global summary</h2>
                 <span id="source" class="help"></span>
             </div>
             <dl id="summary" class="summary"></dl>
@@ -50,7 +49,7 @@ has_toc: false
 
         <section class="panel activity-panel" id="review-panel" hidden>
             <div class="section-head">
-                <h2>Year in Review</h2>
+                <h2>Year in review</h2>
                 <div class="row-actions">
                     <label class="review-year"><span class="sr-only">Year</span><select id="review-year"></select></label>
                     <button id="review-save" type="button">Save Image</button>
@@ -63,7 +62,7 @@ has_toc: false
 
         <section class="panel activity-panel">
             <div class="section-head">
-                <h2>Content Statistics <span id="count" class="count"></span></h2>
+                <h2>Content statistics <span id="count" class="count"></span></h2>
             </div>
             <label class="activity-filter"><span>Filter content</span>
                 <input id="filter" type="search" autocomplete="off">
@@ -95,13 +94,13 @@ has_toc: false
             <div class="row-actions">
                 <button id="edit-apply" class="primary">Apply</button>
                 <button id="edit-cancel">Cancel</button>
-                <button id="edit-remove" class="danger">Remove title</button>
+                <button id="edit-remove" class="danger">Remove Title</button>
             </div>
         </section>
 
         <section class="panel activity-panel" id="sessions-panel" hidden>
             <div class="section-head">
-                <h2>Recent Sessions</h2>
+                <h2>Recent sessions</h2>
             </div>
             <div class="table-wrapper">
                 <table class="activity-table">
@@ -114,8 +113,5 @@ has_toc: false
         </section>
     </div>
 
-    <script src="/assets/js/tool-storage.js"></script>
-    <script src="/assets/js/activity.js"></script>
-    <script src="/assets/js/activity-tracker.js"></script>
-    <script src="/assets/js/year-review.js"></script>
+    {% include scripts.html names="tool-common device-link tool-storage zip activity activity-tracker year-review" %}
 </div>

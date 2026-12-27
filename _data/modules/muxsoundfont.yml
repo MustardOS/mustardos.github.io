@@ -3,9 +3,7 @@ description: >
   file found on your device.<br><br>A soundfont holds the recorded instruments that a MIDI tune is played back with,
   so the very same piece of music can sound warm and orchestral through one soundfont and thin and synthetic through
   another.<br><br>Press <strong>A</strong> to make the highlighted soundfont the one your device uses, or
-  <strong>Y</strong> to hear a short demonstration tune played through it first.
-
-goback: muxtweakgen
+  <strong>X</strong> to hear a short demonstration tune played through it first.
 
 visible:
   - name: Soundfont
@@ -20,5 +18,5 @@ tip:
       <code>MUOS/soundfont</code> folder on any storage. Files kept there are yours and survive updating your device.
   - info: >
       Previewing loads the whole soundfont before it plays, so the first preview of a large one can take a moment.
-      Press <strong>Y</strong> again to stop it, and previews always stop when you leave this screen.
+      Press <strong>X</strong> again to stop it, and previews always stop when you leave this screen.
   - info: If no compatible soundfonts are found on your device, this screen will let you know that none are available.

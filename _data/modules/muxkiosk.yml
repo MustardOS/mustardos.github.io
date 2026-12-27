@@ -1,9 +1,6 @@
 description: >
-  Restrict or permit specific areas of MustardOS. It is primarily used for shared environments, kid modes, or 
-  simplified user modes. Options within this menu define which functions, modules, and applications remain accessible 
-  while the device is locked in kiosk mode.
-
-goback: muxlaunch
+  Choose which parts of MustardOS people can use while Kiosk Mode is on. It is handy when you share your device,
+  hand it to a child or just want fewer things on screen.
 
 visible:
   - name: Kiosk Mode
@@ -33,7 +30,7 @@ visible:
   - name: Wi-Fi Network
     icon: network
     desc: >
-      Allows or blocks access to wireless network management and configuration.
+      Allows or blocks access to Wi-Fi network management and configuration.
   - name: Storage
     icon: storage
     desc: >
@@ -54,10 +51,10 @@ visible:
     icon: core
     desc: >
       Determines if users can change default emulator cores used for launching content.
-  - name: Content Governor
+  - name: Content Performance
     icon: governor
     desc: >
-      Allows or restricts the ability to adjust CPU governors for individual content launches.
+      Allows or restricts the ability to change the performance level for individual content.
   - name: Content Control Scheme
     icon: control
     desc: >
@@ -65,7 +62,7 @@ visible:
   - name: Content Options
     icon: option
     desc: >
-      Toggles ability to access additional content settings such as cores, governors, control schemes, and tags.
+      Toggles ability to access additional content settings such as cores, performance levels, control schemes, and tags.
   - name: RetroArch Settings
     icon: retroarch
     desc: >
@@ -73,27 +70,15 @@ visible:
   - name: Content Search
     icon: search
     desc: >
-      Enables or disables search functionality within the content explorer.
+      Enables or disables search functionality within Explore.
   - name: Content Tag
     icon: tag
     desc: >
       Determines whether users can attach content tags to their content.
-  - name: Colour Filter
-    icon: colfilter
-    desc: >
-      Allows or restricts adjusting the colour filter applied to content.
-  - name: Content Shader
-    icon: shader
-    desc: >
-      Allows or restricts assigning shaders to content.
-  - name: Overlay Options
-    icon: overlay
-    desc: >
-      Allows or restricts changing the overlays used by content.
   - name: Remove Config
     icon: remconfig
     desc: >
-      Allows or restricts removing per content, core, or directory RetroArch configuration overrides.
+      Allows or restricts removing per content, core or folder RetroArch configuration overrides.
   - name: Custom Catalogue
     icon: catalogue
     desc: >
@@ -126,7 +111,7 @@ visible:
     icon: config
     desc: >
       Restricts or permits access to global configuration menus and general settings.
-  - name: Content Explorer
+  - name: Explore
     icon: explore
     desc: >
       Allows or blocks navigation through the main content library.
@@ -145,7 +130,7 @@ visible:
   - name: Collection Removal
     icon: collectrem
     desc: >
-      Toggles permission to delete or remove items from collections.
+      Allows or blocks removing items from collections.
   - name: Collection Access
     icon: collectacc
     desc: >
@@ -199,14 +184,10 @@ visible:
     icon: bluetooth
     desc: >
       Allows or blocks Bluetooth, so devices cannot be paired, connected or forgotten.
-  - name: Accessibility
+  - name: Profiles
     icon: access
     desc: >
-      Allows or restricts changes to the accessibility options.
-  - name: Cores
-    icon: cores
-    desc: >
-      Allows or blocks the core manager, so cores cannot be added or removed.
+      Allows or restricts applying, saving and removing profiles.
   - name: Soundfont
     icon: soundfont
     desc: >

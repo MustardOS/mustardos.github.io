@@ -3,8 +3,6 @@ description: >
   playback time. Video bookmarks can include a clean thumbnail captured before visual effects and overlays are
   applied.
 
-goback: muxmedia
-
 visible:
   - name: Load
     icon: quickload

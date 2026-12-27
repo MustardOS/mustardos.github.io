@@ -1,0 +1,70 @@
+---
+layout: default
+title: Theme Lab
+permalink: /lab
+parent: Editors and Tools
+nav_order: 0
+quiet: true
+---
+
+<h1><strong>Theme Lab</strong></h1>
+
+<p>Make a theme of your own and share it when you are happy with it. Connect your device to watch it change as you
+    work, or open a theme package here in your browser if your device has no Wi-Fi.</p>
+
+<div class="tool" id="theme-lab-gate">
+    <section class="panel">
+        <h2>With your device</h2>
+        <p class="help">Work on the theme your device is using while it shows every change straight away. Your device and
+            this computer need to be on the same network, as described in
+            <a href="{{ site.baseurl }}/web/dashboard#using-the-website-with-your-device">Using the website with your
+                device</a>.</p>
+        <div id="lab-connect"></div>
+    </section>
+    <section class="panel">
+        <h2>Without a device</h2>
+        <p class="help">Open a theme package, or a theme folder copied from <code>MUOS/theme</code> on your SD card, and
+            change it here in your browser. Your work lasts while this page is open, so when you are done,
+            download the package, copy it to <code>ARCHIVE</code> on your SD card and install it with Archive Manager.</p>
+        <div class="toolbar">
+            <label class="file-button">
+                Open Theme Package
+                <input id="lab-open-package" class="sr-only" type="file" accept=".muxthm,.zip">
+            </label>
+            <label class="file-button">
+                Open Theme Folder
+                <input id="lab-open-folder" class="sr-only" type="file" webkitdirectory>
+            </label>
+        </div>
+        <p class="help" id="lab-offline-status"></p>
+    </section>
+</div>
+
+<div class="tool" id="lab-session" hidden></div>
+
+<div class="theme-lab" id="view-studio" hidden>
+    <blockquote class="note" id="lab-notice" hidden></blockquote>
+    <div class="view-head">
+        <h2>Your Theme</h2>
+        <div class="lab-head-tools">
+            <label class="lab-target">Resolution <select id="lab-target" aria-label="Resolution to change"></select></label>
+            <button class="btn" type="button" id="studio-undo" data-glyph="restore" disabled>Undo</button>
+        </div>
+    </div>
+    <nav class="studio-pages" id="studio-pages" aria-label="Theme Lab pages"></nav>
+    <p class="box studio-banner" id="studio-banner" hidden></p>
+    <div class="studio">
+        <div class="studio-controls" id="studio-controls"></div>
+        <section class="box studio-preview">
+            <h2 id="studio-preview-title">On the device</h2>
+            <div class="studio-segment" id="studio-screens" role="group" aria-label="Show on the device"></div>
+            <img class="studio-screen" id="studio-screen" alt="The device screen" hidden>
+            <canvas class="studio-screen" id="studio-drawing" role="img" aria-label="A drawing of your theme" hidden></canvas>
+            <p class="note" id="studio-preview-note">The device redraws every change straight away.</p>
+            <button class="link" type="button" id="studio-capture" data-glyph="refresh" hidden>Refresh Picture</button>
+        </section>
+    </div>
+</div>
+
+{% include theme-check-data.html %}
+{% include scripts.html names="tool-common device-link zip theme-package theme-check theme-lab-offline theme-lab-host theme-lab theme-lab-colour theme-lab-preview theme-lab-palettes theme-lab-layout theme-lab-wallpaper theme-lab-library theme-lab-sounds theme-lab-parts" %}

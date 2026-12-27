@@ -1,9 +1,7 @@
 description: >
-  Connect two MustardOS devices with supported wired network adapters and a cable, or with a USB-C data cable. Direct
+  Connect two MustardOS devices with supported wired network adapters and a cable, or with a USB-C data cable, so they can play together. Device
   Link chooses private addresses automatically, finds the device at the other end, and leaves Wi-Fi available for
   other services.
-
-goback: muxconnect
 
 visible:
   - name: USB Cable
@@ -21,7 +19,7 @@ visible:
   - name: Connection
     icon: interface
     desc: >
-      The wired network interface selected for Direct Link.
+      The wired network interface selected for Device Link.
   - name: This Device
     icon: address
     desc: >
@@ -42,5 +40,5 @@ visible:
 tip:
   - info: Connect a supported wired network adapter to each device, join the adapters with a cable, and leave this screen open while they find one another.
   - info: For a USB-C cable, connect a charger to the charging port of the device that powers the link for longer sessions, as it supplies power to both devices.
-  - info: Pickles Game Link can select Direct Link automatically when a paired device is available.
+  - info: Pickles Game Link can select Device Link automatically when a paired device is available.
 

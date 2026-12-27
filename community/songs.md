@@ -2,9 +2,7 @@
 layout: default
 title: Release Songs
 permalink: /community/songs
-nav_enabled: true
 nav_order: 2
-has_toc: false
 ---
 
 # **Release Songs**

@@ -4,20 +4,9 @@ title: Atari Lynx
 parent: Handheld
 grand_parent: Systems
 permalink: /systems/handheld/lynx
-nav_enabled: true
-has_children: false
-has_toc: false
 manifest: "Atari Lynx"
 ---
 
-# **Available Emulators**
-
-{: .note }
-> The **bolded** entry below is the default core for this system, unless you assign a different one from Content Options.
+# **Atari Lynx**
 
 {% include emulator_table.html system=page.manifest %}
-
-
-# **Keybinds**
-
-Please refer to the [Handy Hotkeys](/hotkeys) page for keybindings.

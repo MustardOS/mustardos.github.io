@@ -4,17 +4,18 @@ title: Core Assign Editor
 permalink: /tools/core-assign-editor
 parent: Editors and Tools
 nav_order: 3
-has_toc: false
 ---
 
 <h1><strong>Core Assign Editor</strong></h1>
 
-<p>Edit the systems, Libretro cores, External emulators, BIOS files and requirements in <code>core.json</code> in your
-    browser, with the file opened and the finished JSON downloaded locally.</p>
+<p>Edit the systems, Libretro cores, External emulators, BIOS files and requirements in your browser. Each system is
+    its own file inside a folder named after its namespace, such as <code>Atari/Atari 2600.json</code>, and the finished
+    files are downloaded locally.</p>
 
-<p class="important">Install the finished file as <code>MUOS/info/manifest/core.json</code>. It replaces the bundled file,
-    so begin with the current complete file and keep a backup. A valid file can still refer to a core, launcher,
-    device, BIOS file, or catalogue that is not installed.</p>
+<p class="important">Install a custom override under <code>MUOS/info/manifest/core</code> in its namespace folder.
+    Standard definitions continue to sync. Contribute standard definitions under <code>manifest/core</code> in the extra
+    repository. A valid file can still refer to a core, launcher, device, BIOS file, or catalogue that is not
+    installed.</p>
 
 {%- assign device_sep = "" -%}
 {%- capture manifest_devices -%}
@@ -36,16 +37,18 @@ has_toc: false
 <div class="tool">
     <div class="toolbar">
         <label class="file-button">
-            Open core.json
-            <input id="file-input" class="sr-only" type="file" accept="application/json,.json">
+            Open Files
+            <input id="file-input" class="sr-only" type="file" accept="application/json,.json" multiple>
         </label>
+        <button id="open-bundled">Open Standard</button>
         <button id="new-file">New</button>
         <button id="validate">Validate</button>
-        <button id="download" class="primary" disabled>Download</button>
+        <button id="download-changed" disabled>Download Changed</button>
+        <button id="download" class="primary" disabled>Download System</button>
     </div>
 
     <div id="file-name" class="help"></div>
-    <div id="status" class="status" role="status" aria-live="polite">Open core.json or start a new one.</div>
+    <div id="status" class="status" role="status" aria-live="polite">Open the standard systems, open system files, or start a new one.</div>
 
     <div id="workspace" class="workspace" hidden>
         <aside class="panel sidebar">
@@ -67,12 +70,10 @@ has_toc: false
                 <div class="section-head"><h2 id="system-heading">System</h2></div>
                 <div class="form-grid">
                     <label><span>System key</span><input id="system-key" data-system-key></label>
-                    <label><span>Display name</span><input data-system-field="name"></label>
-                    <label><span>Namespace</span><input data-system-field="namespace" list="namespace-keys" placeholder="Nintendo"></label>
-                    <label><span>Catalogue</span><input data-system-field="catalogue" placeholder="Nintendo Game Boy Advance"></label>
+                    <label><span>Catalogue (display name)</span><input data-system-field="catalogue" placeholder="Nintendo Game Boy Advance"></label>
+                    <label><span>Namespace (folder)</span><input data-system-field="namespace" list="namespace-keys" placeholder="Nintendo"></label>
                     <label><span>Default core</span><input data-system-field="default" list="default-keys"></label>
                     <label><span>Lookup</span><select data-system-number="lookup"><option value="0">Disabled</option><option value="1">Enabled</option></select></label>
-                    <label><span>Extra system</span><select data-system-flag="extra"><option value="0">No</option><option value="1">Yes</option></select></label>
                     <label><span>CPU governor (optional)</span><select data-system-optional="governor" data-options="governor" data-blank="Device default"></select></label>
                     <label><span>Control profile (optional)</span><select data-system-optional="control" data-options="control" data-blank="System default"></select></label>
                     <label><span>Default runtime (optional)</span><select data-system-optional="runtime" data-options="runtime" data-blank="Automatic"></select></label>
@@ -86,7 +87,7 @@ has_toc: false
                 </section>
 
                 <section class="section">
-                    <div class="section-head"><h3>Cores <span id="core-count" class="count"></span></h3><button id="add-core">Add core</button></div>
+                    <div class="section-head"><h3>Cores <span id="core-count" class="count"></span></h3><button id="add-core">Add Core</button></div>
                     <div id="core-groups" class="tabs" role="group" aria-label="Core type"></div>
                     <div class="core-layout">
                         <div>
@@ -106,13 +107,12 @@ has_toc: false
                                     <label><span>Core file or identifier</span><input data-core-field="core"></label>
                                     <label><span id="launcher-label">Launcher (optional)</span><input data-core-optional="launcher" placeholder="general.sh"></label>
                                     <label><span>BIOS required</span><select data-core-number="bios_required"><option value="0">No</option><option value="1">Yes</option></select></label>
-                                    <label><span>Extra core</span><select data-core-flag="extra"><option value="0">No</option><option value="1">Yes</option></select></label>
                                     <label><span>CPU governor (optional)</span><select data-core-optional="governor" data-options="governor" data-blank="Device default"></select></label>
                                     <label><span>Control profile (optional)</span><select data-core-optional="control" data-options="control" data-blank="System default"></select></label>
                                     <label><span>Preparation script (optional)</span><input data-core-optional="prep"></label>
                                     <label><span>Cleanup script (optional)</span><input data-core-optional="done"></label>
                                     <label class="wide"><span>Required devices</span><select id="require-device" data-options="device" multiple size="8"></select></label>
-                                    <label class="wide"><span>Required architectures</span><select id="require-arch" data-options="arch" multiple size="4"></select></label>
+                                    <label class="wide"><span>Required architectures</span><select id="require-arch" data-options="arch" multiple size="5"></select></label>
                                     <p class="help wide">Select nothing to offer the core everywhere. Selecting entries limits it to those
                                         boards or builds. Hold <kbd>Ctrl</kbd> or drag to choose more than one.</p>
                                 </div>
@@ -120,7 +120,7 @@ has_toc: false
                                     <summary>Advanced core JSON</summary>
                                     <p class="help">Use this for fields not represented above. Applying it replaces the selected core.</p>
                                     <textarea id="core-json" spellcheck="false"></textarea>
-                                    <button id="apply-core-json">Apply core JSON</button>
+                                    <button id="apply-core-json">Apply Core JSON</button>
                                 </details>
                             </div>
                         </div>
@@ -131,15 +131,15 @@ has_toc: false
                     <summary>Advanced system JSON</summary>
                     <p class="help">Applying this replaces the selected system and preserves its system key.</p>
                     <textarea id="system-json" spellcheck="false"></textarea>
-                    <button id="apply-system-json">Apply system JSON</button>
+                    <button id="apply-system-json">Apply System JSON</button>
                 </details>
             </div>
 
             <details class="section">
-                <summary>Full core.json</summary>
-                <p class="help">This is the complete file. Apply changes here to return to the structured editor.</p>
+                <summary>All systems JSON</summary>
+                <p class="help">Every open system as one object keyed by system. Apply changes here to return to the structured editor.</p>
                 <textarea id="manifest-json" spellcheck="false"></textarea>
-                <button id="apply-manifest-json">Apply core.json</button>
+                <button id="apply-manifest-json">Apply All Systems</button>
             </details>
 
             <section class="section">
@@ -151,6 +151,5 @@ has_toc: false
     <datalist id="default-keys"></datalist>
     <datalist id="namespace-keys"></datalist>
 
-    <script src="/assets/js/tool-storage.js"></script>
-    <script src="/assets/js/core-assign-editor.js"></script>
+    {% include scripts.html names="tool-common device-link tool-storage core-assign-editor" %}
 </div>

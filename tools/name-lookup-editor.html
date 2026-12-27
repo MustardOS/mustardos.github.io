@@ -4,7 +4,6 @@ title: Name Lookup Editor
 permalink: /tools/name-lookup-editor
 parent: Editors and Tools
 nav_order: 4
-has_toc: false
 ---
 
 <h1><strong>Name Lookup Editor</strong></h1>
@@ -40,10 +39,10 @@ has_toc: false
 
         <div class="controls">
             <label><span>Filter entries</span><input id="filter" type="search" autocomplete="off"></label>
-            <button id="add">Add entry</button>
+            <button id="add">Add Entry</button>
             <label>
-                <span class="sr-only">Add content files</span>
-                <button id="choose-files" type="button">Add content files</button>
+                <span class="sr-only">Add Content Files</span>
+                <button id="choose-files" type="button">Add Content Files</button>
                 <input id="content-files" class="sr-only" type="file" multiple>
             </label>
         </div>
@@ -71,6 +70,5 @@ has_toc: false
         </section>
     </section>
 
-    <script src="/assets/js/tool-storage.js"></script>
-    <script src="/assets/js/name-lookup-editor.js"></script>
+    {% include scripts.html names="tool-common device-link tool-storage name-lookup-editor" %}
 </div>

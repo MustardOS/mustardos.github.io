@@ -4,7 +4,6 @@ title: First Steps
 permalink: /installation/first-steps
 nav_order: 2
 parent: Installation
-has_toc: false
 ---
 
 # **First Steps**
@@ -46,7 +45,7 @@ Press **X** on any tour message to stop the tour. Every screen is also described
 
 ## 2. What is on your cards
 
-MustardOS reads content from SD1, SD2 and supported USB storage, and Explore Content shows all of them together. Each
+MustardOS reads content from SD1, SD2 and supported USB storage, and Explore shows all of them together. Each
 card is given the following folders when it is mounted:
 
 | Folder    | Purpose                                                                                       |
@@ -68,22 +67,20 @@ automatically. [System Finder]({{ site.baseurl }}/tools/system-finder) lists the
 
 Multi-disc and multi-track games stay tidy with a playlist. When a `.m3u`, `.cue` or `.gdi` file sits beside the
 files it lists, those files are hidden automatically and only the playlist shows. The
-[Playlist Builder]({{ site.baseurl }}/tools/playlist-builder) makes a `.m3u` for a multi-disc game.
+[Playlist Builder]({{ site.baseurl }}/tools/playlist-builder) makes a `.m3u` for a multi-disc game, and
+[Library Check]({{ site.baseurl }}/tools/library-check) finds duplicate content, missing tracks and discs, and
+multi-disc games that still need a playlist.
 
 Games made of many files, such as PICO-8 multicarts or DOS games, can open as a single item too. Choose the file that
 starts the game with **Set Launch File**, as described in
 [Folder Launch Files]({{ site.baseurl }}/installation/launch-files).
 
-To assign a folder or a single item yourself, highlight it in Explore Content, press **X** to open Content Options and
+To assign a folder or a single item yourself, highlight it in Explore, press **X** to open Content Options and
 choose **Core**. Use the **Recursive** scope on a top folder to cover every subfolder below it.
 [Core Assignment]({{ site.baseurl }}/systems/cores) explains each scope.
 
-Core Assignment only lists the systems and cores that suit most people. If a system or core you expected is not
-there, enable **Additional Cores** in Advanced, as described in
-[Additional Cores]({{ site.baseurl }}/systems/cores#additional-cores).
-
 You can also copy files over your network without removing the card. Use **File Management** in the
-[Web Dashboard]({{ site.baseurl }}/web/dashboard), or turn on **Secure File Transfer** or **Syncthing** from
+[Web Dashboard]({{ site.baseurl }}/web/dashboard), or turn on **Secure File Transfer** from
 **Web Services**, where each service has its own settings and port. The
 [Web Services tour]({{ site.baseurl }}/tour/modules/muxwebserv) covers each service.
 
@@ -109,7 +106,7 @@ Pickles and what needs to be set up again.
 | Quit back to the frontend    | **MENU + START**                           |
 | Sleep and wake               | Press **POWER** once                       |
 | Content Options              | Press **X** on content                     |
-| Safe restart                 | **L2 + R2 + START**                        |
+| Safe reboot                  | **L2 + R2 + START**                        |
 | Safe shutdown                | **L2 + R2 + SELECT**                       |
 
 The [Hotkeys]({{ site.baseurl }}/hotkeys) page lists every shortcut, including those for Wasabi and the LED controls.
@@ -146,6 +143,5 @@ If the frontend fails to start on two boots in a row, the third boot starts in s
 optional services and opens at the main menu without resuming your last content, which gives you a chance to undo
 a setting that caused the problem. The device returns to normal once the frontend has started successfully.
 
-Logs are kept in `/opt/muos/log` on the device and can be reached over **Secure Shell** from Web Services. Please
-include them when you ask for help on the [Community Forum](https://community.muos.dev) or the
-[Discord Server](https://discord.gg/mustardos-1152022492001603615).
+[Fixing Problems]({{ site.baseurl }}/installation/problems) covers the usual ones, from a card that will not start to
+missing games and Wi-Fi. It also shows how to save a problem report for the crew when you need a hand.

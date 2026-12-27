@@ -2,8 +2,6 @@ description: >
   A detailed reference for the Video section of Pickles Settings. These controls set the size, shape, orientation,
   filtering, and renderer used for the game picture.
 
-goback: muxretro-settings
-
 visible:
   - name: Image Corrections
     icon: shimmerfix

@@ -2,9 +2,7 @@
 layout: default
 title: Roadmap
 permalink: /roadmap
-nav_enabled: true
 nav_order: 5
-has_toc: false
 ---
 
 # **Roadmap**

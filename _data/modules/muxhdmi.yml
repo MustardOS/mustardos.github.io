@@ -1,9 +1,6 @@
 description: >
-  Configure video and audio output for external displays. Adjust resolution, colour settings, and audio routing to 
-  achieve the best possible image and sound when connecting the device via HDMI. These settings may vary depending 
-  on the devices hardware capabilities and the display being used.
-
-goback: muxtweakgen
+  Set the resolution, colour and sound MustardOS uses when your device is plugged into a television or monitor. What
+  you can choose depends on your device and the display.
 
 visible:
   - name: Resolution
@@ -38,4 +35,4 @@ visible:
     icon: mirror
     desc: >
       Mirrors the HDMI output onto the device display, handy for live streaming. Expect bars on the device display 
-      depending on the HDMI resolution selected. Takes effect after a restart.
+      depending on the HDMI resolution selected. Takes effect after a reboot.
