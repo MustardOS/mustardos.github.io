@@ -21,8 +21,9 @@ note:
   - Each device now has a Full Release and may have Low Fat Mustard, a smaller image for playing offline with Pickles as
     its only emulator. The <a href="/installation/install">Install Guide</a> compares the two. Images are now on GitHub
     as <code>.img.xz</code> files, which Raspberry Pi Imager, Rufus and USBImager can write to an SD card without
-    extracting them first. The Anbernic RG300X, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28 and TrimUI Smart
-    Pro S are in their early stages, so you can use MustardOS on them today and may come across a few rough edges.
+    extracting them first. The Anbernic RG300X, Anbernic RG35XX OG, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28
+    and TrimUI Smart Pro S are in their early stages, so you can use MustardOS on them today and may come across a few
+    rough edges.
   - Themes made for Andromeda, Jacaranda (and previous) still work, including those that use INI schemes. CPU governors are
     now Performance levels, and anything you assigned to an older governor keeps working. Content assigned to a core
     that is no longer included starts with the default core for its system. User Init Scripts are now User Hook Scripts,
@@ -34,8 +35,8 @@ note:
 
 summary: >
   Supernova starts faster, uses less battery while asleep and lets you lay out and colour the menus yourself. It also
-  has a document reader, three more cores of our own and early support for six more devices. The highlights below cover
-  the largest additions, and the recorded changes are at the end of this page.
+  has a document reader, three more cores of our own and early support for seven more devices. The highlights below
+  cover the largest additions, and the recorded changes are at the end of this page.
 
 highlights:
   - title: Your Own Main Menu
@@ -62,7 +63,8 @@ highlights:
     icon: muxassign/core
     desc: >
       Karashi plays Mega Drive, Mega CD, 32X, Master System, Game Gear and SG-1000 content. LCD Lab plays Game &amp;
-      Watch and other LCD handhelds. Feather plays Flash games in the Full Release on every device except the RG300X.
+      Watch and other LCD handhelds. Feather plays Flash games in the Full Release on every device except the RG300X
+      and RG35XX OG.
   - title: Faster and Lighter
     icon: muxgov/performance
     desc: >
@@ -78,11 +80,11 @@ highlights:
     desc: >
       Subtitles from inside a video or from a file beside it, music that keeps playing while you browse or play, and a
       notice when a video is too demanding for your device.
-  - title: Six New Devices
+  - title: Seven New Devices
     icon: muxretro/controller
     desc: >
-      Early support for the RG300X, H36S, Bubble, XU Mini M, Zero 28 and Smart Pro S. The RG Vita Pro can also play
-      PlayStation 2 content.
+      Early support for the RG300X, the original RG35XX, H36S, Bubble, XU Mini M, Zero 28 and Smart Pro S. The RG Vita
+      Pro can also play PlayStation 2 content.
 
 contributors:
   - 0xada.3
@@ -159,11 +161,11 @@ changes:
   - Added direct hotkeys in Pickles and Wasabi that work without holding MENU because of peer pressure
   - Added Display Resolution to General settings on x86 devices
   - Added DVD and Blu-ray picture subtitles to Wasabi, drawn to scale over the video
-  - Added early support for the Anbernic RG300X, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28 and TrimUI Smart Pro S
+  - Added early support for the Anbernic RG300X, Anbernic RG35XX OG, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28 and TrimUI Smart Pro S
   - Added eMMC danger setting to use the built-in eMMC on TrimUI devices as secondary storage
   - Added Fan Speed to Device Details on devices with a fan
   - Added faster value changes when holding the D-pad in the Main Menu Layout editor
-  - Added Feather, our own core for Flash games, to the Full Release on every device except the RG300X
+  - Added Feather, our own core for Flash games, to the Full Release on every device except the RG300X and RG35XX OG
   - Added File Log to the Web Dashboard file manager, listing the last 256 file changes with their results and filters
   - Added filters and hotkeys to Chutney, saved for one document, a folder, this session or everything
   - Added folder and file permission changes to the Web Dashboard file manager

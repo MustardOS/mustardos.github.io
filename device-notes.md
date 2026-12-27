@@ -25,9 +25,20 @@ The RG Vita Pro has an HDMI port, but we have switched its output off for now un
 
 <div class="device-tags" markdown="0"><span>RG Vita Pro</span></div>
 
+## Not available yet
+
+HDMI, USB file transfer and USB Wi-Fi dongles do not work on the original RG35XX yet, and the settings below cannot
+switch them on. Copy your content to the SD card with a card reader instead.
+
+The original RG35XX has an older 32-bit processor, so its Full Release leaves out Dreamcast, Atomiswave and Naomi,
+Saturn, PlayStation Portable, Java, Game Tank and Adobe Flash.
+
+<div class="device-tags" markdown="0"><span>RG35XX OG</span></div>
+
 ## Switching a feature back on
 
-Each of these features can be switched back on from the device settings, which are tucked away in Device Details.
+The network and HDMI features above can be switched back on from the device settings, which are tucked away in
+Device Details.
 
 <div class="guide-steps" markdown="0">
     <div class="guide-step"><strong>Open Device Details</strong>Head to Information, then Device Details.</div>
