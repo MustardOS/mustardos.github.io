@@ -1,0 +1,21 @@
+manufacturer: Powkiddy
+name: V20
+internal: pwk-v20
+desc: A handheld with two sticks and a 4:3 screen. No Wi-Fi or Bluetooth.
+early: 1
+features:
+  form: vertical
+  sticks: 2
+  wifi: 0
+  bluetooth: 0
+  hdmi: 0
+  screen: "640x480"
+downloads:
+  - edition: full
+    file: MustardOS_Powkiddy-V20_2612_979c89724.img.xz
+    size: 874061576
+    hash: 5cb40a8ef37e0701b6479a3dadba0ab286b20c180bcb6a11a28892ef7a3871fa
+  - edition: low-fat
+    file: Low-Fat-Mustard_Powkiddy-V20_2612_979c89724.img.xz
+    size: 249742816
+    hash: fb9946136d8f080d2edf012a04f2eaa84c6ff48f4684542ce6811405348b83fa

@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_MGX-ZERO28_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 858514116
-    hash: 18f12ca4aeca28c7659dfa3a7ab3440a1f46a196a87071252c20301c1fd5bd84
+    file: MustardOS_MagicX-Zero-28_2612_979c89724.img.xz
+    size: 867907736
+    hash: 3ba1191536dddfa32c760a42d1bf8ddf88c50eb7e4addb39c8932d00e48e4ce5
   - edition: low-fat
-    file: Low-Fat-Mustard_MGX-ZERO28_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 242807848
-    hash: 4120dc66ffb262311433727216fccd3df9f64ecdf0c79ca4c88efb942372ab90
+    file: Low-Fat-Mustard_MagicX-Zero-28_2612_979c89724.img.xz
+    size: 243151984
+    hash: 774768b22920e9f038c7ee49ae1d9e4b0b41cc25d15b8c52b67e262427c5e96c

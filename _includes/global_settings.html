@@ -1,0 +1,21 @@
+{%- for group in site.data.technical.settings.global %}
+<h2>{{ group.name }}</h2>
+<p>Folder: <code>{{ group.folder }}</code>{% if group.note != "" %}. {{ group.note }}{% endif %}</p>
+<div class="table-wrapper">
+<table>
+    <thead>
+        <tr><th scope="col">Setting</th><th scope="col">What it sets</th><th scope="col">Values</th><th scope="col">Default</th></tr>
+    </thead>
+    <tbody>
+        {%- for row in group.rows %}
+        <tr>
+            <td>{% for key in row.keys %}<code>{{ key }}</code>{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+            <td>{{ row.what }}{% if row.state %}. Written by MustardOS{% endif %}</td>
+            <td>{% if row.values.size > 1 %}<ul class="setting-values">{% for value in row.values %}<li>{{ value }}</li>{% endfor %}</ul>{% else %}{{ row.values | first | default: "-" }}{% endif %}</td>
+            <td>{{ row.default | default: "-" }}</td>
+        </tr>
+        {%- endfor %}
+    </tbody>
+</table>
+</div>
+{%- endfor %}

@@ -38,8 +38,12 @@ the system's friendly name, and you can browse the folders and games inside and 
     <div><code>ROMS/gba.zip</code><span>Shown as Nintendo Game Boy Advance, with everything inside it listed.</span></div>
     <div><code>ROMS/gba/Advance Wars.zip</code><span>An archive inside a system folder is a single game. Name it after
         the game inside, and add any patches with the same name.</span></div>
+    <div><code>ROMS/Advance Wars.zip</code><span>An archive in <code>ROMS</code> with any other name is a single game
+        too.</span></div>
 </div>
 
+- Name a system archive the way you would name its folder, such as `gba`, `Game Boy Advance` or
+  `Nintendo - Game Boy Advance`. Explore only opens it as a folder when it recognises the system.
 - System archives can be `.zip` or `.7z`. Formats that compress everything as one stream, such as `.tar.xz`, aren't
   shown as folders, because reaching a game near the end means decompressing everything before it.
 - Make `.7z` archives with solid compression off (`7z a -ms=off`). A solid `.7z` still works, but each launch is slower.

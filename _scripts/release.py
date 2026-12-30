@@ -34,32 +34,52 @@ def releases(kind):
     return found[0] if found else None
 
 
-def tag(release):
+def tag(release, edition=None):
     text = release.read_text()
-    return f"{value(text, 'ver')}_{value(text, 'code').upper()}"
+    name = f"{value(text, 'ver')}_{value(text, 'code').upper()}"
+    if edition:
+        return value(block(text, "tags"), edition["id"]) or name + edition["suffix"]
+    return name
+
+
+def titles():
+    found = {}
+    for path in DEVICES.glob("*.yml"):
+        text = path.read_text()
+        maker, name = value(text, "manufacturer"), value(text, "name")
+        title = name if maker == "Generic" else f"{maker} {name}"
+        found[title.replace(" ", "-").lower()] = path.stem
+    return found
+
+
+def device(name, edition, release, known):
+    version = re.escape(value(release.read_text(), "ver"))
+    match = re.fullmatch(rf"{edition['prefix']}_([^_]+)_{version}(?:_[0-9a-f]+)?\.img\.xz", name)
+    if match:
+        return known.get(match.group(1).lower(), match.group(1).lower())
+    match = re.fullmatch(rf"{edition['prefix']}_([^_]+)_{re.escape(tag(release))}-.+\.img\.xz", name)
+    return match.group(1).lower() if match else ""
 
 
 def images(roux, release):
     compress = roux / "workspace/compress"
-    sums = compress / "SHA256SUMS"
-    found = {}
-    if not sums.is_file():
-        return found
-    for line in sums.read_text().splitlines():
-        checksum, name = line.split(maxsplit=1)
-        name = name.lstrip("*")
-        for edition in EDITIONS:
-            match = re.fullmatch(rf"{edition['prefix']}_([^_]+)_{re.escape(tag(release))}-.+", name)
-            if match and (compress / name).is_file():
-                found.setdefault(match.group(1).lower(), {})[edition["id"]] = (checksum, compress / name)
+    found, known = {}, titles()
+    for sums in [*compress.glob("SHA256SUMS"), *sorted(compress.glob("*/SHA256SUMS"))]:
+        for line in sums.read_text().splitlines():
+            checksum, name = line.split(maxsplit=1)
+            name = name.lstrip("*")
+            for edition in EDITIONS:
+                match = device(name, edition, release, known)
+                if match and (sums.parent / name).is_file():
+                    found.setdefault(match, {})[edition["id"]] = (checksum, sums.parent / name)
     return found
 
 
 def uploads(release):
     repo = value((SITE / "_config.yml").read_text(), "release_url").removeprefix("https://github.com/").removesuffix("/releases")
-    found, notes = {}, []
+    found, notes, known = {}, [], titles()
     for edition in EDITIONS:
-        name = f"{tag(release)}{edition['suffix']}"
+        name = tag(release, edition)
         try:
             with urllib.request.urlopen(f"{API}/repos/{repo}/releases/tags/{name}", timeout=20) as reply:
                 page = json.load(reply)
@@ -73,10 +93,10 @@ def uploads(release):
         if page["prerelease"]:
             notes.append(f"{name} is still a pre-release")
         for asset in sorted(page["assets"], key=lambda item: item["created_at"]):
-            match = re.fullmatch(rf"{edition['prefix']}_([^_]+)_{re.escape(tag(release))}-.+\.img\.xz", asset["name"])
+            match = device(asset["name"], edition, release, known)
             checksum = (asset.get("digest") or "").removeprefix("sha256:")
             if match and checksum:
-                found.setdefault(match.group(1).lower(), {})[edition["id"]] = (asset["name"], asset["size"], checksum)
+                found.setdefault(match, {})[edition["id"]] = (asset["name"], asset["size"], checksum)
     return found, notes
 
 
@@ -98,7 +118,7 @@ def check(roux):
     page += [f"no song {key}" for key in ("song", "artist", "youtube") if not value(song, key)]
     missing = show("Release page", page)
 
-    devices = sorted(DEVICES.glob("*.yml"))
+    devices = sorted(path for path in DEVICES.glob("*.yml") if not value(path.read_text(), "secret"))
     ready, (online, notes) = images(roux, release), uploads(release)
     for edition in EDITIONS:
         key = edition["id"]

@@ -12,6 +12,11 @@ visible:
     icon: theme_down
     desc: >
       A theme that has already been downloaded and extracted to your device, ready to use from the Themes screen.
+  - name: Theme Update
+    icon: theme_update
+    desc: >
+      A theme on your device with a newer version in the catalogue. Press <strong>A</strong> to update or remove it.
+      Updating replaces the whole theme, including your own changes.
 
 hidden:
   - name: Theme Filter
@@ -21,4 +26,4 @@ hidden:
       by name. Reached with the <strong>Y</strong> button.
 
 tip:
-  - info: Press **A** to download a theme, or to remove one you already have installed. Press **X** to refresh the catalogue and preview images, and **Menu** for any available credits.
+  - info: Press **A** to download a theme, or to remove one you already have installed. Press **X** to refresh the catalogue and preview images. If any of your themes have a newer version, Update All downloads them one after the other. Press **Menu** for any available credits.

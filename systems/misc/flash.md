@@ -10,8 +10,8 @@ manifest: "Adobe Flash"
 # **Adobe Flash**
 
 Flash games and movies are `.swf` files, and Feather is our own core for playing them. It runs on
-[Ruffle](https://ruffle.rs/) and comes with the Full Release on every device except the RG300X and
-RG35XX OG.
+[Ruffle](https://ruffle.rs/) and comes with the Full Release on every device except the A30,
+RG300X and RG35XX OG.
 
 {% include emulator_table.html system=page.manifest %}
 

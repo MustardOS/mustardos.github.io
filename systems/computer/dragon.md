@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Tandy Color Computer
+title: Dragon and Tandy
 parent: Computer
 grand_parent: Systems
 permalink: /systems/computer/dragon
-manifest: "Tandy Color Computer"
+manifest: "Dragon and Tandy"
 ---
 
-# **Tandy Color Computer**
+# **Dragon and Tandy**
 
 {% include emulator_table.html system=page.manifest %}

@@ -35,11 +35,6 @@ visible:
       <strong>Compatibility</strong> works with most Wi-Fi hardware. <strong>Automatic</strong> also allows
       networks that require management frame protection, which some Wi-Fi hardware cannot connect to. It
       applies to every saved network the next time it connects.
-  - name: Module Async Load
-    icon: asyncload
-    desc: >
-      Loads compatible network modules asynchronously in the background. This option significantly reduces boot 
-      times when Module Compatibility is enabled and should only be disabled if troubleshooting connection failures.
   - name: Connection Retry
     icon: conretry
     desc: >

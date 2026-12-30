@@ -1,0 +1,23 @@
+manufacturer: Miyoo
+name: Flip
+internal: miyoo-flip
+desc: A clamshell with a 3.5" screen and two sticks.
+early: 1
+note: >
+  Put the SD card in the right-hand slot. The Miyoo logo always shows first, then MustardOS starts.
+features:
+  form: clamshell
+  sticks: 2
+  wifi: 1
+  bluetooth: 1
+  hdmi: 0
+  screen: "640x480"
+downloads:
+  - edition: full
+    file: MustardOS_Miyoo-Flip_2612_979c89724.img.xz
+    size: 805073980
+    hash: ce0a083889cb2e2315bfc1cc0eeb3fb39264549b7906cc9e1c2affa87691e507
+  - edition: low-fat
+    file: Low-Fat-Mustard_Miyoo-Flip_2612_979c89724.img.xz
+    size: 218604484
+    hash: ed1b7dfd85c072651f1ca1907417eecf9c4a40309f8a0f049c73e25984b8557c

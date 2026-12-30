@@ -22,6 +22,11 @@ crew will take a look with you.
 
 The [Install Guide](/installation/install) goes through flashing step by step.
 
+### The RGB30 screen stays blank
+
+This can happen the first time you turn it on. The backlight is on, but nothing appears. Leave it for a minute, then
+press the hard reset button.
+
 ### It is stuck on Factory Reset
 
 Leave it for 5 to 10 minutes before pressing reset, because preparing a large card takes a while. Please tell us on the

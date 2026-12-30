@@ -12,10 +12,10 @@ features:
   screen: "720x480"
 downloads:
   - edition: full
-    file: MustardOS_RGSP_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 873587504
-    hash: 0d2a69df536815e4e786ef99928ef81db0a37dbba19a89adb61b71f25789dad0
+    file: MustardOS_Anbernic-RG-SP_2612_979c89724.img.xz
+    size: 880757632
+    hash: 232c90313fd17c49b0c29987c90fcc2c0843304db6ee2a4bcf65ad2f3343303d
   - edition: low-fat
-    file: Low-Fat-Mustard_RGSP_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 242198748
-    hash: 1f0e4b0f2f443b2b99010be44faa4747a0c8f1491d6b05d8241958abdc85e7bf
+    file: Low-Fat-Mustard_Anbernic-RG-SP_2612_979c89724.img.xz
+    size: 240731696
+    hash: fb8d1d6aa6aff8b3b5e00851651cb1ae8155dc83949365c1b08baa3b72deffe9

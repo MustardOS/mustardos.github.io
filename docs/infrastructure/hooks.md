@@ -32,6 +32,7 @@ folder for the moment you want inside `MUOS/hook`.
   `content_finish` also gets the exit code of the content as `$4`.
 - `shutdown` is given `poweroff` or `reboot` as `$1`.
 - What each script prints is written to `MUOS/log/hook.log` on SD1, which starts afresh at every boot.
+- Scripts from the older `MUOS/init` folder are moved into `MUOS/hook/startup` when MustardOS is updated.
 
 ## Example
 
@@ -40,12 +41,3 @@ folder for the moment you want inside `MUOS/hook`.
 # MUOS/hook/content_finish/10-copy-saves.sh
 cp -r /mnt/mmc/MUOS/save /mnt/sdcard/save-copy
 ```
-
-## Syncthing
-
-Syncthing is no longer part of MustardOS. It is available as the Syncthing application, which downloads and updates
-the official Syncthing release and uses these hooks to start with the device, rescan when content closes and let
-changes finish syncing before sleep and shutdown. Open the application to download Syncthing, turn it on or off and
-change the web port, then set it up in a browser on port `7070`.
-
-Scripts from the older `MUOS/init` folder are moved into `MUOS/hook/startup` when MustardOS is updated.

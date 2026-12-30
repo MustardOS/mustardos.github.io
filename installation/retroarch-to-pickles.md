@@ -23,13 +23,13 @@ on a top folder to change every folder below it at once, as described in
 ## Bringing your saves across
 
 The **Import RetroArch Saves to Pickles** task copies your RetroArch save games, and your save states if you choose,
-into Pickles. Your RetroArch files are left untouched, and a save that Pickles already has is never replaced, so the
-task is safe to run again whenever you like.
+into Pickles. Your RetroArch files are left untouched. When you have already played a game in Pickles, the task asks
+whether to keep the Pickles saves or use the RetroArch ones, and a Pickles save that is replaced is kept beside it as
+a backup. Run the task again whenever you like, as it skips what it has already copied.
 
 <div class="guide-steps four" markdown="0">
-    <div class="guide-step"><strong>Assign Pickles first</strong>Set the content to the Pickles version of the core
-        you used in RetroArch. The task only imports a save when the content it belongs to is assigned to a matching
-        core.</div>
+    <div class="guide-step"><strong>Check the cards</strong>Insert the cards that hold your content and your
+        RetroArch saves. The task matches each save to your content by name.</div>
     <div class="guide-step"><strong>Open the task</strong>Head to Applications, then Task Toolkit, then Migration
         Tasks, and choose Import RetroArch Saves to Pickles.</div>
     <div class="guide-step"><strong>Choose what to import</strong>Pick Save Games and States, or Save Games Only.</div>
@@ -37,13 +37,14 @@ task is safe to run again whenever you like.
         was skipped. The full report is saved to <code>MUOS/log/retroarch-pickles-import.txt</code> on SD1.</div>
 </div>
 
-The task looks for RetroArch saves in `MUOS/save/file` and save states in `MUOS/save/state`, each sorted into a folder
-for the core that made them. It matches each file to your content by name across SD1, SD2 and USB storage.
+The task looks in the save and state folders set in RetroArch as well as `MUOS/save/file` and `MUOS/save/state`. Each
+save is copied for the core that made it. If your content now uses a different core, the save game is copied for that
+core as well, though not every core can read the saves of another.
 
 <div class="guide-paths" markdown="0">
-    <div><code>Save games</code><span>The <code>.srm</code>, <code>.sav</code>, <code>.eep</code>, <code>.fla</code>,
-        <code>.sra</code>, <code>.mpk</code>, <code>.ram</code>, <code>.nv</code> and <code>.rtc</code> types are
-        copied to <code>MUOS/pickles/sram</code>, where Pickles finds them the next time the game starts.</span></div>
+    <div><code>Save games</code><span>These are copied to <code>MUOS/pickles/sram</code>, where Pickles finds them
+        the next time the game starts. Memory cards and other files that a core keeps for itself are copied as
+        well.</span></div>
     <div><code>Save states</code><span>Each state is added to the next free numbered slot, up to 64 for each game,
         named Imported RetroArch State with its slot number, along with its screenshot when RetroArch saved
         one.</span></div>
@@ -51,9 +52,9 @@ for the core that made them. It matches each file to your content by name across
 
 A file is skipped and listed in the report when:
 
-- no content with a matching name is assigned to a matching Pickles core;
+- no content with a matching name was found;
 - more than one piece of content matches, so the right one cannot be worked out;
-- the file was saved with RetroArch save file compression switched on, which Pickles cannot read;
+- the core that made it is not installed;
 - the game already has its 64 save state slots in use.
 
 Save states depend on the exact core version that made them, so a state from an older RetroArch core may not load

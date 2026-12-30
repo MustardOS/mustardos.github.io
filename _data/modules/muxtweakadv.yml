@@ -18,11 +18,27 @@ sections:
         desc: >
           How long a button must be held before it starts repeating. A longer delay helps avoid overshooting when
           navigating menus.
+      - name: Ignore Repeat Presses
+        icon: repeat
+        desc: >
+          Ignores a button pressed again within this time of being let go, so a shaking hand or a worn button counts
+          as one press. It covers the menus, hotkeys, Pickles and Wasabi. Sticks are not affected. Start with a short
+          time, as quick double taps in games are ignored as well.
       - name: Menu Navigation
         icon: sticknav
         desc: >
           Choose whether you get around using the D-pad, a stick, or both together. Only shown on devices with
           sticks.
+      - name: Invert Left Stick
+        icon: invertstick
+        desc: >
+          Reverses the left stick in the menus and in everything you play. X Axis swaps left and right, Y Axis swaps
+          up and down, and Both Axes swaps all four. Controllers you connect are not changed. Only shown on devices
+          with sticks.
+      - name: Invert Right Stick
+        icon: invertstick
+        desc: >
+          The same for the right stick. Only shown on devices with two sticks.
       - name: D-pad Swap Function
         icon: dpadswap
         desc: >
@@ -75,6 +91,11 @@ sections:
           Box Art Padding in Customisation is a percentage, and this decides how much space each percent is worth.
           A smaller number makes every percent count for more, so the same padding pushes artwork further from the
           edge. A larger number makes the padding finer to adjust. Best left alone unless the steps feel too coarse.
+      - name: Show File Extensions
+        icon: extension
+        desc: >
+          Adds the end of the file name, such as .zip or .chd, to each item in Explore Content. Handy when you have
+          the same game in more than one format. It is off to begin with.
 
   - name: Audio
     desc: >
@@ -116,6 +137,12 @@ sections:
         desc: >
           The safety net that shuts things down if your device gets too hot. Leaving this on is strongly
           recommended.
+      - name: Fan Speed
+        icon: fan
+        desc: >
+          Auto follows the temperature and turns the fan off when the device is cool. A percentage keeps the fan at
+          that speed, and Disabled keeps it off. With the fan off or slow, the device runs hotter and slows itself
+          down in demanding content. Only shown on devices with a fan.
       - name: GPU Performance Mode
         icon: maxgpu
         desc: >
@@ -149,6 +176,13 @@ sections:
         desc: >
           Which partition is used when mounting USB storage. Adjust this if a drive is not being picked up
           properly.
+      - name: Low Storage Warning
+        icon: lowspace
+        desc: >
+          Shows a warning when you open content or an application and less than this much storage is free, from 256 MB
+          to 4 GB. The default is 2 GB. The primary storage and the storage that holds your saves are both checked. The
+          warning lets you go back and make room, or launch anyway. A full card can crash content and lose saves, so
+          only disable this if you keep an eye on the space yourself.
       - name: USB Function
         icon: usbfunction
         desc: >

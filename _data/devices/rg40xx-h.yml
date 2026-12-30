@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RG40XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 875569500
-    hash: 45d9fc7951f2a81c490f88a631b198b150eac2fd40aa8d4570b2c8c363267ab0
+    file: MustardOS_Anbernic-RG40XX-H_2612_979c89724.img.xz
+    size: 882839204
+    hash: e6acec6561385c3cfa515d0528c23e6cd934889485fdd352a132d39df42c91ef
   - edition: low-fat
-    file: Low-Fat-Mustard_RG40XX-H_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 244194916
-    hash: b9593bbf6a0e9daf7ca99aff7fcca53cfe18496e160c07a61ed322de5d455b09
+    file: Low-Fat-Mustard_Anbernic-RG40XX-H_2612_979c89724.img.xz
+    size: 242733636
+    hash: 7445abacf42042cc158e862106528cafe1399ecb740a18be8777128a35bbbcb5

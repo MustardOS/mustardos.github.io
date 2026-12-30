@@ -620,6 +620,34 @@
         },
         "namespace": "Game Engine"
     },
+    "Bit Corporation Gamate": {
+        "catalogue": "Bit Corporation Gamate",
+        "lookup": 0,
+        "default": "superwhizkid",
+        "friendly": [
+            "bitcorporationgamate",
+            "gamate"
+        ],
+        "bios": [
+            {
+                "file": "gamate_bios_umc.bin",
+                "hash": ""
+            },
+            {
+                "file": "gamate_bios_bit.bin",
+                "hash": ""
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "superwhizkid": {
+                "name": "SuperWhizKid",
+                "core": "superwhizkid_libretro.so",
+                "config": "superwhizkid"
+            }
+        },
+        "namespace": "Portable Consoles"
+    },
     "Book Reader": {
         "catalogue": "Book Reader",
         "lookup": 0,
@@ -1094,6 +1122,76 @@
             }
         },
         "namespace": "Game Engine"
+    },
+    "Dragon and Tandy": {
+        "catalogue": "Dragon and Tandy",
+        "lookup": 0,
+        "default": "librexroar",
+        "friendly": [
+            "coco",
+            "coco2",
+            "coco3",
+            "dragon",
+            "dragon32",
+            "dragon64",
+            "mc10"
+        ],
+        "bios": [
+            {
+                "file": "bas13.rom",
+                "hash": "c2fc43556eb6b7b25bdf5955bd9df825"
+            },
+            {
+                "file": "xroar/bas13.rom",
+                "hash": "c2fc43556eb6b7b25bdf5955bd9df825"
+            },
+            {
+                "file": "extbas11.rom",
+                "hash": "21070aa0496142b886c562bf76d7c113"
+            },
+            {
+                "file": "coco3.rom",
+                "hash": "7233c6c429f3ce1c7392f28a933e0b6f"
+            },
+            {
+                "file": "coco3p.rom",
+                "hash": "4ae57e5a8e7494e5485446fefedb580b"
+            },
+            {
+                "file": "d32.rom",
+                "hash": "3420b96031078a4ef408cad7bf21a33f"
+            },
+            {
+                "file": "d64_1.rom",
+                "hash": "5f0bee59710e55f5880e74890912ed78"
+            },
+            {
+                "file": "d64_2.rom",
+                "hash": "fd91edce7be5e7c2d88e46b76956a8aa"
+            },
+            {
+                "file": "mc10.rom",
+                "hash": "f29e94ff36577ffb6a787959e45bfe85"
+            },
+            {
+                "file": "disk11.rom",
+                "hash": "8cab28f4b7311b8df63c07bb3b59bfd5"
+            },
+            {
+                "file": "ddos10.rom",
+                "hash": "1c965da49b6c5459b8353630aa1482e7"
+            }
+        ],
+        "runtime": "libretro",
+        "libretro": {
+            "librexroar": {
+                "name": "LibReXRoar",
+                "core": "librexroar_libretro.so",
+                "config": "LibReXRoar",
+                "bios_required": 1
+            }
+        },
+        "namespace": "Computer"
     },
     "Elektronika BK": {
         "catalogue": "Elektronika BK",
@@ -2813,33 +2911,19 @@
     "OpenBOR": {
         "catalogue": "OpenBOR",
         "lookup": 0,
-        "default": "openbor v6412 - standalone",
+        "default": "anybor",
         "friendly": [
             "openbeatsofrage",
             "openbor"
         ],
         "bios": [],
-        "runtime": "external",
-        "external": {
-            "openbor v4432 - standalone": {
-                "name": "OpenBOR v4432 - Standalone",
-                "core": "ext-openbor4432",
-                "launcher": "openbor.sh"
-            },
-            "openbor v6412 - standalone": {
-                "name": "OpenBOR v6412 - Standalone",
-                "core": "ext-openbor6412",
-                "launcher": "openbor.sh"
-            },
-            "openbor v7142 - standalone": {
-                "name": "OpenBOR v7142 - Standalone",
-                "core": "ext-openbor7142",
-                "launcher": "openbor.sh"
-            },
-            "openbor v7530 - standalone": {
-                "name": "OpenBOR v7530 - Standalone",
-                "core": "ext-openbor7530",
-                "launcher": "openbor.sh"
+        "runtime": "libretro",
+        "libretro": {
+            "anybor": {
+                "name": "AnyBOR",
+                "core": "anybor_libretro.so",
+                "config": "AnyBOR",
+                "bios_required": 0
             }
         },
         "namespace": "Game Engine"
@@ -3418,6 +3502,11 @@
                 "core": "flycast_libretro.so",
                 "config": "Flycast"
             },
+            "flycastvl": {
+                "name": "Flycast VL",
+                "core": "flycastvl_libretro.so",
+                "config": "Flycast"
+            },
             "morpheuscast xtreme": {
                 "name": "MorpheusCast Xtreme",
                 "core": "km_morpheuscast_xtreme_libretro.so",
@@ -3437,7 +3526,7 @@
     "Sega Dreamcast": {
         "catalogue": "Sega Dreamcast",
         "lookup": 0,
-        "default": "flycast",
+        "default": "flycastvl",
         "friendly": [
             "segadreamcast",
             "segadc",
@@ -3462,6 +3551,11 @@
             "flycast": {
                 "name": "Flycast",
                 "core": "flycast_libretro.so",
+                "config": "Flycast"
+            },
+            "flycastvl": {
+                "name": "Flycast VL",
+                "core": "flycastvl_libretro.so",
                 "config": "Flycast"
             },
             "morpheuscast xtreme": {
@@ -4217,72 +4311,6 @@
             }
         },
         "namespace": "Fantasy Console"
-    },
-    "Tandy Color Computer": {
-        "catalogue": "Dragon and Tandy",
-        "lookup": 0,
-        "default": "librexroar",
-        "friendly": [
-            "coco",
-            "coco2",
-            "coco3",
-            "dragon",
-            "dragon32",
-            "dragon64",
-            "mc10"
-        ],
-        "bios": [
-            {
-                "file": "bas13.rom",
-                "hash": "c2fc43556eb6b7b25bdf5955bd9df825"
-            },
-            {
-                "file": "extbas11.rom",
-                "hash": "21070aa0496142b886c562bf76d7c113"
-            },
-            {
-                "file": "coco3.rom",
-                "hash": "7233c6c429f3ce1c7392f28a933e0b6f"
-            },
-            {
-                "file": "coco3p.rom",
-                "hash": "4ae57e5a8e7494e5485446fefedb580b"
-            },
-            {
-                "file": "d32.rom",
-                "hash": "3420b96031078a4ef408cad7bf21a33f"
-            },
-            {
-                "file": "d64_1.rom",
-                "hash": "5f0bee59710e55f5880e74890912ed78"
-            },
-            {
-                "file": "d64_2.rom",
-                "hash": "fd91edce7be5e7c2d88e46b76956a8aa"
-            },
-            {
-                "file": "mc10.rom",
-                "hash": "f29e94ff36577ffb6a787959e45bfe85"
-            },
-            {
-                "file": "disk11.rom",
-                "hash": "8cab28f4b7311b8df63c07bb3b59bfd5"
-            },
-            {
-                "file": "ddos10.rom",
-                "hash": "1c965da49b6c5459b8353630aa1482e7"
-            }
-        ],
-        "runtime": "libretro",
-        "libretro": {
-            "librexroar": {
-                "name": "LibReXRoar",
-                "core": "librexroar_libretro.so",
-                "config": "LibReXRoar",
-                "bios_required": 1
-            }
-        },
-        "namespace": "Tandy"
     },
     "Texas Instruments TI-83": {
         "catalogue": "Texas Instruments TI-83",

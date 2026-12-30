@@ -11,10 +11,10 @@ features:
   screen: "1920x1080"
 downloads:
   - edition: full
-    file: MustardOS_RG-VITA-PRO_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 861453900
-    hash: d307e10029b635a360afce75a76ba32b86a82b5edc2223714d65a71edb1c6fbc
+    file: MustardOS_Anbernic-RG-Vita-Pro_2612_979c89724.img.xz
+    size: 867459044
+    hash: d7df4625c5946acfabeb0923de88f9e40286100955ff95f5e38ca491535177c4
   - edition: low-fat
-    file: Low-Fat-Mustard_RG-VITA-PRO_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 261445880
-    hash: 37271442404d5c5a0f536b040a6b99c1e6a074948a0706427b692c1c478559b8
+    file: Low-Fat-Mustard_Anbernic-RG-Vita-Pro_2612_979c89724.img.xz
+    size: 261733384
+    hash: 2ea3c5e566fe9103f643f58672d22d496f44d215ae1e60ea83de56f24d9111f7

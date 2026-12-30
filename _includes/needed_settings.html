@@ -1,0 +1,19 @@
+<div class="table-wrapper">
+<table>
+    <thead>
+        <tr><th scope="col">Setting</th><th scope="col">What it sets</th></tr>
+    </thead>
+    <tbody>
+        {%- for group in site.data.technical.settings.device -%}
+        {%- for row in group.rows -%}
+        {%- if row.needed == include.needed %}
+        <tr>
+            <td><a href="/docs/technical/device#{{ group.folder }}-{{ row.key | replace: "/", "-" }}"><code>{{ group.folder }}/{{ row.key }}</code></a></td>
+            <td>{{ row.what }}</td>
+        </tr>
+        {%- endif -%}
+        {%- endfor -%}
+        {%- endfor %}
+    </tbody>
+</table>
+</div>

@@ -24,8 +24,8 @@ screen size needs something different. A small theme can be as little as one sch
 Resolution folders can be named:
 
 <div class="guide-tags" markdown="0">
-    <span>320x240</span><span>640x480</span><span>720x480</span><span>720x576</span><span>720x720</span>
-    <span>1024x768</span><span>1280x720</span><span>1366x768</span><span>1920x1080</span>
+    <span>320x240</span><span>480x320</span><span>640x480</span><span>720x480</span><span>720x576</span>
+    <span>720x720</span><span>1024x768</span><span>1280x720</span><span>1366x768</span><span>1920x1080</span>
 </div>
 
 ## What goes in a theme

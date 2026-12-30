@@ -1,0 +1,21 @@
+manufacturer: Powkiddy
+name: X55
+internal: pwk-x55
+desc: A handheld with a 5.5" widescreen display and two sticks.
+early: 1
+features:
+  form: horizontal
+  sticks: 2
+  wifi: 1
+  bluetooth: 1
+  hdmi: 0
+  screen: "1280x720"
+downloads:
+  - edition: full
+    file: MustardOS_Powkiddy-X55_2612_979c89724.img.xz
+    size: 844234948
+    hash: 0055eda4c29942474c4ea034b01d77d5c03724d1e9915a753193ee3b25941788
+  - edition: low-fat
+    file: Low-Fat-Mustard_Powkiddy-X55_2612_979c89724.img.xz
+    size: 242889512
+    hash: 79d27991e4ae0eae0d1b3d17ef8d2c0d21184041c2e8e55c28afd0b399cf2397

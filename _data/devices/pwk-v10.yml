@@ -1,0 +1,21 @@
+manufacturer: Powkiddy
+name: V10
+internal: pwk-v10
+desc: A small handheld with a 3:2 screen. No Wi-Fi or Bluetooth.
+early: 1
+features:
+  form: vertical
+  sticks: 0
+  wifi: 0
+  bluetooth: 0
+  hdmi: 0
+  screen: "480x320"
+downloads:
+  - edition: full
+    file: MustardOS_Powkiddy-V10_2612_979c89724.img.xz
+    size: 850519424
+    hash: 43675dd46062c16d00575c62c09aaf39d7d23966409e8ed6451e909b8388a823
+  - edition: low-fat
+    file: Low-Fat-Mustard_Powkiddy-V10_2612_979c89724.img.xz
+    size: 233127764
+    hash: f9cd7f96caeabf0b47b7fef908ddeed25cb37eff884c51deb0efa0e4bf9f2775

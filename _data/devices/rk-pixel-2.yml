@@ -11,10 +11,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RK-PIXEL-2_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 851133800
-    hash: f5a142b16f7c90b9e041654db583190e53097aaef92d22018a96a327689ba44f
+    file: MustardOS_GKD-Pixel-2_2612_979c89724.img.xz
+    size: 856685768
+    hash: b984d31daf16e5cc7f7d787f46efeaac18035d3dd8ce3c26f24fb17a376a6341
   - edition: low-fat
-    file: Low-Fat-Mustard_RK-PIXEL-2_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 236730704
-    hash: 15beac47bd7c1ef756ef89028b5827bc9ebd55b423e63a8139982b428be54990
+    file: Low-Fat-Mustard_GKD-Pixel-2_2612_979c89724.img.xz
+    size: 236853080
+    hash: ef2daafdc10a4248259790940fa041d40f0d77d354c2c0f6eeb187e3ed0b969f

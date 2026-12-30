@@ -23,9 +23,9 @@ visible:
     desc: >
       A folder of built-in profiles grouped around common needs: <strong>Clear View</strong>, <strong>Low Vision</strong> and
       <strong>Large Print</strong> for reading, <strong>Calm Motion</strong> and <strong>Still Screen</strong> for
-      movement, <strong>Steady Hands</strong> for control and confirmation, and <strong>Fewer Distractions</strong>
-      for a quieter interface. Each changes only the settings for its need, so merging two of them together works
-      well. These are part of MustardOS and cannot be removed.
+      movement, <strong>Steady Hands</strong> for control and confirmation, <strong>One Hand</strong> for moving
+      through the menus with either thumb, and <strong>Fewer Distractions</strong> for a quieter interface. Each changes
+      only the settings for its need, so merging two of them together works well. These are part of MustardOS and cannot be removed.
   - name: Supplied Profiles
     icon: oem
     desc: >

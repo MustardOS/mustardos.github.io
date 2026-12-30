@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RG35XX-PRO_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 875479080
-    hash: 8f16029ae713bfbaa4de7dbb46cdae9401663208e64d10b2954c68cc50cdee07
+    file: MustardOS_Anbernic-RG35XX-PRO_2612_979c89724.img.xz
+    size: 882754952
+    hash: dbc973d530cedb272b3347b3804e107cd0484efb8b35337899926f692bd172a2
   - edition: low-fat
-    file: Low-Fat-Mustard_RG35XX-PRO_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 244165356
-    hash: 82e331d30c7d27498ef0f53890a2ec25686be500a458c2b01796e097c8572eaa
+    file: Low-Fat-Mustard_Anbernic-RG35XX-PRO_2612_979c89724.img.xz
+    size: 242543196
+    hash: 7f88bcf9e45c8523bec04f6902a84207f5283fdb8ec619ce7c9b12f1eaf50fcb

@@ -1,0 +1,21 @@
+manufacturer: Generic
+name: L35
+internal: rk-l35
+desc: A budget vertical handheld with two sticks and a 4:3 screen.
+early: 1
+features:
+  form: vertical
+  sticks: 2
+  wifi: 2
+  bluetooth: 0
+  hdmi: 0
+  screen: "640x480"
+downloads:
+  - edition: full
+    file: MustardOS_L35_2612_979c89724.img.xz
+    size: 848105892
+    hash: a760a30962a18e0a40d4b8c9826f61f8e9bb40f3ca06fbb483634c6b14aa4e8b
+  - edition: low-fat
+    file: Low-Fat-Mustard_L35_2612_979c89724.img.xz
+    size: 233420968
+    hash: 685a43aabc1001b35d2b880ef87c482746d72ce37e09d9adf646457848d8111f

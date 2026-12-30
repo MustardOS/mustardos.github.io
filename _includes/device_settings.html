@@ -1,0 +1,21 @@
+{%- for group in site.data.technical.settings.device %}
+<h2>{{ group.name }}</h2>
+<p>Folder: <code>{{ group.folder }}</code>{% if group.note != "" %}. {{ group.note }}{% endif %}</p>
+<div class="table-wrapper">
+<table>
+    <thead>
+        <tr><th scope="col">Setting</th><th scope="col">What it sets</th><th scope="col">Default</th><th scope="col">Example</th></tr>
+    </thead>
+    <tbody>
+        {%- for row in group.rows %}
+        <tr id="{{ group.folder }}-{{ row.key | replace: "/", "-" }}">
+            <td><code>{{ row.key }}</code></td>
+            <td>{{ row.what }}{% if row.state %}. Written by MustardOS{% endif %}</td>
+            <td>{{ row.default | default: "-" }}</td>
+            <td>{% if row.example %}{{ row.example }} on {{ row.device }}{% elsif row.device %}See {{ row.device }}{% else %}-{% endif %}</td>
+        </tr>
+        {%- endfor %}
+    </tbody>
+</table>
+</div>
+{%- endfor %}

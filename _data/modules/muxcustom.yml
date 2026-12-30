@@ -309,7 +309,7 @@ sections:
         icon: launch_swap
         desc: >
           Whether pressing or holding <strong>A</strong> picks up from your most recent save state, or always
-          starts fresh.
+          starts fresh. Start Fresh also applies when Device Startup is set to Last Content.
       - name: Launch Splash
         icon: splash
         desc: >
@@ -447,7 +447,8 @@ sections:
       - name: Video Wallpaper
         icon: videowallpaper
         desc: >
-          Plays a looping video behind the interface when the active theme has one.
+          Plays a looping video behind the interface when the active theme has one. Static shows only its first frame,
+          which saves power and is where the A30, RG300X and RG35XX OG start.
       - name: Background Scale
         icon: backgroundscale
         desc: >

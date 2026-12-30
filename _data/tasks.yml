@@ -144,6 +144,12 @@
       mode: "progress"
       cancel: false
       desc: "Checks Wi-Fi, addresses, routing, DNS, internet access and the clock, then saves a report to SD1"
+    - name: "Screen Motion Test"
+      path: "Diagnostics/Screen Motion Test.sh"
+      icon: "diagnostic"
+      mode: "fullscreen"
+      cancel: false
+      desc: "Scrolls colours across the screen and counts late frames so you can spot stutter and tearing"
     - name: "Storage Report"
       path: "Diagnostics/Storage Report.sh"
       icon: "storage"
@@ -201,7 +207,7 @@
       icon: "retroarch"
       mode: "progress"
       cancel: false
-      desc: "Copies your RetroArch save games into Pickles, along with save states when you choose them and the content and core match. Existing Pickles saves are never replaced and the RetroArch files are left where they are."
+      desc: "Copies your RetroArch save games into Pickles, along with save states when you choose them. If you have already played a game in Pickles you choose which save to use, and replaced saves are kept as backups. The RetroArch files are left where they are."
 - group: "Network Tasks"
   tasks:
     - name: "Enable Wi-Fi (8188eu)"
@@ -254,12 +260,6 @@
       mode: "progress"
       cancel: false
       desc: "Puts the default network configuration back, which helps when Wi-Fi will not connect after manual changes."
-    - name: "Restore OpenBOR Configuration"
-      path: "Restore Tasks/Restore OpenBOR Configuration.sh"
-      icon: "retroarch"
-      mode: "progress"
-      cancel: false
-      desc: "Restores the default OpenBOR settings. Any OpenBOR settings you have changed will be replaced."
     - name: "Restore PPSSPP Configuration"
       path: "Restore Tasks/Restore PPSSPP Configuration.sh"
       icon: "retroarch"

@@ -1,0 +1,21 @@
+manufacturer: Powkiddy
+name: V90S
+internal: pwk-v90s
+desc: A clamshell with a 3.5" screen and no sticks. No Wi-Fi or Bluetooth.
+early: 1
+features:
+  form: clamshell
+  sticks: 0
+  wifi: 0
+  bluetooth: 0
+  hdmi: 0
+  screen: "640x480"
+downloads:
+  - edition: full
+    file: MustardOS_Powkiddy-V90S_2612_979c89724.img.xz
+    size: 872759616
+    hash: b3f964fee5ccfb27d89a865574247ed3f770a22c6c5b25b26e7a99a338e9fa3e
+  - edition: low-fat
+    file: Low-Fat-Mustard_Powkiddy-V90S_2612_979c89724.img.xz
+    size: 247104956
+    hash: 5c022d243c986f68d72bd78bf29a46a519307c64c1457a1e016eb5a1cd2c2600

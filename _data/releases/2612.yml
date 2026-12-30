@@ -1,17 +1,19 @@
 ver: "2612"
 code: "Supernova"
 type: current
+tags:
+  full: 2612_SUPERNOVA_FULL_R2
+  low-fat: 2612_SUPERNOVA_LFM_R2
 pronunciation: "/ˌsuːpəˈnəʊvə/"
 
 important:
   - Nintendo 64 content now plays in the Mupen64Plus Next core, and the standalone Mupen64Plus emulators have been
     removed. Saves made with those emulators, kept in <code>MUOS/save/file/Mupen64Plus</code>, use a different format
     that the core cannot read.
-  - Karashi is now the default core for the Mega Drive, 32X, Master System, Game Gear and SG-1000, and LCD Lab is the
-    default for Game &amp; Watch. A save state only loads in the core that made it, so choose the previous core in
-    Content Options to carry on from an older one. The Dragon and Tandy system is now called <strong>Tandy Color
-    Computer</strong> and plays in the LibReXRoar core. Assign the system to your folder again, and place the BASIC ROM
-    files for your computer in <code>MUOS/bios</code>.
+  - Karashi is now the default core for the Mega Drive, 32X, Master System, Game Gear and SG-1000, Flycast VL for the
+    Dreamcast and LCD Lab for Game &amp; Watch. A save state only loads in the core that made it, so choose the previous
+    core in Content Options to carry on from an older one. Dragon and Tandy now plays in the LibReXRoar core, which
+    needs the BASIC ROM files for your computer in <code>MUOS/bios</code>.
   - MustardOS no longer includes the ColecoVision, MSX, SF-7000 and Spectravideo system files. MSX cartridge games can
     use the free C-BIOS, which is still included. MSX disk and tape games need your own files in
     <code>MUOS/bios/Machines/Shared Roms</code>, and the other systems need theirs in their own folders inside
@@ -21,21 +23,21 @@ note:
   - Each device now has a Full Release and may have Low Fat Mustard, a smaller image for playing offline with Pickles as
     its only emulator. The <a href="/installation/install">Install Guide</a> compares the two. Images are now on GitHub
     as <code>.img.xz</code> files, which Raspberry Pi Imager, Rufus and USBImager can write to an SD card without
-    extracting them first. The Anbernic RG300X, Anbernic RG35XX OG, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28
-    and TrimUI Smart Pro S are in their early stages, so you can use MustardOS on them today and may come across a few
-    rough edges.
+    extracting them first. The Anbernic RG300X, Anbernic RG35XX OG, Anbernic RG ARC-D, H36S, L35, GKD Bubble,
+    MagicX XU Mini M, MagicX Zero 28, Miyoo A30, Miyoo Flip, Powkiddy RGB20 Pro, Powkiddy RGB30, Powkiddy V10,
+    Powkiddy V20, Powkiddy V90S, Powkiddy X55 and TrimUI Smart Pro S are in their early stages, so you can use MustardOS
+    on them today and may come across a few rough edges.
   - Themes made for Andromeda, Jacaranda (and previous) still work, including those that use INI schemes. CPU governors are
     now Performance levels, and anything you assigned to an older governor keeps working. Content assigned to a core
     that is no longer included starts with the default core for its system. User Init Scripts are now User Hook Scripts,
     and your scripts move from <code>MUOS/init</code> to <code>MUOS/hook/startup</code> when you update or restore a
     backup.
-  - Syncthing is now a separate application, and the <code>rclone</code> command has been removed. The RG34XX SP,
-    RG35XX SP and RG SP use Userspace sleep by default so that opening the lid wakes them. It uses more battery than
-    Kernel sleep, and you can change it with Sleep Mode in the Power settings.
+  - Syncthing and the <code>rclone</code> command have been removed. The RG34XX SP, RG35XX SP and RG SP use Kernel sleep
+    by default, and opening the lid wakes them. You can change it with Sleep Mode in the Power settings.
 
 summary: >
   Supernova starts faster, uses less battery while asleep and lets you lay out and colour the menus yourself. It also
-  has a document reader, three more cores of our own and early support for seven more devices. The highlights below
+  has a document reader, three more cores of our own and early support for seventeen more devices. The highlights below
   cover the largest additions, and the recorded changes are at the end of this page.
 
 highlights:
@@ -63,8 +65,8 @@ highlights:
     icon: muxassign/core
     desc: >
       Karashi plays Mega Drive, Mega CD, 32X, Master System, Game Gear and SG-1000 content. LCD Lab plays Game &amp;
-      Watch and other LCD handhelds. Feather plays Flash games in the Full Release on every device except the RG300X
-      and RG35XX OG.
+      Watch and other LCD handhelds. Feather plays Flash games in the Full Release on every device except the A30,
+      RG300X and RG35XX OG.
   - title: Faster and Lighter
     icon: muxgov/performance
     desc: >
@@ -80,11 +82,12 @@ highlights:
     desc: >
       Subtitles from inside a video or from a file beside it, music that keeps playing while you browse or play, and a
       notice when a video is too demanding for your device.
-  - title: Seven New Devices
+  - title: Seventeen New Devices
     icon: muxretro/controller
     desc: >
-      Early support for the RG300X, the original RG35XX, H36S, Bubble, XU Mini M, Zero 28 and Smart Pro S. The RG Vita
-      Pro can also play PlayStation 2 content.
+      Early support for the RG300X, the original RG35XX, RG ARC-D, H36S, L35, Bubble, XU Mini M, Zero 28, Miyoo
+      A30, Miyoo Flip, RGB20 Pro, RGB30, V10, V20, V90S, X55 and Smart Pro S. The RG Vita Pro can also play
+      PlayStation 2 content.
 
 contributors:
   - 0xada.3
@@ -98,6 +101,7 @@ contributors:
   - xonglebongle
 
 changes:
+  - Added 5 and 10 seconds to SRAM Flush
   - Added a Battery Warning when choosing Sleep Until Wake or Userspace sleep
   - Added a button map file, so a device can rename the key codes of its buttons
   - Added a common layout for controllers with no mapping of their own
@@ -142,6 +146,7 @@ changes:
   - Added bookmarks, page number, reading time and automatic page turning to Chutney
   - Added box art and save pictures to grid cells in Explore, Collections and History
   - Added brightness, contrast, sharpness, saturation and Colour Filter settings to Chutney
+  - Added C and Z button support to Pickles on the RG ARC-D, placing each button where Mega Drive, Saturn and arcade games expect it
   - Added CHD disc image support when identifying content for achievements
   - Added Chutney Data to Backup and Storage
   - Added Chutney, our own reader for PDF, EPUB, CBZ, CBT and TXT files
@@ -161,11 +166,12 @@ changes:
   - Added direct hotkeys in Pickles and Wasabi that work without holding MENU because of peer pressure
   - Added Display Resolution to General settings on x86 devices
   - Added DVD and Blu-ray picture subtitles to Wasabi, drawn to scale over the video
-  - Added early support for the Anbernic RG300X, Anbernic RG35XX OG, H36S, GKD Bubble, MagicX XU Mini M, MagicX Zero 28 and TrimUI Smart Pro S
+  - Added early support for the Anbernic RG300X, Anbernic RG35XX OG, Anbernic RG ARC-D, H36S, L35, GKD Bubble, MagicX XU Mini M, MagicX Zero 28, Miyoo A30, Miyoo Flip, Powkiddy RGB20 Pro, Powkiddy RGB30, Powkiddy V10, Powkiddy V20, Powkiddy V90S, Powkiddy X55 and TrimUI Smart Pro S
   - Added eMMC danger setting to use the built-in eMMC on TrimUI devices as secondary storage
+  - Added Fan Speed to Advanced settings on devices with a fan, with Auto, Disabled and fixed speeds
   - Added Fan Speed to Device Details on devices with a fan
   - Added faster value changes when holding the D-pad in the Main Menu Layout editor
-  - Added Feather, our own core for Flash games, to the Full Release on every device except the RG300X and RG35XX OG
+  - Added Feather, our own core for Flash games, to the Full Release on every device except the A30, RG300X and RG35XX OG
   - Added File Log to the Web Dashboard file manager, listing the last 256 file changes with their results and filters
   - Added filters and hotkeys to Chutney, saved for one document, a folder, this session or everything
   - Added folder and file permission changes to the Web Dashboard file manager
@@ -176,6 +182,7 @@ changes:
   - Added Grid + List and Carousel + List content layouts for Explore and Collections, with folders in a row across the top and content underneath
   - Added Grid Position, Grid X Offset and Grid Y Offset to the content layouts, for moving a grid or carousel around the screen
   - Added History Limit to Customisation
+  - Added Ignore Repeat Presses to Advanced settings, so a shaking hand or a worn button counts as one press
   - Added Image Time, Transition and Order to the Image Slideshow screensaver
   - Added Karashi, our own core for the Mega Drive, 32X, Master System, Game Gear and SG-1000, as the default for those systems
   - Added Karashi as a core for the Mega CD, with no BIOS file needed
@@ -188,6 +195,7 @@ changes:
   - Added light and dark modes to the Web Dashboard
   - Added List, Grid, Carousel and Vertical Carousel layouts for Explore, Collections and History on any theme, with a live sample screen
   - Added Low Fat Mustard, a smaller edition for playing offline with Pickles as its only emulator
+  - Added Low Storage Warning to Advanced settings, shown when content or an application is opened with little free space left
   - Added Main Menu Item Name to hide the bar showing the selected item's name
   - Added Main Menu Layout for fine tuning each Main Menu Style with a live preview, from spacing, angle and tilt to the position of each item
   - Added Main Menu Order, with items rearranged by holding Y on the Main Menu
@@ -195,7 +203,7 @@ changes:
   - Added Make a Sound Set, Make a Wallpaper and ready-made palettes to the Theme Lab
   - Added MENU help on each Performance level showing the speeds it uses on the device
   - Added MENU on Select for devices without a MENU button
-  - Added missing glyphs for Optimised Profiles, Pickles Override and Start
+  - Added missing glyphs for Optimised Profiles, Pickles Override, Start, saved history, deleted saves and tasks without an icon
   - Added mouse support to Picante8 for carts that use one, with speed, deadzone, hold button and cursor options
   - Added muSudoku by ctanas to the preinstalled applications
   - Added new theme settings for 3D cells, glows, fades, cell corners, percentage text, header time position, label widths and list spacing
@@ -213,6 +221,7 @@ changes:
   - Added picture, slanted, house shaped and mascot options to theme layouts, so themes can fill cells with artwork and have a character follow the selection
   - Added played today, last 7 days and play streak to the Activity Tracker
   - Added power saving for Wi-Fi while the screen is off
+  - Added Press to Hold to Button Mapping in Pickles, holding a button with one press and letting it go with the next
   - Added random Main Menu styles with Random Style on Boot
   - Added readability warnings to Custom Colours when colours would be hard to read together
   - Added reconnecting to Network Play, pausing for everyone until a dropped player returns
@@ -238,19 +247,25 @@ changes:
   - Added support for Wi-Fi networks with a sign-in page
   - Added SUSHI, a process monitor for the terminal
   - Added the 1366x768 and 320x240 theme resolutions
+  - Added the AnyBOR core for OpenBOR games to the Full Release on every device except the A30, RG300X and RG35XX OG
   - Added the arqATR, arqGBA, arqGEN, arqN64, arqNES, arqPSX, arqSAT and arqSNES cores
+  - Added the content name, the likely cause and what to do next to the Guru Meditation Error
   - Added the cookbook an image was built from, and the features it includes, to Device Details
   - Added the device address and the last address joined to Network Play
   - Added the Device Link, so the Theme Lab and the tools on the MustardOS website can open and save files on your device
+  - Added the Flycast VL core for the Dreamcast, Naomi and Atomiswave
   - Added the last connected Wi-Fi channel as the first one tried, for a quicker connection
   - Added the LibReXRoar core for the Tandy Color Computer, Dragon 32, Dragon 64 and MC-10
   - Added the MENU_STYLE theme setting, so themes that draw their own Main Menu keep it
-  - Added the Move System to Internal Storage and Restore OpenBOR Configuration tasks
+  - Added the Move System to Internal Storage task
+  - Added the One Hand accessibility profile
   - Added the PPSSPP support files to the system, so they are no longer reported as missing
   - Added the Refresh Core Definitions, Restore Emulator Binaries and Wi-Fi Capture tasks
+  - Added the SuperWhizKid core for the Bit Corporation Gamate, with no BIOS file needed
   - Added the Theme Lab to the MustardOS website, for building a theme in your browser or live on a connected device
   - Added Theme Adjustments to Customisation, holding Custom Colours, the Main Menu settings and the content layouts
   - Added theme language files, so themes can replace individual words and phrases
+  - Added theme updates to the Theme Picker downloads, one at a time or all at once
   - Added theme.json, so a theme can hold every scheme setting and screen layout in one file
   - Added threaded drawing for cores that use the graphics processor
   - Added Track Change Notice to Customisation, showing the new track while music plays in the background
@@ -276,9 +291,11 @@ changes:
   - Fixed Bluetooth and USB controllers that connect but do nothing in the menus, Input Remap or Pickles
   - Fixed Bluetooth device details losing the device name after a refresh
   - Fixed Bluetooth starting before its service was ready
+  - Fixed boot logos from some themes showing as noise
   - Fixed boot logos turning greyscale when they are converted
   - Fixed boxes and corners drawing badly on devices without full blending support
   - Fixed button and touch input in games not keeping the device awake
+  - Fixed button presses being ignored for a moment after a screen opens on slower devices
   - Fixed Cancel discarding changes in Proxy and Network Profile
   - Fixed compressed RetroArch save games and save states being skipped during import
   - Fixed content kept directly in ROMS missing its box art, history and collections
@@ -298,8 +315,10 @@ changes:
   - Fixed frames being mirrored for a moment when content closes on the RG Vita Pro
   - Fixed glyphs missing from applications that bring their own
   - Fixed Input Remap missing controllers connected while it is open
+  - Fixed Kernel sleep not waking the RG34XX SP, RG35XX SP and RG SP, including when the lid is opened
   - Fixed kernel sleep on H700 devices taking up to a minute to start or not starting at all
   - Fixed last collection and history item trying to be selected
+  - Fixed Last Content at startup ignoring Start Fresh in Save State Launch
   - Fixed left and right not moving the format choice in the installer
   - Fixed list row gradients fading to black instead of the theme's background colour
   - Fixed Mesen and Mesen-S closing as soon as a game starts
@@ -319,11 +338,15 @@ changes:
   - Fixed PlayStation games freezing on their first picture or moving unevenly
   - Fixed preview videos stopping background music, even when muted
   - Fixed primary input staying on an external controller
+  - Fixed quick button presses being missed while a menu or game is busy
   - Fixed rounded preview videos drawing in the wrong place
   - Fixed save states missing their core name and version
   - Fixed save states, especially large PlayStation quick saves, permanently using up SD card space each time they replaced an older save
   - Fixed saving with This Directory or This Core copying the playing game's own Content settings into that layer
+  - Fixed screenshots and the Web Dashboard picture being sideways on the RG28XX-H with HDMI connected
+  - Fixed screenshots not saving when the picture had no blue in it
   - Fixed shader parameters not saving in Pickles
+  - Fixed Shadow Rendering still drawing shadows in dialogues, the More menu and the on-screen keyboard when disabled
   - Fixed shift and caps lock staying on from the last use of the on-screen keyboard
   - Fixed startup waiting forever when a screen closes early or HDMI does not switch
   - Fixed stick flicker waking H700 devices
@@ -333,12 +356,15 @@ changes:
   - Fixed Task Toolkit help showing empty for tasks inside folders
   - Fixed text colours and styles in the terminal
   - Fixed the boot partition staying marked as not closed cleanly
+  - Fixed the charging screen not showing on the RG35XX OG
   - Fixed the diagnostics tasks changing the performance level while they measure it
   - Fixed the grid current item label shrinking, cutting to one line or ignoring the theme long text mode
   - Fixed the main menu showing a black background when video wallpaper is disabled
   - Fixed the MustardOS theme missing from the Theme Picker when themes live on secondary storage
+  - Fixed the RG35XX OG screen only reaching a quarter of its full brightness
   - Fixed the shutdown screen keeping the system partition from closing cleanly
   - Fixed the volume and brightness indicators staying at their old level when adjusted
+  - Fixed the Wi-Fi hardware address changing after the first session, so the router keeps the same IP address
   - Fixed theme gradients and backgrounds not returning when video wallpaper is disabled
   - Fixed theme PNG images not layering over the generated background when converted
   - Fixed thumbnails of imported save states not being found
@@ -401,19 +427,18 @@ changes:
   - Modified the compatible theme versions to include Andromeda and Midnight Jacaranda
   - Modified the controller list to the latest community version, with mappings for about 80 more controllers
   - Modified the credits to include refreshed names and one combined thank you
-  - Modified the default OpenBOR version to 6412
   - Modified the device name shown on computers to MustardOS followed by the device model
   - Modified the display timing of the RG34XX H, RG34XX SP and RG SP
   - Modified the footer to list its buttons in the same order on every screen
   - Modified the menus, Pickles, Wasabi and Chutney to use SDL3, keeping SDL2 for older devices
   - Modified the RG Vita Pro display, sound and power settings for steadier starts
-  - Modified the RG34XX SP, RG35XX SP and RG SP to use Userspace sleep by default so that opening the lid still wakes them
   - Modified the Theme section of Customisation to start with the Theme Picker
   - Modified the Theme Validator to check theme.json files
   - Modified the Web Dashboard to match the MustardOS website and use the full width of the browser
   - Modified theme installs and random themes to use the theme's own Main Menu Style
   - Modified updates to replace each file in one step, so an interrupted update cannot leave half a file behind
   - Modified Video Wallpaper to Animated, Static or Disabled, with Static showing the first frame
+  - Modified Video Wallpaper to start on Static on the A30, RG300X and RG35XX OG
   - Modified Web Dashboard uploads to wait a bit longer before timeout
   - Optimised achievement checks, box art lookups and content sorting so large folders open sooner
   - Optimised battery monitoring, hotkeys, lid checks and the USB watchdog to wake far less often while idle
@@ -451,15 +476,17 @@ changes:
   - Removed Community News... huh what? We had that?
   - Removed Core Management, as every core now comes with MustardOS
   - Removed Double Buffering from Advanced settings, as it no longer did anything
+  - Removed Module Async Load from Network Settings, as it no longer did anything
   - Removed mReader, as Chutney now opens its files
   - Removed rclone from the system
   - Removed Super Mario War and the Press F core
-  - Removed Syncthing from the system along with its web service, tasks, and backup and storage options, and it is now available as the Syncthing application
+  - Removed Syncthing from the system along with its web service, tasks, and backup and storage options
   - Removed the battery, brightness and volume overlay pictures from themes and the catalogue, as nothing uses them any more
   - Removed the ColecoVision, MSX, Pesadelo, SF-7000 and Spectravideo system ROMs
-  - Removed the DuckStation, Flycast VL, Flycast Xtreme, full MAME, Genesis Plus GX Expanded, Ludicrous N64, MAME 078 Plus, MAME 139, ParaLLel N64, PocketSNES and Snes9x Next cores
+  - Removed the DuckStation, Flycast Xtreme, full MAME, Genesis Plus GX Expanded, Ludicrous N64, MAME 078 Plus, MAME 139, ParaLLel N64, PocketSNES and Snes9x Next cores
   - Removed the separate Quake II expansion cores
   - Removed the stage overlay from standalone emulators and its L2 + R2 + Y hotkey
   - Removed the standalone Mupen64Plus emulators, with the Mupen64Plus Next core remaining the default for Nintendo 64
+  - Removed the standalone OpenBOR emulators, as the AnyBOR core now plays the same games
   - Removed the standalone XRoar emulator, as the LibReXRoar core now plays the same systems
   - Removed the standalone YabaSanshiro emulators, with the Yabadabadoo core remaining the default for Sega Saturn

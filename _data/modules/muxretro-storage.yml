@@ -28,7 +28,7 @@ visible:
     icon: sram
     desc: >
       How often the game's own save file, the one it writes when you save inside the game itself, is written
-      out to storage while you play. Anywhere from every 15 seconds to every 5 minutes.
+      out to storage while you play. Anywhere from every 5 seconds to every 5 minutes.
   - name: Content Pre-cache
     icon: content
     desc: >

@@ -446,6 +446,23 @@
         margin-top: 0.6rem;
     }
 
+    .picker-last {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    @media (max-width: 22.25rem) {
+        .picker-last-2 {
+            display: contents;
+        }
+    }
+
+    @media (max-width: 23.75rem) {
+        .picker-last-3 {
+            display: contents;
+        }
+    }
+
     #picker-clear[hidden], #picker-thumb[hidden] {
         display: none;
     }
@@ -477,13 +494,24 @@
         font-weight: 700;
     }
 
+    #picker-device-panel {
+        container: device-panel / inline-size;
+    }
+
     .picker-devices {
         @include fill-rows(16rem, 0.5rem);
+    }
+
+    @container device-panel (max-width: 60rem) {
+        .picker-devices > * {
+            flex-basis: max(16rem, calc(50% - 0.25rem));
+        }
     }
 
     button.picker-device {
         display: flex;
         align-items: center;
+        justify-content: flex-start;
         gap: 0.75rem;
         text-align: left;
     }
@@ -540,6 +568,24 @@
         min-width: 0;
     }
 
+    .picker-marks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+
+    .picker-secret {
+        width: fit-content;
+        margin: 1.2rem 0 0.6rem;
+        padding: 0.3rem 0.9rem;
+        color: var(--bad);
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        border: 3px solid currentColor;
+        border-radius: 4px;
+    }
+
     .picker-early-mark {
         justify-self: start;
         padding: 0 0.4rem;
@@ -581,6 +627,13 @@
         code {
             overflow-wrap: anywhere;
         }
+    }
+
+    .picker-next {
+        margin: 1.5rem 0 0.6rem;
+        padding-top: 1.25rem;
+        font-size: 1.1rem;
+        border-top: 1px solid var(--line);
     }
 
     .picker-steps li {

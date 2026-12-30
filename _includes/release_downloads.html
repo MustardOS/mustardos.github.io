@@ -13,9 +13,10 @@
 {% for edition in site.data.editions %}
 {% assign key = edition.id | append: "|" | prepend: "|" %}
 {% if offered contains key %}
+{% include edition_tag.html %}
 <h3>{{ edition.name }}</h3>
 <p>{{ edition.desc }}</p>
-<p><a href="{{ site.release_url }}/tag/{{ current_tag }}{{ edition.suffix }}" class="btn">View {{ edition.name }} on GitHub</a></p>
+<p><a href="{{ site.release_url }}/tag/{{ edition_tag }}" class="btn">View {{ edition.name }} on GitHub</a></p>
 {% endif %}
 {% endfor %}
 {% endif %}

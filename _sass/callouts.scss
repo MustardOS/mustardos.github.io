@@ -27,6 +27,7 @@ $callouts: (
     "important": ("Important", var(--bad)),
     "new": ("New", var(--good)),
     "early": ("Early Stages", var(--accent)),
+    "experimental": ("Experimental", var(--warn)),
 );
 
 @each $name, $parts in $callouts {

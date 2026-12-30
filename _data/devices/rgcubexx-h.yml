@@ -12,10 +12,10 @@ features:
   screen: "720x720"
 downloads:
   - edition: full
-    file: MustardOS_RGCUBEXX-H_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 883717616
-    hash: ad888631657385bd91e8cac0d1ddb261986aca7b3ceba04a7eea7303a8b9f5ee
+    file: MustardOS_Anbernic-RGCUBEXX_2612_979c89724.img.xz
+    size: 891668580
+    hash: 091e7fc23c689faa7e9b9d7893d9cf6fe5ccbcd582e147c72e832be083d03369
   - edition: low-fat
-    file: Low-Fat-Mustard_RGCUBEXX-H_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 252448544
-    hash: fdf523728325dddd0d1d92f542768c799fb7605a5d7c7e137f10f88f3d152973
+    file: Low-Fat-Mustard_Anbernic-RGCUBEXX_2612_979c89724.img.xz
+    size: 250793864
+    hash: 31e3bb44764c1a853e3358e1e8e5ac3af4410c92b757356e6cca72b0e578b437

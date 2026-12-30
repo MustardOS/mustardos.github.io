@@ -26,7 +26,8 @@ written a line of code.
 
 ## What we make
 
-MustardOS now runs on [{{ site.data.devices | size }} handhelds](/devices). We write the menus ourselves, along with the
+{% assign handhelds = 0 %}{% for pair in site.data.devices %}{% unless pair[1].experimental %}{% assign handhelds = handhelds | plus: 1 %}{% endunless %}{% endfor -%}
+MustardOS now runs on [{{ handhelds }} handhelds](/devices). We write the menus ourselves, along with the
 parts that open your games, videos and books. [Pickles](/tour/modules/muxretro) plays your games,
 [Wasabi](/tour/modules/muxmedia) plays your videos and music, and [Chutney](/tour/modules/muxreader) opens your books
 and comics. Karashi, one of our own cores, plays your Mega Drive games. Yes, we were probably hungry.

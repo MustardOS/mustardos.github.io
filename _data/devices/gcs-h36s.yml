@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_GCS-H36S_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 865401236
-    hash: b98ccf1cd2dd9fd13f475e05e10da0165702e0d69eca997a03d001780006b216
+    file: MustardOS_H36S_2612_979c89724.img.xz
+    size: 873445360
+    hash: 6c930688bdc00707c843667655c683ead2ce95c8ccd6a62be5c1d1fac4b239f0
   - edition: low-fat
-    file: Low-Fat-Mustard_GCS-H36S_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 249161956
-    hash: 41101cd0ba20c44911d1da1dc7fc17dd4d8cd420208c18ffff8bb353d004b86b
+    file: Low-Fat-Mustard_H36S_2612_979c89724.img.xz
+    size: 249580596
+    hash: ad85a23bbc060ab4ddaaab4b0f57d9494b21b7715b86d79a5f1a68e3721e5cc0

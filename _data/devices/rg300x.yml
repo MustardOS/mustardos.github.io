@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RG300X_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 721318984
-    hash: 71c07c75689d19c95c64de2a159d1d205c6260e63ab896e0f7e5abcbe480af26
+    file: MustardOS_Anbernic-RG300X_2612_979c89724.img.xz
+    size: 703497532
+    hash: 27385c95469298766f6928017e8ce089afedd6ef5dc132f553e1c8c6b9189c91
   - edition: low-fat
-    file: Low-Fat-Mustard_RG300X_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 221066836
-    hash: 56aa99828834cfeb2c442c7f0f1bc854f077cb46e98d586373f8fff1cb6edf11
+    file: Low-Fat-Mustard_Anbernic-RG300X_2612_979c89724.img.xz
+    size: 221307220
+    hash: 265a3c311ca0de8ef7e47c9149739748c8af3b32743934a147904000ef8a37b3

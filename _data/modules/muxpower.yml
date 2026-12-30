@@ -17,9 +17,8 @@ visible:
       How the device sleeps when the power button is pressed, the lid is closed or the idle timer runs out.
       <strong>Kernel</strong> puts the whole system to sleep and uses the least battery. <strong>Userspace</strong>
       keeps the device partly awake so it can watch the power button, and the lid on clamshell devices, which
-      drains the battery much faster and keeps the device warm, so a warning is shown when you choose it. The
-      RG34XX SP, RG35XX SP and RG SP use Userspace by default so that opening the lid wakes them, and every other
-      device uses Kernel.
+      drains the battery much faster and keeps the device warm, so a warning is shown when you choose it. Kernel is
+      the default.
   - name: Low Battery Indicator
     icon: battery
     desc: >
@@ -62,4 +61,4 @@ visible:
 tip:
   - info: Press **X** on Screensaver Type or Screensaver Speed to preview the screensaver, and **Y** on Screensaver Type to change its options.
   - info: With **Kernel** sleep the device tries the kernel's own sleep first, and if the kernel refuses, for example while a computer is connected over USB, it falls back to **Userspace** sleep on its own. While a charger is plugged in the device always uses Userspace sleep, and unplugging the charger wakes it.
-  - info: The G350 and RG Vita Pro always use **Userspace** sleep, because their kernels do not wake from kernel sleep. On the RG40XX H, RG40XX V and RGCUBEXX the light controller is switched off while the device sleeps, unless the lights are in External mode.
+  - info: The G350, RG35XX OG, RG Vita Pro, V10 and XU Mini M always use **Userspace** sleep, because their kernels do not wake from kernel sleep. On the RG40XX H, RG40XX V and RGCUBEXX the light controller is switched off while the device sleeps, unless the lights are in External mode.

@@ -12,10 +12,10 @@ features:
   screen: "1280x720"
 downloads:
   - edition: full
-    file: MustardOS_TUI-SMPRO-S_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 859405924
-    hash: 413eb3a38a9dfce685a3368a6868573e0d70f50b7b2a8dd0c1ce0ae7659e0ea1
+    file: MustardOS_TrimUI-Smart-Pro-S_2612_979c89724.img.xz
+    size: 868168416
+    hash: 402ea23d5a6c2e89fdca2110b77a4d351468cf75416ac00b99c0a1de5271e304
   - edition: low-fat
-    file: Low-Fat-Mustard_TUI-SMPRO-S_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 259733744
-    hash: 064b42319e7795afec94af9d60e83018ddec6b0603f45134634f214201bdfa67
+    file: Low-Fat-Mustard_TrimUI-Smart-Pro-S_2612_979c89724.img.xz
+    size: 260048312
+    hash: 85ef22ba359aaabe7af0b3d4be85cab18707e35b83e646dad81fa5a08f6cea20

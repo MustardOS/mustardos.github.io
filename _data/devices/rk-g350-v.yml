@@ -11,10 +11,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RK-G350-V_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 852221788
-    hash: bc9e387ea9881272ac79d942605b74ad97c3cb347cea90ce20048e127f20bc76
+    file: MustardOS_BatleXP-G350_2612_979c89724.img.xz
+    size: 859598564
+    hash: bf4d069fdd9ecb9b8f995778651dda548e87f1ec9d13d642eeb0819b68594c11
   - edition: low-fat
-    file: Low-Fat-Mustard_RK-G350-V_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 234808980
-    hash: 918c60b87338537a32a45877f7bcff769a6ba9307007faa2c0406fd14f801681
+    file: Low-Fat-Mustard_BatleXP-G350_2612_979c89724.img.xz
+    size: 234969996
+    hash: 55f0950b50506c4ad23b10cf9ac67fec18630ff6992549cb537f856ae543e9f6

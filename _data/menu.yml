@@ -85,8 +85,8 @@ groups:
         glyph: muxapp/task
       - title: Editors and Tools
         glyph: muxretro/settings
-      - title: Roux
-        icon: assets/images/roux.svg
+      - title: Technical
+        glyph: muxdetail/devicetree
 
   - name: Community
     pages:

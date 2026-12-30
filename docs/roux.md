@@ -1,11 +1,13 @@
 ---
 layout: default
-title: Roux
+title: Roux Builder
+parent: Technical
 permalink: /docs/roux
+nav_order: 1
 description: Build MustardOS yourself, choose what goes in it and write it to an SD card.
 ---
 
-# **Roux**
+# **Roux Builder**
 
 We build MustardOS with [Roux](https://github.com/MustardOS/roux), and you can use it too. It compiles the menus,
 emulators and everything around them from source, then cooks them into an image for your handheld.
@@ -82,5 +84,5 @@ to check before you give it to anyone else.
 
 ## Go further
 
-The [Roux guides](https://github.com/MustardOS/roux#guides) cover new devices, kernels, settings and testing an image
-without a handheld.
+[Adding a Device](/docs/technical/adding-a-device) lists what a new handheld needs. The
+[Roux guides](https://github.com/MustardOS/roux#guides) cover kernels, settings and testing an image without a handheld.

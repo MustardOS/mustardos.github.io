@@ -1,0 +1,21 @@
+manufacturer: Powkiddy
+name: RGB20 Pro
+internal: pwk-rgb20pro
+desc: A vertical handheld with two sticks below a 4:3 screen.
+early: 1
+features:
+  form: vertical
+  sticks: 2
+  wifi: 1
+  bluetooth: 0
+  hdmi: 0
+  screen: "1024x768"
+downloads:
+  - edition: full
+    file: MustardOS_Powkiddy-RGB20-Pro_2612_979c89724.img.xz
+    size: 857059744
+    hash: e659016108e42dfb4bb935e50364d092546829194be2771aa1a54a5e2e444e3a
+  - edition: low-fat
+    file: Low-Fat-Mustard_Powkiddy-RGB20-Pro_2612_979c89724.img.xz
+    size: 252743536
+    hash: dcac1f92e258096aef195884db44312008182130821a3457c38808405f6ee3ae

@@ -349,8 +349,8 @@
         return folder === active ? t("%s (in use)").replace("%s", folder) : folder;
     }
 
-    const RESOLUTIONS = ["320x240", "640x480", "720x480", "720x576", "720x720", "1024x768", "1280x720", "1366x768",
-        "1920x1080"];
+    const RESOLUTIONS = ["320x240", "480x320", "640x480", "720x480", "720x576", "720x720", "1024x768", "1280x720",
+        "1366x768", "1920x1080"];
 
     function resolutionLabel(dim) {
         const label = dim.replace("x", " × ");

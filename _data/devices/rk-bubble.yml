@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RK-BUBBLE_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 835167500
-    hash: debf03907f9dba907491f591c6c21326a815f99a91fe9e7e217a623f299c2f61
+    file: MustardOS_GKD-Bubble_2612_979c89724.img.xz
+    size: 843321392
+    hash: cb9185d6f04271a7027183009ad3bc9d0b993589decf115700a4f94971238a06
   - edition: low-fat
-    file: Low-Fat-Mustard_RK-BUBBLE_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 234188108
-    hash: 2586abc00ba3c4e38921fa8838b79344996561bee3d923f79a637c9d22febcf1
+    file: Low-Fat-Mustard_GKD-Bubble_2612_979c89724.img.xz
+    size: 239100308
+    hash: 46b57b9f1c4eed933f70b78b091c70518f876cd915d17be6dc5295f401242b0f

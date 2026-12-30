@@ -1,0 +1,24 @@
+manufacturer: Powkiddy
+name: RGB30
+internal: pwk-rgb30
+desc: A handheld with a square screen and a stick on each side.
+early: 1
+note: >
+  The first time you turn on the RGB30, the screen may stay blank with its backlight on. Leave it for a minute, then
+  press the hard reset button.
+features:
+  form: horizontal
+  sticks: 2
+  wifi: 1
+  bluetooth: 0
+  hdmi: 0
+  screen: "720x720"
+downloads:
+  - edition: full
+    file: MustardOS_Powkiddy-RGB30_2612_979c89724.img.xz
+    size: 853975480
+    hash: 65bc710ace2b28f9d077235cbe8ffe2cba7a77c2f81b111f6e275d06eef1810d
+  - edition: low-fat
+    file: Low-Fat-Mustard_Powkiddy-RGB30_2612_979c89724.img.xz
+    size: 249746808
+    hash: 88e7c597d6ba6d3d2c704fa6f76b29421c06f3841208750fe2ef1fbc39c22db6

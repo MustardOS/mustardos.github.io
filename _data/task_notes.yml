@@ -14,7 +14,7 @@
 "Grid Mode Toggles/Toggle Grid Mode Content Explorer.sh": Switches Explore Content between a list and a grid.
 "Grid Mode Toggles/Toggle Grid Mode History.sh": Switches History between a list and a grid.
 "Grid Mode Toggles/Toggle Grid Mode Main Menu.sh": Switches the Main Menu between a list and a grid.
-"Migration Tasks/Import RetroArch Saves to Pickles.sh": Copies your RetroArch save games into Pickles, along with save states when you choose them and the content and core match. Existing Pickles saves are never replaced and the RetroArch files are left where they are.
+"Migration Tasks/Import RetroArch Saves to Pickles.sh": Copies your RetroArch save games into Pickles, along with save states when you choose them. If you have already played a game in Pickles you choose which save to use, and replaced saves are kept as backups. The RetroArch files are left where they are.
 "Network Tasks/Toggle Ethernet.sh": Turns a USB Ethernet adapter on or off.
 "Refresh Automatic Core Assign.sh": Rebuilds the automatic core assignments for recognised folder names, which helps after adding folders or updating the core manifests.
 "Refresh Bootlogo.sh": Rebuilds the boot logo and charging image from your chosen boot logo or the active theme.

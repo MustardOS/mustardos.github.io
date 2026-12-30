@@ -11,10 +11,10 @@ features:
   screen: "1024x768"
 downloads:
   - edition: full
-    file: MustardOS_TUI-BRICK_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 881415264
-    hash: 4db3cd01aecf185aba771d69fe88a602c38683eee611a895e8c4587173a2a2c0
+    file: MustardOS_TrimUI-Brick_2612_979c89724.img.xz
+    size: 887776084
+    hash: a94a53d2d9da3a7e150252f9434bd1725742bc8cc3a28c15a98898c3a05d48c8
   - edition: low-fat
-    file: Low-Fat-Mustard_TUI-BRICK_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 265487720
-    hash: d77b31fa7563ea6513e83f6ec03d37c0c1162d1129440e7ff1dcd4d4d7d3bdb8
+    file: Low-Fat-Mustard_TrimUI-Brick_2612_979c89724.img.xz
+    size: 265479272
+    hash: dc4d385e78c0c6c61abfbcdfadeabb912ad8cf8f09259f315160d0eacdc8b837

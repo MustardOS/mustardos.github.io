@@ -34,6 +34,11 @@ visible:
     desc: >
       Press left or right on any row to make that input repeat automatically while you hold it, from a rapid
       tap all the way down to a slow pulse. Ideal for shooters that want you hammering the fire button.
+  - name: Press to Hold
+    icon: controller
+    desc: >
+      Found after the last turbo speed. One press holds the button down and the next lets it go, for games that ask
+      you to keep a button held.
 
 tip:
   - info: Press **A** on a row to set it, **X** to clear it so nothing sends that input at all, and **Y** to put it back to normal.

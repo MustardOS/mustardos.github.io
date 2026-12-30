@@ -1,0 +1,354 @@
+# What each device setting does, for the Device Settings page. Run _scripts/sync-settings.py after a change.
+# Defaults and examples come from Roux. The script stops when a setting is missing here or no longer exists.
+
+- folder: board
+  name: Board
+  keys:
+    name: Device folder name in lower case. Scripts use it to find `script/device/<name>`
+    network: "`1` with Wi-Fi or Ethernet"
+    bluetooth: "`1` with Bluetooth"
+    hdmi: "`1` with HDMI output"
+    portmaster: "`1` to offer PortMaster"
+    touch: "`1` with a touch screen"
+    touch_modules: Kernel modules for the touch screen
+    lid: "`1` with a lid"
+    hall: File that reads `1` while the lid is open. Used on the charging screen
+    lid_poll: "`1` reads `hall` during sleep, for a lid sensor that sends nothing on opening"
+    stick: Number of analogue sticks, `0` to `2`
+    usb: "`1` to offer USB Function in Advanced Settings"
+    udc: USB controller name from `/sys/class/udc`, for ADB and file transfer
+    otg_role: "`1` when the USB port has to be switched between host and device"
+    debugfs: "`1` mounts debugfs at start"
+    home: Home folder for emulators
+    muinput: "`1` starts `muinput`, which turns the buttons and sticks into one controller"
+    keymap: Key codes to change, as `from:to` pairs
+    sdl_map: SDL controller mapping for the buttons
+    controller_name: Controller name that PortMaster looks up
+    input_isolate: Input source and its key driver. The driver is unbound once `muinput` reads the source
+    input_source_alt: Another input device the menus treat as the built-in buttons
+    stick_adc: Analogue converter folder, then `channel:low:high` for each of the four axes
+    stick_mux: Two GPIO numbers, then the input to select for each of the four axes
+    stick_serial: Serial port and speed, then `position:low:high` for each axis
+    swap: File that switches the D-pad between D-pad and stick
+    swap_mode: "`value` writes `0` or `2` to `swap`. `file` creates and removes it"
+    hotkey: Button combinations to offer, from `share/hotkey/<name>.ini`
+    power_key: Input device name of the power button, for waking from sleep
+    vol_name: Input device name of the volume buttons, when its event number changes between starts
+    vol_keys: Key codes for volume up and volume down, when they are not the standard ones
+    rumble: File that drives the rumble motor
+    rumble_values: Values that turn the motor on and off
+    rumble_pwm: PWM chip and period in nanoseconds
+    rumble_gpio_dir: "`out` or `low`, to set up a motor on a GPIO"
+    rumble_early: "`1` stops the motor early in start-up"
+    rumble_quiet_boot: "`1` leaves out the start-up rumble"
+    strength: Rumble strength in per cent
+    kernel_sleep: "`0` when the kernel cannot wake from sleep"
+    sleep_mode_default: Starting value of `settings/power/sleep_mode`
+    suspend_mem_state: Kernel sleep state to use in place of `mem`
+    suspend_lid: File, its value with lid wake on, then its value with lid wake off
+    suspend_serial: Clock register, clock bits, serial port address and divisor to restore before sleep
+    soft_restart: "`1` restarts without a hardware reset, for boards that turn off after one"
+    pmic_poweroff: I2C bus, address, register and bit that cut the power, or a register file, register and bit
+    pmic_restart: I2C bus, address, register, bit and chip name for a full power cycle
+    poweroff_write: File and value to write last when shutting down
+    training_skip: Sector of the first loader and the clock register it uses to skip repeated memory training
+    rtc_link: "`1` links `/dev/rtc` to the clock that can wake the device"
+    pstore_dir: Folder for kernel crash logs
+    gpu_module: Kernel module for the graphics
+    modules_load: Kernel modules to load at start
+    modules_unload: Kernel modules to remove before sleep and shutdown, with `modprobe -r`
+    modules_rmmod: The same with `rmmod`, done first
+    module_blacklist: Kernel modules that must not load by themselves
+    module_extra: Modules in `device/module` to load at start, as `name:file.ko`
+    module_build: Output of `uname -v` that `module_extra` was built for. Other kernels skip those modules
+    dmc: Memory frequency folder, held at full speed with the Performance governor
+    emulator_variant: Ending of the external emulators to install
+    drastic_lib: "DraStic libraries to use, `rg` or `tui`"
+    speed_limiter: "`1` turns on Speed Limiter in Pickles by default"
+
+- folder: screen
+  name: Screen
+  keys:
+    width: Current width in pixels. Changes with HDMI
+    height: Current height in pixels. Changes with HDMI
+    internal/width: Width of the built-in screen
+    internal/height: Height of the built-in screen
+    external/width: Width over HDMI. Set from the HDMI resolution
+    external/height: Height over HDMI. Set from the HDMI resolution
+    refresh: Measured refresh rate in Hz
+    device: Framebuffer or DRM device
+    path_drm: DRM device used for frame timing
+    path_fb: Framebuffer device, on Allwinner
+    path_disp: Display driver device, on Allwinner
+    path_scanout: Display state file, on Allwinner
+    dispdbg: "`1` when the display is controlled through `/sys/kernel/debug/dispdbg`"
+    backlight: Brightness file. The first one in `/sys/class/backlight` is used when empty
+    bright: Highest brightness value
+    bright_invert: "`1` when a higher value makes the screen darker"
+    no_force_blank: "`1` stops the screen being blanked a second time"
+    colour: Colour temperature file
+    hdmi: File that reads `1` with HDMI connected
+    fb_swap: "`1` when the framebuffer is sideways, so width and height swap"
+    orientation: Degrees to turn a screenshot
+    capture_rotate: Degrees to turn the Remote View picture
+    rotate: "Turns the menus: `0` to `3` for quarter turns, or a number of degrees"
+    rotate_pivot_x: Centre of that turn, from the left
+    rotate_pivot_y: Centre of that turn, from the top
+    zoom: Menu scale, where `1.0` is full size
+    kms_orientation: "`SDL_KMSDRM_ORIENTATION` for PPSSPP"
+    kms_rotation: "`270` turns off PPSSPP's own Vulkan rotation"
+    splash_rotate: Degrees to turn start-up, loading and shutdown pictures
+    splash_fb: Device those pictures are drawn to. `/dev/fb0` when empty
+    video_wallpaper: "Video Wallpaper on a new install: `0` for Disabled, `1` for Animated, `2` for Static"
+    halt_splash: "`0` leaves out the shutdown picture"
+    bootlogo_rotate: Degrees to turn the logo written to the boot partition
+    boot_splash_redraw: "Draws the logo again during start-up: `1` once storage is ready, `2` before that, `3` with the progress bar"
+    boot_bar: "`1` shows the start-up progress bar"
+    boot_bar_line: Bar height in pixels, with themes
+    boot_bar_height: Bar height in pixels, without themes
+    boot_bar_width: Bar width in per cent, without themes
+    boot_bar_y: Bar position from the top in per cent, without themes
+    boot_bar_colour: Bar colour, without themes
+    boot_bar_track: Bar background colour, without themes
+    console_clear: "`1` clears the text console behind the picture"
+    set_alpha: "`1` runs `setalpha 0`, for a black screen on TrimUI devices"
+    hardware_scaler: "`1` when the display can scale pictures for Pickles"
+    scaler_fill: "`1` makes that scaler always fill the screen"
+    scaler_ratio_max: Largest scaling ratio the scaler handles exactly. `0` for no limit
+    scanout_mmu: Display memory registers, on the RG Vita Pro
+    scanout_reset: Display reset register and values, on the RG Vita Pro
+
+- folder: mux
+  name: Menus
+  keys:
+    width: Width the menus are drawn at
+    height: Height the menus are drawn at
+    hide_task: Tasks to leave out of Task Toolkit, separated by `|`
+
+- folder: sdl
+  name: SDL
+  keys:
+    name: Controller name to look for in `gamecontrollerdb`
+    rotation: Quarter turns for programs that use SDL, `0` to `3`
+    scaler: "`SDL_HQ_SCALER` value"
+    blitter_disabled: "`SDL_BLITTER_DISABLED` value"
+
+- folder: audio
+  name: Audio
+  keys:
+    control: ALSA control to unmute and set at start
+    reset_level: Level for `control` in per cent. `skip` leaves it alone and empty uses `max`
+    min: Lowest volume in per cent
+    max: Highest volume in per cent. Overdrive raises it to `200`
+    mixer: Other ALSA controls to set, one `name=value` per line
+    outputs: ALSA switches for the speaker
+    outputs_hp: ALSA switches for headphones. The speaker ones turn off while headphones are in
+    path: "`Playback Path` value to use at start"
+    path_ctl: ALSA control that chooses speaker or headphones
+    path_spk: "`path_ctl` value for the speaker"
+    path_hp: "`path_ctl` value for headphones"
+    path_mute: ALSA control to turn on and off after a path change and after sleep
+    jack_detect: "Where headphones are detected: `input`, `gpio:<number>`, `gpio:<number>:0` for a pin that reads `0` with headphones in, `extcon:<name>` or `debug` for the kernel's GPIO list"
+    jack_ctl: ALSA control that reports headphones, in place of `jack_detect`
+    jack_inverted: "`1` when `jack_ctl` reads on with nothing plugged in"
+    pf_internal: PipeWire name of the built-in output
+    pf_external: PipeWire name of the HDMI output
+    prime_mode: "Wakes the output at start. `route` plays silence, `full` also mutes first and turns the amplifier on after"
+    speaker_gpio: GPIO number of the speaker amplifier
+    speaker_sync: "`1` turns the amplifier off while the output changes"
+    swap_cset: ALSA control for Audio Reverse
+    swap_matrix: "Four ALSA switches for Audio Reverse, separated by `|`. The first and last are on normally, the middle two when reversed"
+    warmup: Milliseconds of silence to play before the first sound
+    warmup_off: ALSA switches to turn off during that silence
+    dmix_period: ALSA period in frames, without PipeWire
+    dmix_buffer: ALSA buffer in frames, without PipeWire
+    ready:
+      what: "`1` once audio has started"
+      state: true
+
+- folder: battery
+  name: Battery
+  keys:
+    size: Capacity in mAh
+    capacity: File with the charge in per cent
+    voltage: File with the voltage
+    health: File with the battery health
+    charger: File that reads `1` while the charger is connected
+    volt_min: Voltage at 0 per cent, in millivolts
+    volt_max: Highest voltage, in millivolts
+    curve: Ten voltages in millivolts, for 100 down to 10 per cent
+    boot_mode: File that reads `1` when the charger turned the device on, `i2c:<bus>:<address>:<register>:<mask>`, or `cmdline:<word>` for a word on the kernel command line
+
+- folder: cpu
+  name: Processor
+  keys:
+    cores: Number of cores
+    default: Governor that Automatic uses
+    governor: Governor file
+    min_freq: Lowest speed file
+    max_freq: Highest speed file
+    min_freq_default: Lowest speed in kHz
+    max_freq_default: Highest speed in kHz
+    min_freq_auto: Lowest speed for Automatic, in kHz
+    content_governor: Governor that Pickles and Wasabi start with
+    content_floor: Lowest performance level while content runs, `0` to `1024`. Keeps it on the fast cores
+    path_thermal: Temperature files. The first with a reading is used
+    sampling_rate: "`ondemand` sampling rate file"
+    sampling_down_factor: "`ondemand` sampling down factor file"
+    up_threshold: "`ondemand` threshold file"
+    io_is_busy: "`ondemand` I/O file"
+
+- folder: gpu
+  name: Graphics
+  keys:
+    model: Name shown in System Details
+    max_freq_default: Highest speed in Hz
+    max_path: Device folder used by GPU Performance Mode, which is hidden when empty
+    max_default: Speed in Hz for that mode when the folder lists none
+    path_clock: Current speed file, when there is no `max_path`
+    powersave_boost: "`1` lets the graphics speed up with the Powersave governor"
+    slow_readback: "`1` when reading the picture back is slow. Nintendo 64 games then start without copying the picture to memory"
+    egl_proc_preload: "`1` loads a PPSSPP fix for PowerVR graphics"
+    reset_backend: "`1` clears PPSSPP's saved graphics backend at each launch"
+
+- folder: fan
+  name: Fan
+  keys:
+    state: Speed file
+    max: Highest value for that file
+    zones: Thermal zone types to watch
+    temp_off: Fan turns off below this, in °C
+    temp_min: Lowest speed up to this, in °C
+    temp_max: Full speed from this, in °C
+    poll: Seconds between readings
+
+- folder: led
+  name: Lights
+  keys:
+    normal: Power light file
+    low: Low battery light file
+    low_battery: "`murgb` options for the low battery flash"
+    rgb: "`1` with RGB lights"
+    backend: "How the RGB lights are driven: `serial`, `joypad` or `sysfs`"
+    path_serial: Serial port, for `serial`
+    path_mcu: Power file of the light controller, for `serial`
+    path_joypad: Device folder, for `joypad`
+    path_sysfs: Device folder, for `sysfs`
+    zones: Zones to show in RGB Lights
+    zone_frame: Number of lights, then `position:zone:order` for each
+    frame: "`brick` or `brick-pro` light layout"
+    channel_order: "`grb` when red and green are swapped"
+    shared_sticks: "`1` when both sticks share one zone"
+    mirror_lr: "`1` copies the left colour to the right"
+
+- folder: network
+  name: Network
+  keys:
+    iface: Network interface
+    iface_active:
+      what: Interface in use
+      state: true
+    type: Wi-Fi driver interface, `nl80211` or `wext`, or `ethernet`
+    name: Kernel module name of the Wi-Fi driver
+    module: Path of that module
+    load_method: "How to load it: `name`, `force`, `module` or `insmod`. Empty leaves it to the kernel"
+    preload: Kernel modules to load first
+    autoload: "`1` loads the driver at start, even with Connect on Boot off"
+    keep_module: "`1` keeps the driver loaded when the network stops"
+    keep_on_sleep: "`1` keeps the driver loaded during sleep"
+    scan_stop: "`1` turns the network off after a scan"
+    sdio_wait: "`1` waits for the Wi-Fi chip in compatibility mode"
+    txpower: Transmit power in dBm
+    dhcp_broadcast: "`1` asks for DHCP replies by broadcast"
+    alt_module: Path of the other Wi-Fi driver, for the Enable Wi-Fi task
+    alt_name: Name of the other Wi-Fi driver
+
+- folder: bluetooth
+  name: Bluetooth
+  keys:
+    attach: Command that connects the Bluetooth chip
+    builtin: "`1` when no command is needed"
+    module: Kernel module to load first
+    wake: File to write `1` to first
+    shared_wifi: "`1` when the Wi-Fi driver has to load first"
+    xr_mac: XRadio address file, made from the Wi-Fi address
+    diag_module: Kernel module for the Bluetooth report to check, then `required` or `optional`
+
+- folder: storage
+  name: Storage
+  note: >-
+    A partition is `dev`, `sep` and `num` joined together, such as `mmcblk0`, `p` and `3`.
+  keys:
+    boot/dev: Boot disk
+    boot/sep: Text between disk and partition number
+    boot/num: Boot partition number
+    boot/type: Boot file system
+    boot/mount: Boot mount folder
+    boot/label:
+      what: Boot partition label
+      state: true
+    boot/active:
+      what: "`1` once mounted"
+      state: true
+    root/dev: System disk
+    root/mount: System mount folder
+    rom/dev: Primary storage disk
+    rom/sep: Text between disk and partition number
+    rom/num: Primary storage partition number
+    rom/type: Primary storage file system, chosen during setup
+    rom/mount: Primary storage mount folder
+    rom/label:
+      what: Primary storage label, saved when mounted
+      state: true
+    rom/active:
+      what: "`1` once mounted"
+      state: true
+    sdcard/dev: Secondary storage disk
+    sdcard/sep: Text between disk and partition number
+    sdcard/num: Secondary storage partition number
+    sdcard/type:
+      what: Secondary storage file system, saved when mounted
+      state: true
+    sdcard/mount: Secondary storage mount folder
+    sdcard/label:
+      what: Secondary storage label, saved when mounted
+      state: true
+    sdcard/active:
+      what: "`1` once mounted"
+      state: true
+    usb/dev: USB storage disk
+    usb/sep: Text between disk and partition number
+    usb/num: USB storage partition number
+    usb/type:
+      what: USB storage file system, saved when mounted
+      state: true
+    usb/mount: USB storage mount folder
+    usb/label:
+      what: USB storage label, saved when mounted
+      state: true
+    usb/active:
+      what: "`1` once mounted"
+      state: true
+    exfat: "`native` for the kernel's exFAT driver, `fuse` for `fuse-exfat`"
+    ext4: "`mke2fs` features to add, or remove with `^`"
+    wait_module: File system module to wait for before mounting
+    emmc_dev: Internal storage device
+    emmc_module: Kernel module that exposes internal storage
+    emmc_secondary: Secondary storage disk while internal storage is on
+    emmc_install: "`1` to offer Move System to Internal Storage"
+
+- folder: swap
+  name: Swap
+  keys:
+    zram_size: Starting ZRam size in MB
+    zram_alg: ZRam compression
+    zram_modules: Kernel modules for ZRam
+    zram_force: "`1` loads them with `modprobe -f`"
+
+- folder: bootlogo
+  name: Boot logo
+  keys:
+    file: Logo file on the boot partition, when the bootloader does not read `bootlogo.bmp`
+    max: Largest size of that file in bytes
+    resource: Logo names inside a Rockchip `resource` partition
+    rotate: Degrees to turn those logos

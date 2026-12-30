@@ -1,0 +1,2 @@
+{%- assign edition_tag = current_tag | append: edition.suffix -%}
+{%- if current.tags[edition.id] -%}{%- assign edition_tag = current.tags[edition.id] -%}{%- endif -%}

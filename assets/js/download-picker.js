@@ -18,7 +18,7 @@
   const STICKS = ["No Sticks", "One Stick", "Two Sticks"];
 
   const groups = [
-    {key: "maker", label: "Manufacturer", value: device => device.maker},
+    {key: "maker", label: "Manufacturer", together: 3, value: device => device.maker},
     {key: "form", label: "Shape", value: device => FORMS[feature(device, "form")] || ""},
     {key: "sticks", label: "Analogue Sticks", value: device => STICKS[feature(device, "sticks")] || ""},
     {key: "screen", label: "Screen", value: device => aspect(feature(device, "screen"))}
@@ -65,6 +65,11 @@
         button.disabled = !available && filters[group.key] !== value;
         options.append(button);
       }
+      const together = group.together || 2;
+      const last = document.createElement("div");
+      last.className = `picker-last picker-last-${together}`;
+      last.append(...[...options.children].slice(-together));
+      options.append(last);
       row.append(title, options);
       holder.append(row);
     }
@@ -107,12 +112,15 @@
       detail.className = "picker-device-tags";
       detail.textContent = tags(device).join(" · ");
       text.append(name);
-      if (device.early) {
-        const early = document.createElement("span");
-        early.className = "picker-early-mark";
-        early.textContent = "Early Stages";
-        text.append(early);
+      const marks = document.createElement("span");
+      marks.className = "picker-marks";
+      for (const label of [device.early && "Early Stages", device.experimental && "Experimental", device.secret && "Top Secret"].filter(Boolean)) {
+        const mark = document.createElement("span");
+        mark.className = "picker-early-mark";
+        mark.textContent = label;
+        marks.append(mark);
       }
+      if (marks.childElementCount) text.append(marks);
       text.append(detail);
       button.append(text);
       holder.append(button);
@@ -165,12 +173,23 @@
     displayNote.open = false;
 
     $("#picker-early").hidden = !chosen.early;
+    $("#picker-experimental").hidden = !chosen.experimental || Boolean(chosen.secret);
+    $("#picker-note").hidden = !chosen.note;
+    $("#picker-note").textContent = chosen.note;
 
     const release = data.release;
     const holder = $("#picker-downloads");
     holder.replaceChildren();
+    $("#picker-next").hidden = Boolean(chosen.secret);
     const downloads = Array.isArray(chosen.downloads) ? chosen.downloads : [];
     $("#picker-release").textContent = release && downloads.length ? `MustardOS ${release.ver} ${release.code}` : "";
+    if (chosen.secret) {
+      const stamp = document.createElement("p");
+      stamp.className = "picker-secret";
+      stamp.textContent = "Top Secret";
+      holder.append(stamp);
+      return;
+    }
     if (!downloads.length) {
       const note = document.createElement("p");
       note.className = "empty";

@@ -28,6 +28,8 @@ switch layouts and write diagnostic reports for the MustardOS crew. You can also
         on.</span></div>
     <div><code>Terminal</code><span>The task opens a terminal and shows its output as text. Used for tests that print a
         lot as they run.</span></div>
+    <div><code>Fullscreen</code><span>The task takes over the whole screen. Used for tests that draw a
+        picture.</span></div>
     <div><code>Cancel</code><span>Some tasks can be stopped part way with <b>B</b>. Tasks that would leave things half
         done, such as restores, cannot be stopped.</span></div>
 </div>

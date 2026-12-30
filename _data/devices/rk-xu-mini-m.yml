@@ -12,10 +12,10 @@ features:
   screen: "640x480"
 downloads:
   - edition: full
-    file: MustardOS_RK-XU-MINI-M_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 852076148
-    hash: 8a85dd5025a449ff797bef122f75bb2d3f75ef2f3b83208eef7c37f781798205
+    file: MustardOS_MagicX-XU-Mini-M_2612_979c89724.img.xz
+    size: 857921696
+    hash: d3e68467c099ad134afc3b7ef90be7609fd2aa1e85c192d4910649aeed3706c2
   - edition: low-fat
-    file: Low-Fat-Mustard_RK-XU-MINI-M_2612_SUPERNOVA-3b415fa0b.img.xz
-    size: 233819008
-    hash: 55f3ddb2a05cfd7fcfaeb74f45e6550e07d0cf815371fce284bcb742bccf5e67
+    file: Low-Fat-Mustard_MagicX-XU-Mini-M_2612_979c89724.img.xz
+    size: 234239228
+    hash: 05b754481f1c752c2bf45b8ced595f01f9cd2bc9327acf758125f58a060fa825

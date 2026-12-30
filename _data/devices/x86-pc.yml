@@ -1,0 +1,6 @@
+manufacturer: Generic
+name: x86 PC
+internal: x86-pc
+desc: A 64-bit desktop or laptop computer.
+experimental: 1
+secret: 1

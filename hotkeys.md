@@ -28,6 +28,11 @@ General, frontend-wide hotkeys that work regardless of what you are doing or wha
 {: .note }
 > Swap D-pad <> Stick is only for devices without sticks.
 
+{: .note }
+> The H36S, RG300X, RGB20 Pro, RGB30, V10, V20 and X55 have no MENU button. Hold SELECT for a moment instead, then press
+> the second button if the shortcut has one. The V10 has no volume buttons either, so use the **-** and **+** buttons on
+> its front.
+
 ## Pickles hotkeys
 
 Content launched through **[Pickles](/tour/modules/muxretro)** uses in-game **MENU** combinations. Every second

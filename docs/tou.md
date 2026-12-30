@@ -219,7 +219,8 @@ Back up important data before installing, updating, reflashing or changing stora
 instructions for the exact device model.
 
 Devices marked Early Stages are recent additions that have had less testing. Some of their features may be missing or
-unreliable.
+unreliable. Images marked Experimental are for trying MustardOS on general hardware, and some computers may not start
+or may lack graphics, sound or network support.
 
 Manufacturers set their own warranty and support terms, and may refuse to support a device that runs custom firmware.
 

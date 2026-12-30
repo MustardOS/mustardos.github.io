@@ -1,0 +1,279 @@
+# Groups for the Global Settings page, and what each setting without a menu entry does.
+# Settings in the profile schema take their name and values from there. Run _scripts/sync-settings.py after a change.
+
+- folder: settings/general
+  name: General
+  keys:
+    rgb: RGB lights
+    audiosink: Audio output, by its number in the list
+    orientation:
+      what: Introduction on each screen
+      values: "`0` off, `1` on, `2` not asked yet"
+    x86_resolution: Screen resolution on a computer, such as `1280x720`
+
+- folder: settings/advanced
+  name: Advanced
+  keys:
+    user_init:
+      what: User Hook Scripts
+      values: "`0` Disabled, `1` Enabled"
+    power_pop:
+      what: Volume fade before shutdown
+      values: "`0` on, `1` off"
+    splash_scale:
+      what: Scaling of start-up, loading and shutdown pictures
+      values: "`0` original, `1` keep ratio, `2` stretch, `3` fill"
+
+- folder: settings/power
+  name: Power
+
+- folder: settings/colour
+  name: Display colour
+  note: Times count quarter hours from midnight, so `30` means 07:30.
+
+- folder: settings/hdmi
+  name: HDMI
+
+- folder: settings/hotkey
+  name: Hotkeys
+
+- folder: settings/remap
+  name: Button layout
+  keys:
+    layout:
+      what: Face button layout
+      values: "`0` Retro, `1` Modern"
+
+- folder: settings/rgb
+  name: RGB lights
+  note: >-
+    Zones are `l` left stick, `r` right stick, `m` middle, `f1` front left, `f2` front right, `shl1` L1, `shl2` L2,
+    `shr1` R1 and `shr2` R2. With `rs1` and `rs2` for two halves of the right stick, `l` and `r` are the halves of the
+    left one.
+  keys:
+    mode:
+      what: Mode
+      values: "`0` Off, `1` Zone, `4` Theme, `10` External"
+    backend:
+      what: How the lights are driven
+      values: "`0` detect, `1` sysfs, `2` serial, `3` joypad"
+    bright_theme: Brightness of colours from the theme
+    colour_*: Colour of that zone
+    bright_*: Brightness of that zone
+
+- folder: settings/network
+  name: Network options
+  keys:
+    boot:
+      what: Start Network on Boot
+      values: "`0` off, `1` on"
+    wake:
+      what: Start Network on Wake
+      values: "`0` off, `1` on"
+    monitor:
+      what: Connection Monitor
+      values: "`0` off, `1` on"
+    compat:
+      what: Module Compatibility
+      values: "`0` off, `1` on"
+    pmf:
+      what: Wi-Fi Mode
+      values: "`0` Compatibility, `1` Automatic"
+    system_dns:
+      what: System DNS
+      values: "`0` Default, `1` Cloudflare, `2` Google, `3` Quad9"
+    con_retry:
+      what: Connection Retry
+      values: "`1` to `30`"
+    mod_retry:
+      what: Module Retry
+      values: "`1` to `30`"
+    wait_timer:
+      what: Module Wait Timer, in seconds
+      values: "`1` to `30`"
+    usb_cable:
+      what: USB Cable, for a Game Link
+      values: "`0` off, `1` on"
+    proxy_enabled:
+      what: Proxy Enabled
+      values: "`0` off, `1` on"
+    proxy_type:
+      what: Proxy Type
+      values: "`0` HTTP, `1` HTTPS, `2` SOCKS5"
+    proxy_server: Proxy Server
+    proxy_noproxy: Addresses that skip the proxy, separated by commas
+
+- folder: network
+  name: Current network
+  keys:
+    ssid: Network name
+    pass: Network password
+    type:
+      what: Address type
+      values: "`0` DHCP, `1` static"
+    address: Static address
+    subnet: Static subnet prefix length, such as `24`
+    gateway: Static gateway
+    dns: Static DNS server
+
+- folder: web
+  name: Web services
+  keys:
+    ttyd_user: Virtual Terminal user name
+    ttyd_pass: Virtual Terminal password
+
+- folder: visual
+  name: Customisation
+
+- folder: settings/font
+  name: Font
+
+- folder: settings/theme
+  name: Theme overrides
+  note: Colours are six digit hex values. Leave one empty to use the theme's own.
+
+- folder: theme
+  name: Themes
+  keys:
+    active: Theme in use
+    download/data: Address of the theme list
+    download/preview: Address of the theme pictures
+    filter/allthemes:
+      what: Theme Compatibility in the theme filter
+      values: "`0` Device, `1` All"
+    filter/grid: Only themes with a grid
+    filter/hdmi: Only themes with an HDMI layout
+    filter/language: Only themes with translated text
+    filter/lookup: Text to find in theme names
+
+- folder: settings/saver
+  name: Screensavers
+
+- folder: clock
+  name: Clock
+  keys:
+    notation:
+      what: Time Notation
+      values: >-
+        `0` 12 Hour, `1` 24 Hour, `2` DD/MM 12 Hour, `3` DD/MM 24 Hour, `4` MM/DD 12 Hour, `5` MM/DD 24 Hour, `6` Custom
+    custom: Clock format when Time Notation is Custom
+
+- folder: sort
+  name: Sorting
+  note: Higher numbers come first in the content list.
+  keys:
+    default: Content without a tag
+    collection: Content in a collection
+    history: Content in History
+    "*": Content with that tag
+
+- folder: terminal
+  name: Terminal
+  keys:
+    shell: Program to run. Empty uses the default shell
+    font_size: Text size. `0` fits the screen
+    font_hinting: Font hinting. `-1` uses the default
+    font_path: Font file
+    font_path_bold: Bold font file
+    font_path_italic: Italic font file
+    font_path_bold_italic: Bold italic font file
+    foreground: Text colour in hex
+    background: Background colour in hex
+    background_image: Background picture
+    osk_layout: On-screen keyboard layout file
+    scrollback: Lines kept
+    scrollback_path: File that keeps them
+    readonly: Read only, with no typing
+    force_redraw: Draw every frame in full
+    key_repeat_delay: Milliseconds before a key repeats
+    key_repeat_rate: Milliseconds between repeats
+    dpad_repeat_delay: Milliseconds before the D-pad repeats
+    dpad_repeat_rate: Milliseconds between D-pad repeats
+
+- folder: backup
+  name: Backup
+  keys:
+    target:
+      what: Backup Destination, by its place in the list
+    merge: Single Backup Archive
+    "*": Include this item
+
+- folder: extra
+  name: Downloads
+  keys:
+    filter/data: Address of the colour filters
+    language/data: Address of the languages
+    optimised/data: Address of the optimised profiles
+    overlay/data: Address of the overlays
+    shader/data: Address of the shaders
+
+- folder: boot
+  name: Start-up
+  keys:
+    factory_reset: Run the first setup at the next start
+    first_init:
+      what: First start finished
+      state: true
+    device_mode:
+      what: HDMI in use
+      state: true
+    last_play:
+      what: Content to resume at start
+      state: true
+    training_misses:
+      what: Failed starts in a row that skipped memory training
+      state: true
+
+- folder: system
+  name: System
+  keys:
+    version: Release
+    build: Build number
+    cookbook: Roux cookbook the image was made with
+    debug_mode:
+      what: Debug Logging
+      values: "`0` Disabled, `1` Standard, `2` Verbose"
+    swap_reserve: Space to leave free on the system partition when making a swap file, in MB
+    advisory:
+      what: Pickles advisory already shown
+      state: true
+    foreground_process:
+      what: Program in front
+      state: true
+    resume_uptime:
+      what: Uptime at the last wake
+      state: true
+    used_reset:
+      what: Improper shutdown check
+      state: true
+
+- folder: danger
+  name: Danger
+  note: Wrong values here can lose data or stop the device starting.
+  keys:
+    kernellog:
+      what: Kernel Log Level, written to `/proc/sys/kernel/printk`
+      values: "`0` Silent, `1` Critical, `2` Errors, `3` Warnings, `4` Everything"
+    vmswap: Swap Tendency, `/proc/sys/vm/swappiness`
+    dirty_ratio: Write Back Threshold, `/proc/sys/vm/dirty_ratio`
+    dirty_back_ratio: Background Write Back, `/proc/sys/vm/dirty_background_ratio`
+    cache_pressure: Cache Reclamation, `/proc/sys/vm/vfs_cache_pressure`
+    page_cluster: Swap Read-Ahead, `/proc/sys/vm/page-cluster`
+    idle_flush: Idle Flush Mode, `/proc/sys/vm/laptop_mode`
+    child_first: Fork Optimisation, `/proc/sys/kernel/sched_child_runs_first`
+    time_slice: Realtime Timeslice, `/proc/sys/kernel/sched_rr_timeslice_ms`
+    tune_scale: Scheduler Scaling, `/proc/sys/kernel/sched_tunable_scaling`
+    nomerges: I/O Merge Policy, `queue/nomerges` of each disk
+    nr_requests: Queue Depth, `queue/nr_requests` of each disk
+    read_ahead: Read Ahead Size of each disk
+    iostats: I/O Stats, `queue/iostats` of each disk
+    cardmode:
+      what: Disk Tuning
+      values: "`deadline`, `noop`"
+    state:
+      what: Suspend Power State
+      values: "`mem`, `freeze`"
+    online_cores: Online Processor Cores. `0` for all
+    cpu_max: Processor Maximum in kHz. `0` for the highest
+    gpu_max: Graphics Maximum in Hz. `0` for the highest
+    emmc: Internal Storage

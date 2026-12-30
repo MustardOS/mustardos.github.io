@@ -1,0 +1,21 @@
+manufacturer: Anbernic
+name: RG ARC-D
+internal: rg-arc-d
+desc: A 4" handheld with six face buttons and a touchscreen.
+early: 1
+features:
+  form: horizontal
+  sticks: 0
+  wifi: 1
+  bluetooth: 1
+  hdmi: 0
+  screen: "640x480"
+downloads:
+  - edition: full
+    file: MustardOS_Anbernic-RG-ARC-D_2612_979c89724.img.xz
+    size: 839907568
+    hash: 0dfc1a1b494d9523e391118696e2f79244325c6aa77b68a5d3619ad250cb2acb
+  - edition: low-fat
+    file: Low-Fat-Mustard_Anbernic-RG-ARC-D_2612_979c89724.img.xz
+    size: 233596412
+    hash: 2a189263aa558b1c0320e2715f492060061d63857aa2e646eaa186a7577f45ef
