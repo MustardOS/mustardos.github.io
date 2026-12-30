@@ -18,7 +18,7 @@ General, frontend-wide hotkeys that work regardless of what you are doing or wha
 | Kiosk Mode Settings    | Press X on Configuration |
 | Safe Reboot            | L2 + R2 + START         |
 | Safe Shutdown          | L2 + R2 + SELECT        |
-| Force Quit Process     | R2 + SELECT + B         |
+| Force Quit Process     | R2 + B + SELECT         |
 | Modify Content Options | Press X on content      |
 | Content Root           | Press START on content  |
 | Content Refresh        | Press SELECT on content |
