@@ -72,8 +72,14 @@ other folder, highlight it, press **X** and choose **Core**. Run **Refresh Core 
 
 ### A game runs slowly
 
-Try another core first, because some are much lighter than others. The [Systems](/systems) pages list the choices for
-each one. Shaders and overlays also take some work, so turn them off while you compare.
+- In Pickles, look for the Fast Forward or Slow Motion symbol on the screen. **MENU + R1** and **MENU + L1** turn them
+  on, and they stay on until you press the same buttons again. Fast Forward mutes the sound and aims for four times the
+  speed, so games for demanding systems look choppy.
+- If you keep turning them on by accident, turn them off, then set **Fast Forward** and **Slow Motion** to **Disabled**
+  or **Hold** in **Pickles Menu > Settings > Input > Hotkeys**.
+- Try another core, because some are much lighter than others. The [Systems](/systems) pages list the choices for each
+  one.
+- Turn off shaders and overlays while you compare, because they also take some work.
 
 ### A port will not run
 

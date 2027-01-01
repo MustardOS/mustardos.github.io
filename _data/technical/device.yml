@@ -80,6 +80,7 @@
     path_drm: DRM device used for frame timing
     path_fb: Framebuffer device, on Allwinner
     path_disp: Display driver device, on Allwinner
+    path_landscape: File that takes `1` to leave out the sideways screen mode, on the TrimUI Smart Pro S
     path_scanout: Display state file, on Allwinner
     dispdbg: "`1` when the display is controlled through `/sys/kernel/debug/dispdbg`"
     backlight: Brightness file. The first one in `/sys/class/backlight` is used when empty

@@ -514,6 +514,13 @@
           "example": "<code>/dev/disp</code>"
         },
         {
+          "key": "path_landscape",
+          "what": "File that takes <code>1</code> to leave out the sideways screen mode, on the TrimUI Smart Pro S",
+          "default": "",
+          "device": "TrimUI Smart Pro S",
+          "example": "<code>/sys/class/drm/card*-*/force_rotate</code>"
+        },
+        {
           "key": "path_scanout",
           "what": "Display state file, on Allwinner",
           "default": "",

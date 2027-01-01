@@ -74,4 +74,5 @@ visible:
 
 tip:
   - info: Fast Forward and Slow Motion cannot remain active at the same time. Starting one stops the other.
+  - info: If content is choppy, slow or silent, look for the Fast Forward or Slow Motion symbol on the screen. Use the same shortcut to turn it off, then choose **Hold** or **Disabled** if you keep starting it by accident.
   - info: The glyph rows only control the small on-screen indicators. They do not change the shortcut itself.
