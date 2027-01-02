@@ -13,6 +13,7 @@ play, and if you would like a say in the next one, consider [supporting the proj
 {%- assign sortable = "" | split: "" -%}
 {%- for item in site.data.releases -%}
 {%- assign rel = item[1] -%}
+{%- if rel.type == "progress" -%}{%- continue -%}{%- endif -%}
 {%- assign parts = rel.ver | split: "." -%}
 {%- assign major = parts[0] | plus: 0 -%}
 {%- assign minor = parts[1] | default: 0 | plus: 0 -%}

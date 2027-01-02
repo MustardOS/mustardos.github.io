@@ -1,0 +1,54 @@
+ver: "2703"
+code: "Maelstrom"
+type: progress
+pronunciation: "/ˈmeɪlstrɒm/"
+
+note:
+  - Maelstrom is the next MustardOS release, due in 2027.
+  - The guides on this website describe Supernova, the current release.
+  - Early support for the Miyoo Mini, Miyoo Mini v4, Miyoo Mini Plus and Miyoo Mini Flip is being worked on. They have
+    no image yet, and one for testers comes first.
+
+changes:
+  - Added a cheat book to Pickles with codes for 44 systems
+  - Added a No Frills theme, which is MustardOS without wallpapers, shadows and sounds
+  - Added a notice when content closes because memory ran out, which says if your progress was saved
+  - Added a save in Pickles when the device is low on memory
+  - Added DSperate, a Nintendo DS core with screen layouts, a stylus, cheats and double resolution 3D
+  - Added FFmpeg 4 libraries for ports that need them, such as Moonlight New
+  - Added Import DraStic Saves to Pickles in Migration Tasks
+  - Added memory cheats to Pickles, as RetroArch has
+  - Added OpenGL to Game Renderer in Pickles, for content that should skip Vulkan
+  - Added Save File Backups to the Pickles Storage settings, from Disabled to 10 older copies of a save
+  - Added to the Auto Save help that sleep and shutdown save even when it is disabled
+  - Added USB audio on all Anbernic H700 devices
+  - Changed covers larger than 1920x1080 to fit the screen instead of showing one corner
+  - Changed cores in Pickles to try Vulkan first, then OpenGL, then software
+  - Changed Game Boy Advance in Low Fat Mustard to the mGBA core
+  - Changed Low Fat Mustard to show pictures instead of MP4 videos in the menus
+  - Changed Low Fat Mustard to the new No Frills theme
+  - Changed the Guru Meditation Error to be wider and to say content instead of its name
+  - Changed the TrimUI Smart Pro S to a graphics chip speed of 888 MHz, and higher ones stay under GPU Overclock
+  - Fixed a swapped SD card being read with the type and name of the card before it
+  - Fixed content assigned to a removed emulator opening in RetroArch instead of Pickles
+  - Fixed devices staying awake when the lid is closed right after opening it
+  - Fixed Explore, Collections and History crashing after a few large box art images
+  - Fixed FAT32 cards being read as exFAT on H700 devices, which stopped the Activity Tracker and could open the wrong folder
+  - Fixed interrupted saves leaving temporary files on the SD card
+  - Fixed Java games stopping at the loading screen
+  - Fixed Pickles leaving a picture and an empty folder behind for content without save states
+  - Fixed Pickles not saving games whose save memory appears after they start
+  - Fixed ports turning sideways on the TrimUI Smart Pro S
+  - Fixed stripes or a black screen after sleep on H700 devices with sticks, such as the RG34XX SP
+  - Fixed the menus using a whole processor core while a long name waits to scroll and between steps in a list
+  - Fixed Vulkan never starting on H700 devices, for the cores that offer it
+  - Fixed Vulkan showing each picture one frame late in Pickles
+  - Fixed Vulkan turning the picture sideways in Pickles, as it did on the RG35XX H
+  - Fixed WebP pictures uploaded in the Web Dashboard not showing, by saving them as PNG
+  - Optimised page drawing and sharpening in Chutney and the equaliser in Wasabi
+  - Optimised PNG and JPEG loading by scaling large pictures as they are read
+  - Optimised text drawing in the menus and Pickles, which uses about 3 MB less memory on most screens
+  - Optimised the Flying Box Art, Image Slideshow and Endless Hallway screensavers to use less memory
+  - Removed DraStic, which DSperate replaces
+  - Removed the arqATR, arqGBA, arqGEN, arqN64, arqNES, arqPSX, arqSAT and arqSNES cores
+  - Removed WebP from the picture types for artwork, overlays, glyphs and launch splashes
